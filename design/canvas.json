@@ -1,0 +1,138 @@
+{
+  "artboards": [
+    {
+      "file": "Main.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 2840,
+      "title": "Store overview",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Orders.dc.html",
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 2360,
+      "title": "Orders",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Products.dc.html",
+      "x": 3040,
+      "y": 0,
+      "w": 1440,
+      "h": 2440,
+      "title": "Products",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Customers.dc.html",
+      "x": 4560,
+      "y": 0,
+      "w": 1440,
+      "h": 2980,
+      "title": "Customers",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Marketing.dc.html",
+      "x": 6080,
+      "y": 0,
+      "w": 1440,
+      "h": 2200,
+      "title": "Marketing",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Reports.dc.html",
+      "x": 7600,
+      "y": 0,
+      "w": 1440,
+      "h": 2410,
+      "title": "Reports",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Login.dc.html",
+      "x": 0,
+      "y": 3400,
+      "w": 1440,
+      "h": 900,
+      "title": "Sign in",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "ProductEdit.dc.html",
+      "x": 1520,
+      "y": 3400,
+      "w": 1440,
+      "h": 2400,
+      "title": "Edit product",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "ModalCreateOrder.dc.html",
+      "x": 3040,
+      "y": 3400,
+      "w": 1440,
+      "h": 1090,
+      "title": "Create order form",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "ModalAddProduct.dc.html",
+      "x": 4560,
+      "y": 3400,
+      "w": 1440,
+      "h": 1000,
+      "title": "Add product form",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Analytics.dc.html",
+      "x": 9120,
+      "y": 0,
+      "w": 1440,
+      "h": 4190,
+      "title": "Order analytics",
+      "expand": "fill",
+      "is_interactive": true
+    }
+  ],
+  "annotations": [
+    {
+      "id": "flow",
+      "x": 0,
+      "y": -300,
+      "w": 240,
+      "maxW": 8000,
+      "text": "Tillery · ecommerce dashboard",
+      "kind": "title1"
+    },
+    {
+      "id": "flows2",
+      "x": 0,
+      "y": 3100,
+      "w": 240,
+      "maxW": 6000,
+      "text": "Sign in, product editor and data-entry forms",
+      "kind": "title1"
+    }
+  ],
+  "launch": {
+    "view": "focused",
+    "file": "Main.dc.html"
+  }
+}

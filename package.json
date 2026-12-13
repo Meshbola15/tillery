@@ -1,0 +1,23 @@
+{
+  "name": "tillery",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "generate:data": "node scripts/generate-data.mjs",
+    "check:data": "node scripts/check-data.mjs",
+    "dev:client": "pnpm --dir client dev",
+    "dev:server": "node --watch server/index.js",
+    "dev": "pnpm run generate:data && concurrently --kill-others-on-fail --names client,server --prefix-colors cyan,magenta \"pnpm run dev:client\" \"pnpm run dev:server\"",
+    "build": "pnpm run generate:data && pnpm --dir client build",
+    "preview": "pnpm --dir client preview",
+    "start:server": "node server/index.js",
+    "start": "pnpm run generate:data && pnpm run start:server"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}

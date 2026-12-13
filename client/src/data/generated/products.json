@@ -1,0 +1,2783 @@
+[
+  {
+    "sku": "WT-MOSS-01",
+    "slug": "wool-throw-moss",
+    "name": "Wool throw, moss",
+    "category": "Textiles",
+    "price": 128,
+    "unitCost": 51,
+    "units30": 128,
+    "netSales30": 14991,
+    "perDay7": 4.4,
+    "stock": 18,
+    "inbound": {
+      "qty": 200,
+      "date": "2026-12-22"
+    },
+    "returnRate": 1.5,
+    "dailyUnits30": [
+      3,
+      4,
+      4,
+      3,
+      4,
+      4,
+      4,
+      3,
+      4,
+      4,
+      4,
+      3,
+      3,
+      2,
+      8,
+      8,
+      5,
+      7,
+      4,
+      3,
+      5,
+      4,
+      4,
+      5,
+      5,
+      4,
+      4,
+      4,
+      4,
+      5
+    ],
+    "status": "Active",
+    "note": "Runs out around 17 Dec, five days before the 200 inbound arrive on 22 Dec. Moving the oat colourway up on the product page usually catches about half of these buyers.",
+    "compareAt": null,
+    "description": "Woven in Portugal from 100% merino lambswool, in a deep moss green that sits well with oak and linen. Fringed ends, 130 × 180 cm. Heavy enough for winter and soft enough for summer evenings on the porch. Hand wash cold or dry clean.",
+    "maker": "Serra Weavers, Portugal",
+    "weightKg": 1.4,
+    "barcode": "0860011458217",
+    "collections": [
+      "Winter",
+      "Gifts under $150",
+      "Bestseller"
+    ],
+    "channels": {
+      "Online store": true,
+      "Instagram Shop": true,
+      "Marketplace": true,
+      "Wholesale": false
+    },
+    "chargeTax": true,
+    "trackStock": true,
+    "keepSelling": false,
+    "colourwayGroup": "wool-throw",
+    "colourway": "Moss",
+    "image": "images/products/wool-throw-moss.webp",
+    "photos": [
+      {
+        "src": "images/products/wool-throw-moss.webp",
+        "caption": "Main photo"
+      },
+      {
+        "src": "images/products/wool-throw-moss-weave.webp",
+        "caption": "Close-up of the weave"
+      },
+      {
+        "src": "images/products/wool-throw-moss-fringe.webp",
+        "caption": "Fringe detail"
+      },
+      {
+        "src": "images/products/wool-throw-moss-sofa.webp",
+        "caption": "On a sofa"
+      },
+      {
+        "src": "images/products/wool-throw-moss-folded.webp",
+        "caption": "Folded, with scale"
+      }
+    ],
+    "history": [
+      {
+        "text": "Stock fell below 20 units. A reorder was suggested.",
+        "at": "2026-12-13T09:12"
+      },
+      {
+        "text": "Purchase order PO-1182 for 200 units sent to Serra Weavers, due 22 Dec.",
+        "at": "2026-12-06T16:40"
+      },
+      {
+        "text": "Black Friday price of $96 ended and the price went back to $128.",
+        "at": "2026-12-01T23:59"
+      },
+      {
+        "text": "Jordan Reyes changed the price from $118 to $128.",
+        "at": "2026-11-02T11:05"
+      }
+    ]
+  },
+  {
+    "sku": "WT-OAT-01",
+    "slug": "wool-throw-oat",
+    "name": "Wool throw, oat",
+    "category": "Textiles",
+    "price": 128,
+    "unitCost": 51,
+    "units30": 87,
+    "netSales30": 10189,
+    "perDay7": 2.9,
+    "stock": 212,
+    "inbound": {
+      "qty": 150,
+      "date": "2026-12-28"
+    },
+    "returnRate": 1.7,
+    "dailyUnits30": [
+      2,
+      2,
+      3,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      3,
+      2,
+      2,
+      3,
+      2,
+      6,
+      5,
+      3,
+      5,
+      3,
+      2,
+      2,
+      3,
+      3,
+      3,
+      2,
+      3,
+      3,
+      3,
+      3,
+      7
+    ],
+    "status": "Active",
+    "note": "",
+    "compareAt": null,
+    "description": "Made in Portugal from merino lambswool, with a quiet finish for everyday use. Sized at 130 × 180 cm. Hand wash cold or dry clean.",
+    "maker": "Serra Weavers, Portugal",
+    "weightKg": 1.4,
+    "barcode": "0860011460015",
+    "collections": [
+      "Textiles"
+    ],
+    "channels": {
+      "Online store": true,
+      "Instagram Shop": true,
+      "Marketplace": true,
+      "Wholesale": false
+    },
+    "chargeTax": true,
+    "trackStock": true,
+    "keepSelling": false,
+    "colourwayGroup": "wool-throw",
+    "colourway": "Oat",
+    "image": "images/products/wool-throw-oat.webp",
+    "photos": [
+      {
+        "src": "images/products/wool-throw-oat.webp",
+        "caption": "Main photo"
+      }
+    ],
+    "history": [
+      {
+        "text": "Product details and care instructions reviewed.",
+        "at": "2026-12-06T10:30"
+      },
+      {
+        "text": "Stock count checked at the studio.",
+        "at": "2026-11-18T11:00"
+      },
+      {
+        "text": "Product record created.",
+        "at": "2026-10-08T09:00"
+      }
+    ]
+  },
+  {
+    "sku": "LN-SAGE-4",
+    "slug": "linen-napkin-set-4-sage",
+    "name": "Linen napkin set (4), sage",
+    "category": "Textiles",
+    "price": 42,
+    "unitCost": 13.5,
+    "units30": 118,
+    "netSales30": 4535,
+    "perDay7": 3.9,
+    "stock": 51,
+    "inbound": null,
+    "returnRate": 1.6,
+    "dailyUnits30": [
+      3,
+      5,
+      4,
+      3,
+      3,
+      3,
+      3,
+      4,
+      4,
+      5,
+      3,
+      3,
+      3,
+      2,
+      8,
+      6,
+      5,
+      6,
+      4,
+      3,
+      4,
+      5,
+      3,
+      3,
+      4,
+      3,
+      4,
+      4,
+      4,
+      4
+    ],
+    "status": "Active",
+    "note": "13 days of stock. The clay colourway has 33 days, so feature it in gift-guide emails to spread demand.",
+    "compareAt": null,
+    "description": "Made in Lithuania from washed flax linen, with a quiet finish for everyday use. Sized at four 45 × 45 cm napkins. Machine wash at 30°C and air dry.",
+    "maker": "Alder Flax Studio, Lithuania",
+    "weightKg": 0.32,
+    "barcode": "0860011460022",
+    "collections": [
+      "Textiles"
+    ],
+    "channels": {
+      "Online store": true,
+      "Instagram Shop": true,
+      "Marketplace": true,
+      "Wholesale": false
+    },
+    "chargeTax": true,
+    "trackStock": true,
+    "keepSelling": false,
+    "colourwayGroup": "linen-napkin-set",
+    "colourway": "Sage",
+    "image": "images/products/linen-napkin-set-4-sage.webp",
+    "photos": [
+      {
+        "src": "images/products/linen-napkin-set-4-sage.webp",
+        "caption": "Main photo"
+      }
+    ],
+    "history": [
+      {
+        "text": "Product details and care instructions reviewed.",
+        "at": "2026-12-06T10:30"
+      },
+      {
+        "text": "Stock count checked at the studio.",
+        "at": "2026-11-18T11:00"
+      },
+      {
+        "text": "Product record created.",
+        "at": "2026-10-08T09:00"
+      }
+    ]
+  },
+  {
+    "sku": "LN-CLAY-4",
+    "slug": "linen-napkin-set-4-clay",
+    "name": "Linen napkin set (4), clay",
+    "category": "Textiles",
+    "price": 42,
+    "unitCost": 13.5,
+    "units30": 143,
+    "netSales30": 5495,
+    "perDay7": 4.7,
+    "stock": 155,
+    "inbound": null,
+    "returnRate": 2.3,
+    "dailyUnits30": [
+      4,
+      4,
+      3,
+      4,
+      4,
+      4,
+      4,
+      3,
+      4,
+      5,
+      4,
+      4,
+      4,
+      3,
+      12,
+      8,
+      5,
+      9,
+      3,
+      4,
+      4,
+      6,
+      5,
+      5,
+      4,
+      3,
+      4,
+      5,
+      4,
+      8
+    ],
+    "status": "Active",
+    "note": "",
+    "compareAt": null,
+    "description": "Made in Lithuania from washed flax linen, with a quiet finish for everyday use. Sized at four 45 × 45 cm napkins. Machine wash at 30°C and air dry.",
+    "maker": "Alder Flax Studio, Lithuania",
+    "weightKg": 0.32,
+    "barcode": "0860011460039",
+    "collections": [
+      "Textiles",
+      "Winter"
+    ],
+    "channels": {
+      "Online store": true,
+      "Instagram Shop": true,
+      "Marketplace": true,
+      "Wholesale": false
+    },
+    "chargeTax": true,
+    "trackStock": true,
+    "keepSelling": false,
+    "colourwayGroup": "linen-napkin-set",
+    "colourway": "Clay",
+    "image": "images/products/linen-napkin-set-4-clay.webp",
+    "photos": [
+      {
+        "src": "images/products/linen-napkin-set-4-clay.webp",
+        "caption": "Main photo"
+      }
+    ],
+    "history": [
+      {
+        "text": "Product details and care instructions reviewed.",
+        "at": "2026-12-06T10:30"
+      },
+      {
+        "text": "Stock count checked at the studio.",
+        "at": "2026-11-18T11:00"
+      },
+      {
+        "text": "Product record created.",
+        "at": "2026-10-08T09:00"
+      }
+    ]
+  },
+  {
+    "sku": "LT-NAT-180",
+    "slug": "linen-tablecloth-natural",
+    "name": "Linen tablecloth, natural",
+    "category": "Textiles",
+    "price": 118,
+    "unitCost": 39,
+    "units30": 36,
+    "netSales30": 3887,
+    "perDay7": 1.3,
+    "stock": 39,
+    "inbound": {
+      "qty": 60,
+      "date": "2027-01-06"
+    },
+    "returnRate": 2.1,
+    "dailyUnits30": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      3,
+      2,
+      1,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      3
+    ],
+    "status": "Active",
+    "note": "",
+    "compareAt": null,
+    "description": "Made in Lithuania from washed flax linen, with a quiet finish for everyday use. Sized at 140 × 180 cm. Machine wash at 30°C and air dry.",
+    "maker": "Alder Flax Studio, Lithuania",
+    "weightKg": 0.65,
+    "barcode": "0860011460046",
+    "collections": [
+      "Textiles"
+    ],
+    "channels": {
+      "Online store": true,
+      "Instagram Shop": true,
+      "Marketplace": true,
+      "Wholesale": false
+    },
+    "chargeTax": true,
+    "trackStock": true,
+    "keepSelling": false,
+    "colourwayGroup": "linen-tablecloth",
+    "colourway": "Natural",
+    "image": "images/products/linen-tablecloth-natural.webp",
+    "photos": [
+      {
+        "src": "images/products/linen-tablecloth-natural.webp",
+        "caption": "Main photo"
+      }
+    ],
+    "history": [
+      {
+        "text": "Product details and care instructions reviewed.",
+        "at": "2026-12-06T10:30"
+      },
+      {
+        "text": "Stock count checked at the studio.",
+        "at": "2026-11-18T11:00"
+      },
+      {
+        "text": "Product record created.",
+        "at": "2026-10-08T09:00"
+      }
+    ]
+  },
+  {
+    "sku": "WH-TWL-2",
+    "slug": "waffle-hand-towels-2",
+    "name": "Waffle hand towels (2)",
+    "category": "Textiles",
+    "price": 36,
+    "unitCost": 10.5,
+    "units30": 206,
+    "netSales30": 6786,
+    "perDay7": 7,
+    "stock": 426,
+    "inbound": null,
+    "returnRate": 3.1,
+    "dailyUnits30": [
+      5,
+      6,
+      5,
+      4,
+      4,
+      5,
+      6,
+      5,
+      6,
+      6,
+      6,
+      5,
+      6,
+      4,
+      16,
+      13,
+      6,
+      15,
+      6,
+      5,
+      8,
+      8,
+      8,
+      8,
+      8,
+      5,
+      6,
+      6,
+      7,
+      8
+    ],
+    "status": "Active",
+    "note": "",
+    "compareAt": null,
+    "description": "Made in Portugal from waffle-woven cotton, with a quiet finish for everyday use. Sized at two 40 × 60 cm towels. Machine wash at 40°C.",
+    "maker": "Vale Loom, Portugal",
+    "weightKg": 0.3,
+    "barcode": "0860011460053",
+    "collections": [
+      "Textiles"
+    ],
+    "channels": {
+      "Online store": true,
+      "Instagram Shop": true,
+      "Marketplace": true,
+      "Wholesale": false
+    },
+    "chargeTax": true,
+    "trackStock": true,
+    "keepSelling": false,
+    "colourwayGroup": "",
+    "colourway": null,
+    "image": "images/products/waffle-hand-towels-2.webp",
+    "photos": [
+      {
+        "src": "images/products/waffle-hand-towels-2.webp",
+        "caption": "Main photo"
+      }
+    ],
+    "history": [
+      {
+        "text": "Product details and care instructions reviewed.",
+        "at": "2026-12-06T10:30"
+      },
+      {
+        "text": "Stock count checked at the studio.",
+        "at": "2026-11-18T11:00"
+      },
+      {
+        "text": "Product record created.",
+        "at": "2026-10-08T09:00"
+      }
+    ]
+  },
+  {
+    "sku": "BC-CUSH-50",
+    "slug": "boucle-cushion-cover",
+    "name": "Bouclé cushion cover",
+    "category": "Textiles",
+    "price": 58,
+    "unitCost": 17,
+    "units30": 71,
+    "netSales30": 3768,
+    "perDay7": 2.6,
+    "stock": 97,
+    "inbound": null,
+    "returnRate": 2.1,
+    "dailyUnits30": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      3,
+      2,
+      2,
+      2,
+      2,
+      5,
+      5,
+      2,
+      4,
+      2,
+      2,
+      2,
+      2,
+      3,
+      2,
+      2,
+      2,
+      2,
+      3,
+      3,
+      1
+    ],
+    "status": "Active",
+    "note": "",
+    "compareAt": null,
+    "description": "Made in Portugal from cotton and wool bouclé, with a quiet finish for everyday use. Sized at 50 × 50 cm, cover only. Dry clean.",
+    "maker": "Vale Loom, Portugal",
+    "weightKg": 0.28,
+    "barcode": "0860011460060",
+    "collections": [
+      "Textiles",
+      "Winter"
+    ],
+    "channels": {
+      "Online store": true,
+      "Instagram Shop": true,
+      "Marketplace": true,
+      "Wholesale": false
+    },
+    "chargeTax": true,
+    "trackStock": true,
+    "keepSelling": false,
+    "colourwayGroup": "",
+    "colourway": null,
+    "image": "images/products/boucle-cushion-cover.webp",
+    "photos": [
+      {
+        "src": "images/products/boucle-cushion-cover.webp",
+        "caption": "Main photo"
+      }
+    ],
+    "history": [
+      {
+        "text": "Product details and care instructions reviewed.",
+        "at": "2026-12-06T10:30"
+      },
+      {
+        "text": "Stock count checked at the studio.",
+        "at": "2026-11-18T11:00"
+      },
+      {
+        "text": "Product record created.",
+        "at": "2026-10-08T09:00"
+      }
+    ]
+  },
+  {
+    "sku": "BC-TAPER-6",
+    "slug": "beeswax-tapers-6",
+    "name": "Beeswax tapers (6)",
+    "category": "Candles",
+    "price": 17,
+    "unitCost": 5.2,
+    "units30": 290,
+    "netSales30": 4511,
+    "perDay7": 9.3,
+    "stock": 64,
+    "inbound": null,
+    "returnRate": 1.9,
+    "dailyUnits30": [
+      10,
+      11,
+      9,
+      9,
+      8,
+      7,
+      8,
+      8,
+      9,
+      11,
+      8,
+      7,
+      9,
+      6,
+      18,
+      18,
+      11,
+      16,
+      7,
+      7,
+      10,
+      10,
+      10,
+      10,
+      8,
+      9,
+      10,
+      9,
+      8,
+      9
+    ],
+    "status": "Active",
+    "note": "Sells about 9 a day and lasts until around 19 Dec. The workshop can make 300 more in 6 working days, so reorder today to have stock before the 22 Dec delivery cut-off.",
+    "compareAt": null,
+    "description": "Made in England from pure beeswax, with a quiet finish for everyday use. Sized at six 25 cm tapers. Trim wicks to 5 mm before lighting.",
+    "maker": "Stillwick Workshop, England",
+    "weightKg": 0.36,
+    "barcode": "0860011460077",
+    "collections": [
+      "Candles"
+    ],
+    "channels": {
+      "Online store": true,
+      "Instagram Shop": true,
+      "Marketplace": true,
+      "Wholesale": false
+    },
+    "chargeTax": true,
+    "trackStock": true,
+    "keepSelling": false,
+    "colourwayGroup": "",
+    "colourway": null,
+    "image": "images/products/beeswax-tapers-6.webp",
+    "photos": [
+      {
+        "src": "images/products/beeswax-tapers-6.webp",
+        "caption": "Main photo"
+      }
+    ],
+    "history": [
+      {
+        "text": "Product details and care instructions reviewed.",
+        "at": "2026-12-06T10:30"
+      },
+      {
+        "text": "Stock count checked at the studio.",
+        "at": "2026-11-18T11:00"
+      },
+      {
+        "text": "Product record created.",
+        "at": "2026-10-08T09:00"
+      }
+    ]
+  },
+  {
+    "sku": "AC-SET-24",
+    "slug": "advent-candle-set",
+    "name": "Advent candle set",
+    "category": "Candles",
+    "price": 46,
+    "unitCost": 14.8,
+    "units30": 84,
+    "netSales30": 3536,
+    "perDay7": 2.8,
+    "stock": 22,
+    "inbound": null,
+    "returnRate": 2.5,
+    "dailyUnits30": [
+      3,
+      3,
+      3,
+      2,
+      2,
+      2,
+      2,
+      2,
+      3,
+      3,
+      2,
+      2,
+      2,
+      2,
+      7,
+      5,
+      2,
+      4,
+      2,
+      3,
+      2,
+      3,
+      2,
+      3,
+      2,
+      2,
+      3,
+      3,
+      3,
+      5
+    ],
+    "status": "Active",
+    "note": "A seasonal set that stops selling on 24 Dec. Stock lasts until about 20 Dec, so a small reorder of 20 is enough.",
+    "compareAt": null,
+    "description": "Made in England from plant wax, with a quiet finish for everyday use. Sized at four 20 cm candles. Trim wicks and burn on a heatproof tray.",
+    "maker": "Stillwick Workshop, England",
+    "weightKg": 0.6,
+    "barcode": "0860011460084",
+    "collections": [
+      "Candles"
+    ],
+    "channels": {
+      "Online store": true,
+      "Instagram Shop": true,
+      "Marketplace": true,
+      "Wholesale": false
+    },
+    "chargeTax": true,
+    "trackStock": true,
+    "keepSelling": false,
+    "colourwayGroup": "",
+    "colourway": null,
+    "image": "images/products/advent-candle-set.webp",
+    "photos": [
+      {
+        "src": "images/products/advent-candle-set.webp",
+        "caption": "Main photo"
+      }
+    ],
+    "history": [
+      {
+        "text": "Product details and care instructions reviewed.",
+        "at": "2026-12-06T10:30"
+      },
+      {
+        "text": "Stock count checked at the studio.",
+        "at": "2026-11-18T11:00"
+      },
+      {
+        "text": "Product record created.",
+        "at": "2026-10-08T09:00"
+      }
+    ]
+  },
+  {
+    "sku": "PC-TALL-1",
+    "slug": "pillar-candle-tall",
+    "name": "Pillar candle, tall",
+    "category": "Candles",
+    "price": 24,
+    "unitCost": 6.9,
+    "units30": 377,
+    "netSales30": 8279,
+    "perDay7": 12.5,
+    "stock": 434,
+    "inbound": null,
+    "returnRate": 2.7,
+    "dailyUnits30": [
+      11,
+      13,
+      13,
+      8,
+      9,
+      7,
+      11,
+      10,
+      13,
+      14,
+      9,
+      9,
+      10,
+      9,
+      29,
+      20,
+      14,
+      22,
+      9,
+      11,
+      13,
+      11,
+      14,
+      15,
+      11,
+      12,
+      9,
+      14,
+      12,
+      15
+    ],
+    "status": "Active",
+    "note": "",
+    "compareAt": null,
+    "description": "Made in England from unscented plant wax, with a quiet finish for everyday use. Sized at 7 × 20 cm. Trim wick before each burn.",
+    "maker": "Stillwick Workshop, England",
+    "weightKg": 0.7,
+    "barcode": "0860011460091",
+    "collections": [
+      "Candles",
+      "Winter"
+    ],
+    "channels": {
+      "Online store": true,
+      "Instagram Shop": true,
+      "Marketplace": true,
+      "Wholesale": true
+    },
+    "chargeTax": true,
+    "trackStock": true,
+    "keepSelling": false,
+    "colourwayGroup": "",
+    "colourway": null,
+    "image": "images/products/pillar-candle-tall.webp",
+    "photos": [
+      {
+        "src": "images/products/pillar-candle-tall.webp",
+        "caption": "Main photo"
+      }
+    ],
+    "history": [
+      {
+        "text": "Product details and care instructions reviewed.",
+        "at": "2026-12-06T10:30"
+      },
+      {
+        "text": "Stock count checked at the studio.",
+        "at": "2026-11-18T11:00"
+      },
+      {
+        "text": "Product record created.",
+        "at": "2026-10-08T09:00"
+      }
+    ]
+  },
+  {
+    "sku": "SC-CEDAR-8",
+    "slug": "soy-candle-cedar-fig",
+    "name": "Soy candle, cedar & fig",
+    "category": "Candles",
+    "price": 34,
+    "unitCost": 8.6,
+    "units30": 595,
+    "netSales30": 18510,
+    "perDay7": 20,
+    "stock": 1331,
+    "inbound": {
+      "qty": 600,
+      "date": "2026-12-18"
+    },
+    "returnRate": 2.7,
+    "dailyUnits30": [
+      19,
+      17,
+      19,
+      13,
+      15,
+      15,
+      16,
+      20,
+      20,
+      20,
+      19,
+      17,
+      16,
+      14,
+      39,
+      31,
+      19,
+      33,
+      20,
+      16,
+      19,
+      18,
+      17,
+      20,
+      23,
+      20,
+      16,
+      20,
+      23,
+      21
+    ],
+    "status": "Active",
+    "note": "",
+    "compareAt": null,
+    "description": "Made in England from soy wax with cedar and fig fragrance, with a quiet finish for everyday use. Sized at 240 g in an amber glass jar. Trim wick to 5 mm and burn for up to four hours.",
+    "maker": "Stillwick Workshop, England",
+    "weightKg": 0.52,
+    "barcode": "0860011460107",
+    "collections": [
+      "Candles"
+    ],
+    "channels": {
+      "Online store": true,
+      "Instagram Shop": true,
+      "Marketplace": true,
+      "Wholesale": false
+    },
+    "chargeTax": true,
+    "trackStock": true,
+    "keepSelling": false,
+    "colourwayGroup": "",
+    "colourway": null,
+    "image": "images/products/soy-candle-cedar-fig.webp",
+    "photos": [
+      {
+        "src": "images/products/soy-candle-cedar-fig.webp",
+        "caption": "Main photo"
+      }
+    ],
+    "history": [
+      {
+        "text": "Product details and care instructions reviewed.",
+        "at": "2026-12-06T10:30"
+      },
+      {
+        "text": "Stock count checked at the studio.",
+        "at": "2026-11-18T11:00"
+      },
+      {
+        "text": "Product record created.",
+        "at": "2026-10-08T09:00"
+      }
+    ]
+  },
+  {
+    "sku": "SC-CITR-8",
+    "slug": "soy-candle-winter-citrus",
+    "name": "Soy candle, winter citrus",
+    "category": "Candles",
+    "price": 34,
+    "unitCost": 8.6,
+    "units30": 456,
+    "netSales30": 14186,
+    "perDay7": 16.3,
+    "stock": 955,
+    "inbound": null,
+    "returnRate": 1.1,
+    "dailyUnits30": [
+      14,
+      13,
+      15,
+      11,
+      11,
+      11,
+      13,
+      14,
+      18,
+      14,
+      13,
+      11,
+      12,
+      11,
+      28,
+      26,
+      14,
+      32,
+      12,
+      11,
+      16,
+      14,
+      14,
+      17,
+      16,
+      12,
+      15,
+      13,
+      17,
+      18
+    ],
+    "status": "Active",
+    "note": "",
+    "compareAt": null,
+    "description": "Made in England from soy wax with citrus fragrance, with a quiet finish for everyday use. Sized at 240 g in a frosted glass jar. Trim wick to 5 mm and burn for up to four hours.",
+    "maker": "Stillwick Workshop, England",
+    "weightKg": 0.52,
+    "barcode": "0860011460114",
+    "collections": [
+      "Candles"
+    ],
+    "channels": {
+      "Online store": true,
+      "Instagram Shop": true,
+      "Marketplace": true,
+      "Wholesale": false
+    },
+    "chargeTax": true,
+    "trackStock": true,
+    "keepSelling": false,
+    "colourwayGroup": "",
+    "colourway": null,
+    "image": "images/products/soy-candle-winter-citrus.webp",
+    "photos": [
+      {
+        "src": "images/products/soy-candle-winter-citrus.webp",
+        "caption": "Main photo"
+      }
+    ],
+    "history": [
+      {
+        "text": "Product details and care instructions reviewed.",
+        "at": "2026-12-06T10:30"
+      },
+      {
+        "text": "Stock count checked at the studio.",
+        "at": "2026-11-18T11:00"
+      },
+      {
+        "text": "Product record created.",
+        "at": "2026-10-08T09:00"
+      }
+    ]
+  },
+  {
+    "sku": "CS-BRASS-1",
+    "slug": "brass-candle-snuffer",
+    "name": "Brass candle snuffer",
+    "category": "Candles",
+    "price": 22,
+    "unitCost": 6.2,
+    "units30": 167,
+    "netSales30": 3362,
+    "perDay7": 6.9,
+    "stock": 178,
+    "inbound": null,
+    "returnRate": 1.6,
+    "dailyUnits30": [
+      4,
+      5,
+      4,
+      3,
+      5,
+      5,
+      5,
+      6,
+      5,
+      6,
+      4,
+      5,
+      4,
+      3,
+      12,
+      8,
+      5,
+      11,
+      5,
+      5,
+      6,
+      7,
+      5,
+      6,
+      6,
+      5,
+      6,
+      5,
+      5,
+      6
+    ],
+    "status": "Active",
+    "note": "",
+    "compareAt": null,
+    "description": "Made in India from solid brushed brass, with a quiet finish for everyday use. Sized at 24 cm long. Wipe with a soft dry cloth.",
+    "maker": "Amber Forge, India",
+    "weightKg": 0.12,
+    "barcode": "0860011460121",
+    "collections": [
+      "Candles",
+      "Winter"
+    ],
+    "channels": {
+      "Online store": true,
+      "Instagram Shop": true,
+      "Marketplace": true,
+      "Wholesale": false
+    },
+    "chargeTax": true,
+    "trackStock": true,
+    "keepSelling": false,
+    "colourwayGroup": "",
+    "colourway": null,
+    "image": "images/products/brass-candle-snuffer.webp",
+    "photos": [
+      {
+        "src": "images/products/brass-candle-snuffer.webp",
+        "caption": "Main photo"
+      }
+    ],
+    "history": [
+      {
+        "text": "Product details and care instructions reviewed.",
+        "at": "2026-12-06T10:30"
+      },
+      {
+        "text": "Stock count checked at the studio.",
+        "at": "2026-11-18T11:00"
+      },
+      {
+        "text": "Product record created.",
+        "at": "2026-10-08T09:00"
+      }
+    ]
+  },
+  {
+    "sku": "SM-OAT-12",
+    "slug": "stoneware-mug-oat",
+    "name": "Stoneware mug, oat",
+    "category": "Kitchen & dining",
+    "price": 18,
+    "unitCost": 5.4,
+    "units30": 360,
+    "netSales30": 5929,
+    "perDay7": 11.6,
+    "stock": 140,
+    "inbound": {
+      "qty": 400,
+      "date": "2026-12-19"
+    },
+    "returnRate": 2.9,
+    "dailyUnits30": [
+      10,
+      11,
+      10,
+      7,
+      9,
+      9,
+      11,
+      10,
+      9,
+      13,
+      10,
+      9,
+      11,
+      7,
+      28,
+      20,
+      11,
+      22,
+      10,
+      8,
+      13,
+      14,
+      11,
+      11,
+      11,
+      12,
+      11,
+      14,
+      13,
+      15
+    ],
+    "status": "Active",
+    "note": "12 days of stock, and 400 arrive on 19 Dec, so no action needed.",
+    "compareAt": null,
+    "description": "Made in Portugal from glazed stoneware, with a quiet finish for everyday use. Sized at 350 ml. Dishwasher safe.",
+    "maker": "Rill Clayworks, Portugal",
+    "weightKg": 0.35,
+    "barcode": "0860011460138",
+    "collections": [
+      "Kitchen & dining"
+    ],
+    "channels": {
+      "Online store": true,
+      "Instagram Shop": true,
+      "Marketplace": true,
+      "Wholesale": false
+    },
+    "chargeTax": true,
+    "trackStock": true,
+    "keepSelling": false,
+    "colourwayGroup": "stoneware-mug",
+    "colourway": "Oat",
+    "image": "images/products/stoneware-mug-oat.webp",
+    "photos": [
+      {
+        "src": "images/products/stoneware-mug-oat.webp",
+        "caption": "Main photo"
+      }
+    ],
+    "history": [
+      {
+        "text": "Product details and care instructions reviewed.",
+        "at": "2026-12-06T10:30"
+      },
+      {
+        "text": "Stock count checked at the studio.",
+        "at": "2026-11-18T11:00"
+      },
+      {
+        "text": "Product record created.",
+        "at": "2026-10-08T09:00"
+      }
+    ]
+  },
+  {
+    "sku": "SM-CHAR-12",
+    "slug": "stoneware-mug-charcoal",
+    "name": "Stoneware mug, charcoal",
+    "category": "Kitchen & dining",
+    "price": 18,
+    "unitCost": 5.4,
+    "units30": 674,
+    "netSales30": 11101,
+    "perDay7": 28.1,
+    "stock": 1394,
+    "inbound": {
+      "qty": 400,
+      "date": "2026-12-19"
+    },
+    "returnRate": 1.7,
+    "dailyUnits30": [
+      18,
+      25,
+      18,
+      17,
+      20,
+      20,
+      20,
+      18,
+      23,
+      22,
+      17,
+      16,
+      16,
+      15,
+      52,
+      36,
+      26,
+      41,
+      19,
+      19,
+      22,
+      24,
+      24,
+      19,
+      18,
+      19,
+      18,
+      19,
+      23,
+      30
+    ],
+    "status": "Active",
+    "note": "",
+    "compareAt": null,
+    "description": "Made in Portugal from glazed stoneware, with a quiet finish for everyday use. Sized at 350 ml. Dishwasher safe.",
+    "maker": "Rill Clayworks, Portugal",
+    "weightKg": 0.35,
+    "barcode": "0860011460145",
+    "collections": [
+      "Kitchen & dining"
+    ],
+    "channels": {
+      "Online store": true,
+      "Instagram Shop": true,
+      "Marketplace": true,
+      "Wholesale": false
+    },
+    "chargeTax": true,
+    "trackStock": true,
+    "keepSelling": false,
+    "colourwayGroup": "stoneware-mug",
+    "colourway": "Charcoal",
+    "image": "images/products/stoneware-mug-charcoal.webp",
+    "photos": [
+      {
+        "src": "images/products/stoneware-mug-charcoal.webp",
+        "caption": "Main photo"
+      }
+    ],
+    "history": [
+      {
+        "text": "Product details and care instructions reviewed.",
+        "at": "2026-12-06T10:30"
+      },
+      {
+        "text": "Stock count checked at the studio.",
+        "at": "2026-11-18T11:00"
+      },
+      {
+        "text": "Product record created.",
+        "at": "2026-10-08T09:00"
+      }
+    ]
+  },
+  {
+    "sku": "WB-WAL-40",
+    "slug": "walnut-serving-board",
+    "name": "Walnut serving board",
+    "category": "Kitchen & dining",
+    "price": 89,
+    "unitCost": 31,
+    "units30": 95,
+    "netSales30": 7736,
+    "perDay7": 3.9,
+    "stock": 110,
+    "inbound": null,
+    "returnRate": 2,
+    "dailyUnits30": [
+      2,
+      3,
+      3,
+      2,
+      3,
+      3,
+      2,
+      3,
+      3,
+      3,
+      3,
+      2,
+      2,
+      2,
+      8,
+      4,
+      3,
+      6,
+      3,
+      3,
+      3,
+      4,
+      4,
+      3,
+      3,
+      3,
+      2,
+      3,
+      4,
+      3
+    ],
+    "status": "Active",
+    "note": "",
+    "compareAt": null,
+    "description": "Made in Slovenia from oiled walnut, with a quiet finish for everyday use. Sized at 40 × 22 cm. Hand wash and oil occasionally.",
+    "maker": "Bramble Woodshop, Slovenia",
+    "weightKg": 0.9,
+    "barcode": "0860011460152",
+    "collections": [
+      "Kitchen & dining",
+      "Winter"
+    ],
+    "channels": {
+      "Online store": true,
+      "Instagram Shop": true,
+      "Marketplace": true,
+      "Wholesale": false
+    },
+    "chargeTax": true,
+    "trackStock": true,
+    "keepSelling": false,
+    "colourwayGroup": "",
+    "colourway": null,
+    "image": "images/products/walnut-serving-board.webp",
+    "photos": [
+      {
+        "src": "images/products/walnut-serving-board.webp",
+        "caption": "Main photo"
+      }
+    ],
+    "history": [
+      {
+        "text": "Product details and care instructions reviewed.",
+        "at": "2026-12-06T10:30"
+      },
+      {
+        "text": "Stock count checked at the studio.",
+        "at": "2026-11-18T11:00"
+      },
+      {
+        "text": "Product record created.",
+        "at": "2026-10-08T09:00"
+      }
+    ]
+  },
+  {
+    "sku": "GC-CARAFE-1",
+    "slug": "glass-carafe",
+    "name": "Glass carafe",
+    "category": "Kitchen & dining",
+    "price": 38,
+    "unitCost": 11.2,
+    "units30": 135,
+    "netSales30": 4694,
+    "perDay7": 4.5,
+    "stock": 279,
+    "inbound": null,
+    "returnRate": 6.4,
+    "dailyUnits30": [
+      4,
+      5,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      5,
+      5,
+      4,
+      3,
+      4,
+      3,
+      11,
+      7,
+      5,
+      7,
+      4,
+      3,
+      4,
+      5,
+      4,
+      6,
+      4,
+      3,
+      4,
+      5,
+      4,
+      8
+    ],
+    "status": "Active",
+    "note": "6.4% of buyers return it, three times the store average, nearly all marked chipped. The thin rim cracks in the mailer box, so test the moulded pulp insert from 15 Dec.",
+    "compareAt": null,
+    "description": "Made in Poland from mouth-blown clear glass, with a quiet finish for everyday use. Sized at one litre, 25 cm tall. Hand wash with warm water.",
+    "maker": "Quiet Glass Studio, Poland",
+    "weightKg": 0.65,
+    "barcode": "0860011460169",
+    "collections": [
+      "Kitchen & dining"
+    ],
+    "channels": {
+      "Online store": true,
+      "Instagram Shop": true,
+      "Marketplace": true,
+      "Wholesale": false
+    },
+    "chargeTax": true,
+    "trackStock": true,
+    "keepSelling": false,
+    "colourwayGroup": "",
+    "colourway": null,
+    "image": "images/products/glass-carafe.webp",
+    "photos": [
+      {
+        "src": "images/products/glass-carafe.webp",
+        "caption": "Main photo"
+      }
+    ],
+    "history": [
+      {
+        "text": "Product details and care instructions reviewed.",
+        "at": "2026-12-06T10:30"
+      },
+      {
+        "text": "Stock count checked at the studio.",
+        "at": "2026-11-18T11:00"
+      },
+      {
+        "text": "Product record created.",
+        "at": "2026-10-08T09:00"
+      }
+    ]
+  },
+  {
+    "sku": "LA-APRON-1",
+    "slug": "linen-apron",
+    "name": "Linen apron",
+    "category": "Kitchen & dining",
+    "price": 48,
+    "unitCost": 14.5,
+    "units30": 67,
+    "netSales30": 2943,
+    "perDay7": 2.7,
+    "stock": 66,
+    "inbound": null,
+    "returnRate": 2.7,
+    "dailyUnits30": [
+      2,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      5,
+      4,
+      2,
+      4,
+      2,
+      2,
+      2,
+      3,
+      3,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "status": "Active",
+    "note": "",
+    "compareAt": null,
+    "description": "Made in Lithuania from washed flax linen, with a quiet finish for everyday use. Sized at 85 × 70 cm with adjustable ties. Machine wash at 30°C.",
+    "maker": "Alder Flax Studio, Lithuania",
+    "weightKg": 0.25,
+    "barcode": "0860011460176",
+    "collections": [
+      "Kitchen & dining"
+    ],
+    "channels": {
+      "Online store": true,
+      "Instagram Shop": true,
+      "Marketplace": true,
+      "Wholesale": false
+    },
+    "chargeTax": true,
+    "trackStock": true,
+    "keepSelling": false,
+    "colourwayGroup": "",
+    "colourway": null,
+    "image": "images/products/linen-apron.webp",
+    "photos": [
+      {
+        "src": "images/products/linen-apron.webp",
+        "caption": "Main photo"
+      }
+    ],
+    "history": [
+      {
+        "text": "Product details and care instructions reviewed.",
+        "at": "2026-12-06T10:30"
+      },
+      {
+        "text": "Stock count checked at the studio.",
+        "at": "2026-11-18T11:00"
+      },
+      {
+        "text": "Product record created.",
+        "at": "2026-10-08T09:00"
+      }
+    ]
+  },
+  {
+    "sku": "OW-SPOON-3",
+    "slug": "olive-wood-spoons-3",
+    "name": "Olive wood spoons (3)",
+    "category": "Kitchen & dining",
+    "price": 29,
+    "unitCost": 8.1,
+    "units30": 278,
+    "netSales30": 7377,
+    "perDay7": 9.2,
+    "stock": 319,
+    "inbound": null,
+    "returnRate": 3.5,
+    "dailyUnits30": [
+      8,
+      11,
+      8,
+      7,
+      6,
+      8,
+      8,
+      10,
+      8,
+      9,
+      7,
+      9,
+      7,
+      6,
+      22,
+      12,
+      8,
+      18,
+      7,
+      7,
+      10,
+      10,
+      9,
+      8,
+      9,
+      8,
+      8,
+      8,
+      10,
+      12
+    ],
+    "status": "Active",
+    "note": "",
+    "compareAt": null,
+    "description": "Made in Tunisia from olive wood, with a quiet finish for everyday use. Sized at three 30 cm spoons. Hand wash and oil occasionally.",
+    "maker": "Grove Handworks, Tunisia",
+    "weightKg": 0.22,
+    "barcode": "0860011460183",
+    "collections": [
+      "Kitchen & dining",
+      "Winter"
+    ],
+    "channels": {
+      "Online store": true,
+      "Instagram Shop": true,
+      "Marketplace": true,
+      "Wholesale": true
+    },
+    "chargeTax": true,
+    "trackStock": true,
+    "keepSelling": false,
+    "colourwayGroup": "",
+    "colourway": null,
+    "image": "images/products/olive-wood-spoons-3.webp",
+    "photos": [
+      {
+        "src": "images/products/olive-wood-spoons-3.webp",
+        "caption": "Main photo"
+      }
+    ],
+    "history": [
+      {
+        "text": "Product details and care instructions reviewed.",
+        "at": "2026-12-06T10:30"
+      },
+      {
+        "text": "Stock count checked at the studio.",
+        "at": "2026-11-18T11:00"
+      },
+      {
+        "text": "Product record created.",
+        "at": "2026-10-08T09:00"
+      }
+    ]
+  },
+  {
+    "sku": "SD-PLATE-4",
+    "slug": "stoneware-dinner-plates-4",
+    "name": "Stoneware dinner plates (4)",
+    "category": "Kitchen & dining",
+    "price": 96,
+    "unitCost": 32,
+    "units30": 48,
+    "netSales30": 4216,
+    "perDay7": 1.8,
+    "stock": 69,
+    "inbound": null,
+    "returnRate": 4.1,
+    "dailyUnits30": [
+      1,
+      2,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      1,
+      1,
+      1,
+      1,
+      4,
+      3,
+      2,
+      3,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      1,
+      1,
+      2,
+      1,
+      2,
+      3
+    ],
+    "status": "Active",
+    "note": "4.1% returns, mostly chipped edges. Dividers between the plates cut breakage in last month's test.",
+    "compareAt": null,
+    "description": "Made in Portugal from glazed stoneware, with a quiet finish for everyday use. Sized at four 27 cm plates. Dishwasher safe.",
+    "maker": "Rill Clayworks, Portugal",
+    "weightKg": 2.8,
+    "barcode": "0860011460190",
+    "collections": [
+      "Kitchen & dining"
+    ],
+    "channels": {
+      "Online store": true,
+      "Instagram Shop": true,
+      "Marketplace": true,
+      "Wholesale": false
+    },
+    "chargeTax": true,
+    "trackStock": true,
+    "keepSelling": false,
+    "colourwayGroup": "",
+    "colourway": null,
+    "image": "images/products/stoneware-dinner-plates-4.webp",
+    "photos": [
+      {
+        "src": "images/products/stoneware-dinner-plates-4.webp",
+        "caption": "Main photo"
+      }
+    ],
+    "history": [
+      {
+        "text": "Product details and care instructions reviewed.",
+        "at": "2026-12-06T10:30"
+      },
+      {
+        "text": "Stock count checked at the studio.",
+        "at": "2026-11-18T11:00"
+      },
+      {
+        "text": "Product record created.",
+        "at": "2026-10-08T09:00"
+      }
+    ]
+  },
+  {
+    "sku": "CP-SMALL-1",
+    "slug": "ceramic-planter-small",
+    "name": "Ceramic planter, small",
+    "category": "Ceramics & vases",
+    "price": 26,
+    "unitCost": 7.8,
+    "units30": 337,
+    "netSales30": 8017,
+    "perDay7": 12,
+    "stock": 393,
+    "inbound": null,
+    "returnRate": 1.8,
+    "dailyUnits30": [
+      11,
+      13,
+      11,
+      9,
+      7,
+      8,
+      10,
+      10,
+      9,
+      9,
+      11,
+      8,
+      10,
+      6,
+      21,
+      21,
+      11,
+      17,
+      8,
+      8,
+      11,
+      12,
+      12,
+      13,
+      10,
+      9,
+      11,
+      12,
+      13,
+      16
+    ],
+    "status": "Active",
+    "note": "",
+    "compareAt": null,
+    "description": "Made in Portugal from unglazed ceramic with a glazed interior, with a quiet finish for everyday use. Sized at 12 cm diameter. Wipe clean; use a nursery pot inside.",
+    "maker": "Rill Clayworks, Portugal",
+    "weightKg": 0.55,
+    "barcode": "0860011460206",
+    "collections": [
+      "Ceramics & vases"
+    ],
+    "channels": {
+      "Online store": true,
+      "Instagram Shop": true,
+      "Marketplace": true,
+      "Wholesale": false
+    },
+    "chargeTax": true,
+    "trackStock": true,
+    "keepSelling": false,
+    "colourwayGroup": "",
+    "colourway": null,
+    "image": "images/products/ceramic-planter-small.webp",
+    "photos": [
+      {
+        "src": "images/products/ceramic-planter-small.webp",
+        "caption": "Main photo"
+      }
+    ],
+    "history": [
+      {
+        "text": "Product details and care instructions reviewed.",
+        "at": "2026-12-06T10:30"
+      },
+      {
+        "text": "Stock count checked at the studio.",
+        "at": "2026-11-18T11:00"
+      },
+      {
+        "text": "Product record created.",
+        "at": "2026-10-08T09:00"
+      }
+    ]
+  },
+  {
+    "sku": "CP-LARGE-1",
+    "slug": "ceramic-planter-large",
+    "name": "Ceramic planter, large",
+    "category": "Ceramics & vases",
+    "price": 64,
+    "unitCost": 21,
+    "units30": 56,
+    "netSales30": 3279,
+    "perDay7": 2.3,
+    "stock": 74,
+    "inbound": null,
+    "returnRate": 1.8,
+    "dailyUnits30": [
+      2,
+      2,
+      1,
+      2,
+      1,
+      1,
+      2,
+      1,
+      2,
+      2,
+      2,
+      1,
+      2,
+      1,
+      4,
+      3,
+      2,
+      3,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2
+    ],
+    "status": "Active",
+    "note": "",
+    "compareAt": null,
+    "description": "Made in Portugal from unglazed ceramic with a glazed interior, with a quiet finish for everyday use. Sized at 24 cm diameter. Wipe clean; use a nursery pot inside.",
+    "maker": "Rill Clayworks, Portugal",
+    "weightKg": 1.8,
+    "barcode": "0860011460213",
+    "collections": [
+      "Ceramics & vases",
+      "Winter"
+    ],
+    "channels": {
+      "Online store": true,
+      "Instagram Shop": true,
+      "Marketplace": true,
+      "Wholesale": false
+    },
+    "chargeTax": true,
+    "trackStock": true,
+    "keepSelling": false,
+    "colourwayGroup": "",
+    "colourway": null,
+    "image": "images/products/ceramic-planter-large.webp",
+    "photos": [
+      {
+        "src": "images/products/ceramic-planter-large.webp",
+        "caption": "Main photo"
+      }
+    ],
+    "history": [
+      {
+        "text": "Product details and care instructions reviewed.",
+        "at": "2026-12-06T10:30"
+      },
+      {
+        "text": "Stock count checked at the studio.",
+        "at": "2026-11-18T11:00"
+      },
+      {
+        "text": "Product record created.",
+        "at": "2026-10-08T09:00"
+      }
+    ]
+  },
+  {
+    "sku": "BV-TRIO-3",
+    "slug": "bud-vase-trio",
+    "name": "Bud vase trio",
+    "category": "Ceramics & vases",
+    "price": 45,
+    "unitCost": 13.2,
+    "units30": 107,
+    "netSales30": 4406,
+    "perDay7": 3.4,
+    "stock": 100,
+    "inbound": null,
+    "returnRate": 1.2,
+    "dailyUnits30": [
+      4,
+      3,
+      4,
+      3,
+      3,
+      2,
+      3,
+      4,
+      3,
+      3,
+      2,
+      3,
+      3,
+      2,
+      9,
+      5,
+      4,
+      6,
+      3,
+      3,
+      4,
+      4,
+      3,
+      4,
+      3,
+      3,
+      3,
+      4,
+      3,
+      4
+    ],
+    "status": "Active",
+    "note": "",
+    "compareAt": null,
+    "description": "Made in Portugal from glazed stoneware, with a quiet finish for everyday use. Sized at three vases, 10–16 cm tall. Rinse by hand.",
+    "maker": "Rill Clayworks, Portugal",
+    "weightKg": 0.6,
+    "barcode": "0860011460220",
+    "collections": [
+      "Ceramics & vases"
+    ],
+    "channels": {
+      "Online store": true,
+      "Instagram Shop": true,
+      "Marketplace": true,
+      "Wholesale": false
+    },
+    "chargeTax": true,
+    "trackStock": true,
+    "keepSelling": false,
+    "colourwayGroup": "",
+    "colourway": null,
+    "image": "images/products/bud-vase-trio.webp",
+    "photos": [
+      {
+        "src": "images/products/bud-vase-trio.webp",
+        "caption": "Main photo"
+      }
+    ],
+    "history": [
+      {
+        "text": "Product details and care instructions reviewed.",
+        "at": "2026-12-06T10:30"
+      },
+      {
+        "text": "Stock count checked at the studio.",
+        "at": "2026-11-18T11:00"
+      },
+      {
+        "text": "Product record created.",
+        "at": "2026-10-08T09:00"
+      }
+    ]
+  },
+  {
+    "sku": "SC-SALT-1",
+    "slug": "ceramic-salt-cellar",
+    "name": "Ceramic salt cellar",
+    "category": "Ceramics & vases",
+    "price": 16,
+    "unitCost": 4.6,
+    "units30": 278,
+    "netSales30": 4070,
+    "perDay7": 11.7,
+    "stock": 830,
+    "inbound": null,
+    "returnRate": 2.4,
+    "dailyUnits30": [
+      8,
+      11,
+      7,
+      7,
+      8,
+      8,
+      9,
+      8,
+      10,
+      11,
+      7,
+      8,
+      6,
+      7,
+      16,
+      13,
+      9,
+      14,
+      9,
+      6,
+      8,
+      11,
+      9,
+      8,
+      10,
+      9,
+      9,
+      9,
+      10,
+      13
+    ],
+    "status": "Active",
+    "note": "",
+    "compareAt": null,
+    "description": "Made in Portugal from glazed stoneware, with a quiet finish for everyday use. Sized at 9 cm diameter with a fitted lid. Hand wash and dry thoroughly.",
+    "maker": "Rill Clayworks, Portugal",
+    "weightKg": 0.25,
+    "barcode": "0860011460237",
+    "collections": [
+      "Ceramics & vases"
+    ],
+    "channels": {
+      "Online store": true,
+      "Instagram Shop": true,
+      "Marketplace": true,
+      "Wholesale": false
+    },
+    "chargeTax": true,
+    "trackStock": true,
+    "keepSelling": false,
+    "colourwayGroup": "",
+    "colourway": null,
+    "image": "images/products/ceramic-salt-cellar.webp",
+    "photos": [
+      {
+        "src": "images/products/ceramic-salt-cellar.webp",
+        "caption": "Main photo"
+      }
+    ],
+    "history": [
+      {
+        "text": "Product details and care instructions reviewed.",
+        "at": "2026-12-06T10:30"
+      },
+      {
+        "text": "Stock count checked at the studio.",
+        "at": "2026-11-18T11:00"
+      },
+      {
+        "text": "Product record created.",
+        "at": "2026-10-08T09:00"
+      }
+    ]
+  },
+  {
+    "sku": "BH-BRASS-2",
+    "slug": "brass-taper-holders-2",
+    "name": "Brass taper holders (2)",
+    "category": "Decor",
+    "price": 32,
+    "unitCost": 9.4,
+    "units30": 357,
+    "netSales30": 10453,
+    "perDay7": 14.3,
+    "stock": 988,
+    "inbound": null,
+    "returnRate": 2.3,
+    "dailyUnits30": [
+      10,
+      12,
+      9,
+      9,
+      8,
+      9,
+      11,
+      10,
+      10,
+      12,
+      10,
+      11,
+      10,
+      8,
+      28,
+      17,
+      11,
+      21,
+      12,
+      9,
+      12,
+      11,
+      13,
+      13,
+      11,
+      11,
+      11,
+      13,
+      13,
+      12
+    ],
+    "status": "Active",
+    "note": "",
+    "compareAt": null,
+    "description": "Made in India from solid brushed brass, with a quiet finish for everyday use. Sized at two 8 cm holders. Wipe with a soft dry cloth.",
+    "maker": "Amber Forge, India",
+    "weightKg": 0.4,
+    "barcode": "0860011460244",
+    "collections": [
+      "Decor",
+      "Winter"
+    ],
+    "channels": {
+      "Online store": true,
+      "Instagram Shop": true,
+      "Marketplace": true,
+      "Wholesale": false
+    },
+    "chargeTax": true,
+    "trackStock": true,
+    "keepSelling": false,
+    "colourwayGroup": "",
+    "colourway": null,
+    "image": "images/products/brass-taper-holders-2.webp",
+    "photos": [
+      {
+        "src": "images/products/brass-taper-holders-2.webp",
+        "caption": "Main photo"
+      }
+    ],
+    "history": [
+      {
+        "text": "Product details and care instructions reviewed.",
+        "at": "2026-12-06T10:30"
+      },
+      {
+        "text": "Stock count checked at the studio.",
+        "at": "2026-11-18T11:00"
+      },
+      {
+        "text": "Product record created.",
+        "at": "2026-10-08T09:00"
+      }
+    ]
+  },
+  {
+    "sku": "WB-BASKET-M",
+    "slug": "woven-storage-basket",
+    "name": "Woven storage basket",
+    "category": "Decor",
+    "price": 54,
+    "unitCost": 18,
+    "units30": 75,
+    "netSales30": 3706,
+    "perDay7": 3,
+    "stock": 203,
+    "inbound": null,
+    "returnRate": 2.4,
+    "dailyUnits30": [
+      2,
+      3,
+      2,
+      2,
+      2,
+      2,
+      2,
+      3,
+      2,
+      2,
+      2,
+      2,
+      2,
+      1,
+      6,
+      3,
+      3,
+      5,
+      2,
+      2,
+      2,
+      3,
+      2,
+      2,
+      2,
+      2,
+      3,
+      3,
+      2,
+      4
+    ],
+    "status": "Active",
+    "note": "",
+    "compareAt": null,
+    "description": "Made in Vietnam from handwoven seagrass, with a quiet finish for everyday use. Sized at 35 × 30 cm. Brush gently and keep dry.",
+    "maker": "Reedbank Workshop, Vietnam",
+    "weightKg": 0.65,
+    "barcode": "0860011460251",
+    "collections": [
+      "Decor"
+    ],
+    "channels": {
+      "Online store": true,
+      "Instagram Shop": true,
+      "Marketplace": true,
+      "Wholesale": false
+    },
+    "chargeTax": true,
+    "trackStock": true,
+    "keepSelling": false,
+    "colourwayGroup": "",
+    "colourway": null,
+    "image": "images/products/woven-storage-basket.webp",
+    "photos": [
+      {
+        "src": "images/products/woven-storage-basket.webp",
+        "caption": "Main photo"
+      }
+    ],
+    "history": [
+      {
+        "text": "Product details and care instructions reviewed.",
+        "at": "2026-12-06T10:30"
+      },
+      {
+        "text": "Stock count checked at the studio.",
+        "at": "2026-11-18T11:00"
+      },
+      {
+        "text": "Product record created.",
+        "at": "2026-10-08T09:00"
+      }
+    ]
+  },
+  {
+    "sku": "DF-BUNDLE-1",
+    "slug": "dried-flower-bundle",
+    "name": "Dried flower bundle",
+    "category": "Decor",
+    "price": 28,
+    "unitCost": 8.8,
+    "units30": 258,
+    "netSales30": 6610,
+    "perDay7": 8.3,
+    "stock": 549,
+    "inbound": null,
+    "returnRate": 2.4,
+    "dailyUnits30": [
+      6,
+      10,
+      8,
+      6,
+      6,
+      7,
+      8,
+      8,
+      9,
+      8,
+      8,
+      8,
+      8,
+      5,
+      17,
+      15,
+      8,
+      13,
+      8,
+      8,
+      8,
+      9,
+      7,
+      10,
+      7,
+      9,
+      7,
+      9,
+      7,
+      11
+    ],
+    "status": "Active",
+    "note": "",
+    "compareAt": null,
+    "description": "Made in England from air-dried grasses and flowers, with a quiet finish for everyday use. Sized at 45 cm stems tied as one bundle. Keep dry and out of direct sun.",
+    "maker": "Meadow Archive, England",
+    "weightKg": 0.12,
+    "barcode": "0860011460268",
+    "collections": [
+      "Decor"
+    ],
+    "channels": {
+      "Online store": true,
+      "Instagram Shop": true,
+      "Marketplace": true,
+      "Wholesale": false
+    },
+    "chargeTax": true,
+    "trackStock": true,
+    "keepSelling": false,
+    "colourwayGroup": "",
+    "colourway": null,
+    "image": "images/products/dried-flower-bundle.webp",
+    "photos": [
+      {
+        "src": "images/products/dried-flower-bundle.webp",
+        "caption": "Main photo"
+      }
+    ],
+    "history": [
+      {
+        "text": "Product details and care instructions reviewed.",
+        "at": "2026-12-06T10:30"
+      },
+      {
+        "text": "Stock count checked at the studio.",
+        "at": "2026-11-18T11:00"
+      },
+      {
+        "text": "Product record created.",
+        "at": "2026-10-08T09:00"
+      }
+    ]
+  },
+  {
+    "sku": "HR-OAK-60",
+    "slug": "oak-hook-rail",
+    "name": "Oak hook rail",
+    "category": "Decor",
+    "price": 44,
+    "unitCost": 14.2,
+    "units30": 44,
+    "netSales30": 1771,
+    "perDay7": 1.7,
+    "stock": 87,
+    "inbound": null,
+    "returnRate": 1.2,
+    "dailyUnits30": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      3,
+      2,
+      1,
+      3,
+      1,
+      1,
+      1,
+      2,
+      2,
+      1,
+      2,
+      1,
+      1,
+      2,
+      1,
+      5
+    ],
+    "status": "Active",
+    "note": "",
+    "compareAt": null,
+    "description": "Made in Slovenia from oiled oak, with a quiet finish for everyday use. Sized at 60 cm rail with five hooks. Wipe with a damp cloth.",
+    "maker": "Bramble Woodshop, Slovenia",
+    "weightKg": 0.8,
+    "barcode": "0860011460275",
+    "collections": [
+      "Decor",
+      "Winter"
+    ],
+    "channels": {
+      "Online store": true,
+      "Instagram Shop": true,
+      "Marketplace": true,
+      "Wholesale": true
+    },
+    "chargeTax": true,
+    "trackStock": true,
+    "keepSelling": false,
+    "colourwayGroup": "",
+    "colourway": null,
+    "image": "images/products/oak-hook-rail.webp",
+    "photos": [
+      {
+        "src": "images/products/oak-hook-rail.webp",
+        "caption": "Main photo"
+      }
+    ],
+    "history": [
+      {
+        "text": "Product details and care instructions reviewed.",
+        "at": "2026-12-06T10:30"
+      },
+      {
+        "text": "Stock count checked at the studio.",
+        "at": "2026-11-18T11:00"
+      },
+      {
+        "text": "Product record created.",
+        "at": "2026-10-08T09:00"
+      }
+    ]
+  },
+  {
+    "sku": "GB-HOST-1",
+    "slug": "hostess-gift-box",
+    "name": "Hostess gift box",
+    "category": "Gift sets",
+    "price": 78,
+    "unitCost": 29,
+    "units30": 95,
+    "netSales30": 6780,
+    "perDay7": 3.9,
+    "stock": 204,
+    "inbound": null,
+    "returnRate": 1.3,
+    "dailyUnits30": [
+      3,
+      3,
+      2,
+      3,
+      3,
+      3,
+      2,
+      3,
+      3,
+      3,
+      2,
+      3,
+      3,
+      2,
+      8,
+      4,
+      3,
+      7,
+      2,
+      2,
+      3,
+      4,
+      3,
+      4,
+      4,
+      3,
+      3,
+      3,
+      3,
+      1
+    ],
+    "status": "Active",
+    "note": "",
+    "compareAt": null,
+    "description": "Made in Portugal from linen, soy wax and stoneware, with a quiet finish for everyday use. Sized at 30 × 22 cm gift box. Wash textiles cold and ceramics by hand.",
+    "maker": "Hollow Pine Home, Portugal",
+    "weightKg": 1.2,
+    "barcode": "0860011460282",
+    "collections": [
+      "Gift sets"
+    ],
+    "channels": {
+      "Online store": true,
+      "Instagram Shop": true,
+      "Marketplace": true,
+      "Wholesale": false
+    },
+    "chargeTax": true,
+    "trackStock": true,
+    "keepSelling": false,
+    "colourwayGroup": "",
+    "colourway": null,
+    "image": "images/products/hostess-gift-box.webp",
+    "photos": [
+      {
+        "src": "images/products/hostess-gift-box.webp",
+        "caption": "Main photo"
+      }
+    ],
+    "history": [
+      {
+        "text": "Product details and care instructions reviewed.",
+        "at": "2026-12-06T10:30"
+      },
+      {
+        "text": "Stock count checked at the studio.",
+        "at": "2026-11-18T11:00"
+      },
+      {
+        "text": "Product record created.",
+        "at": "2026-10-08T09:00"
+      }
+    ]
+  },
+  {
+    "sku": "GB-COSY-1",
+    "slug": "cosy-night-in-set",
+    "name": "Cosy night-in set",
+    "category": "Gift sets",
+    "price": 112,
+    "unitCost": 41,
+    "units30": 63,
+    "netSales30": 6456,
+    "perDay7": 2.3,
+    "stock": 75,
+    "inbound": {
+      "qty": 40,
+      "date": "2026-12-17"
+    },
+    "returnRate": 2.2,
+    "dailyUnits30": [
+      2,
+      2,
+      2,
+      2,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      1,
+      2,
+      4,
+      4,
+      2,
+      4,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      1
+    ],
+    "status": "Active",
+    "note": "",
+    "compareAt": null,
+    "description": "Made in Portugal from merino wool, soy wax and stoneware, with a quiet finish for everyday use. Sized at 35 × 28 cm gift box. Hand wash the wool and ceramic pieces.",
+    "maker": "Hollow Pine Home, Portugal",
+    "weightKg": 2,
+    "barcode": "0860011460299",
+    "collections": [
+      "Gift sets"
+    ],
+    "channels": {
+      "Online store": true,
+      "Instagram Shop": true,
+      "Marketplace": true,
+      "Wholesale": false
+    },
+    "chargeTax": true,
+    "trackStock": true,
+    "keepSelling": false,
+    "colourwayGroup": "",
+    "colourway": null,
+    "image": "images/products/cosy-night-in-set.webp",
+    "photos": [
+      {
+        "src": "images/products/cosy-night-in-set.webp",
+        "caption": "Main photo"
+      }
+    ],
+    "history": [
+      {
+        "text": "Product details and care instructions reviewed.",
+        "at": "2026-12-06T10:30"
+      },
+      {
+        "text": "Stock count checked at the studio.",
+        "at": "2026-11-18T11:00"
+      },
+      {
+        "text": "Product record created.",
+        "at": "2026-10-08T09:00"
+      }
+    ]
+  },
+  {
+    "sku": "LT-RUST-180",
+    "slug": "linen-tablecloth-rust",
+    "name": "Linen tablecloth, rust",
+    "category": "Textiles",
+    "price": 118,
+    "unitCost": 39,
+    "units30": 0,
+    "netSales30": 0,
+    "perDay7": 0,
+    "stock": 80,
+    "inbound": null,
+    "returnRate": 0,
+    "dailyUnits30": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "status": "Draft",
+    "note": "Draft. The photoshoot is booked for 18 Dec and it launches with the January sale.",
+    "compareAt": null,
+    "description": "Made in Lithuania from washed flax linen, with a quiet finish for everyday use. Sized at 140 × 180 cm. Machine wash at 30°C and air dry.",
+    "maker": "Alder Flax Studio, Lithuania",
+    "weightKg": 0.65,
+    "barcode": "0860011460305",
+    "collections": [
+      "Textiles",
+      "Winter"
+    ],
+    "channels": {
+      "Online store": true,
+      "Instagram Shop": true,
+      "Marketplace": true,
+      "Wholesale": false
+    },
+    "chargeTax": true,
+    "trackStock": true,
+    "keepSelling": false,
+    "colourwayGroup": "linen-tablecloth",
+    "colourway": "Rust",
+    "image": "images/products/linen-tablecloth-rust.webp",
+    "photos": [
+      {
+        "src": "images/products/linen-tablecloth-rust.webp",
+        "caption": "Main photo"
+      }
+    ],
+    "history": [
+      {
+        "text": "Product details and care instructions reviewed.",
+        "at": "2026-12-06T10:30"
+      },
+      {
+        "text": "Stock count checked at the studio.",
+        "at": "2026-11-18T11:00"
+      },
+      {
+        "text": "Product record created.",
+        "at": "2026-10-08T09:00"
+      }
+    ]
+  }
+]

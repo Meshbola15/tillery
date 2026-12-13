@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tillery — Order analytics</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F2F2F2}
+*{box-sizing:border-box}
+a{color:#141414;text-decoration:none}a:hover{color:#3D3D3D}
+button,input{font:inherit;color:inherit}
+.tnum{font-variant-numeric:tabular-nums}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #141414;outline-offset:2px}
+.card{background:#FFFFFF;border-radius:28px;padding:26px 26px 24px;min-width:0}
+.ctitle{margin:0;font-size:22px;font-weight:400;letter-spacing:-0.01em;color:#141414;white-space:nowrap}
+.csub{margin:4px 0 0;font-size:14.5px;color:#6B6B6B}
+.navwrap{display:inline-flex;align-items:center;gap:2px;padding:5px;border-radius:999px;background:#FFFFFF;flex-wrap:wrap}
+.nav{display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:999px;font-size:16px;color:#3D3D3D;white-space:nowrap;transition:background-color .15s,color .15s}
+.nav:hover{background:#F4F4F4;color:#141414}
+.nav.on{background:#141414;color:#FFFFFF}
+.circ{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;border:0;background:#FFFFFF;color:#141414;cursor:pointer;padding:0;position:relative;flex:none;transition:background-color .15s}
+.circ:hover{background:#FAFAFA}
+.circ.dark{background:#141414;color:#FFFFFF}
+.circ.dark:hover{background:#2A2A2A}
+.circ.sm{width:40px;height:40px;background:#F4F4F4}
+.circ.sm:hover{background:#ECECEC}
+.seg{display:inline-flex;align-items:center;gap:2px;padding:5px;border-radius:999px;background:#FFFFFF}
+.segb{height:40px;min-width:52px;padding:0 16px;border-radius:999px;border:0;background:transparent;font-size:16px;color:#3D3D3D;cursor:pointer;white-space:nowrap;transition:background-color .15s,color .15s}
+.segb:hover{background:#F4F4F4;color:#141414}
+.segb.on{background:#141414;color:#FFFFFF}
+.segl{display:inline-flex;align-items:center;gap:2px;padding:4px;border-radius:999px;background:#F4F4F4;max-width:100%;overflow-x:auto}
+.segl .segb{height:34px;min-width:0;padding:0 14px;font-size:15px}
+.segl .segb:hover{background:#ECECEC}
+.segl .segb.on{background:#FFFFFF;color:#141414;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.pillbox{display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 20px;border-radius:999px;background:#FFFFFF;font-size:16px;color:#141414;white-space:nowrap;border:0;cursor:pointer}
+.pillbox:hover{background:#FAFAFA}
+.caret{display:inline-block;width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid #3D3D3D}
+.big{font-size:46px;font-weight:400;letter-spacing:-0.035em;line-height:1;color:#141414;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cur{font-size:0.5em;vertical-align:0.72em;color:#767676;letter-spacing:0;margin-right:1px}
+.unit{font-size:0.5em;vertical-align:0.72em;color:#767676;letter-spacing:0;margin-left:2px}
+.delta{display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 10px;border-radius:999px;font-size:13.5px;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dg{background:#E3F5EA;color:#137A45}
+.dr{background:#FFE5EF;color:#B8154F}
+.dn{background:#F1F1F1;color:#3D3D3D}
+.ico{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:#F4F4F4;color:#141414;flex:none}
+.wave{display:flex;align-items:flex-end;gap:3px;height:40px;flex:0 1 100px;min-width:0;overflow:hidden;justify-content:flex-end}
+.wave span{flex:1;min-width:2px;max-width:8px;border-radius:2px;background:#DADADA}
+.wave.dense{gap:1px}
+.bars.dense,.xrow.dense{gap:3px}
+.xrow{display:flex;gap:8px;margin-top:10px}
+.wave span.last{background:#141414}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));border:1px solid #ECECEC;border-radius:18px;overflow:hidden}
+.fact{padding:14px 18px;border-left:1px solid #ECECEC;min-width:0}
+.fact:first-child{border-left:0}
+.flab{display:block;font-size:13px;color:#6B6B6B;white-space:nowrap}
+.fval{display:block;margin-top:4px;font-size:16px;color:#141414;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.why{margin:12px 2px 0;font-size:14.5px;color:#3D3D3D;line-height:1.45}
+.why b{font-weight:500;color:#141414}
+.bars{position:relative;display:flex;align-items:flex-end;gap:8px;height:250px;padding-top:44px}
+.barcol{position:relative;flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;border:0;background:transparent;padding:0;cursor:pointer}
+.bar{width:100%;max-width:46px;border-radius:999px;background:repeating-linear-gradient(135deg,#E3E3E3 0 2px,#F5F5F5 2px 6px);transition:filter .15s}
+.bar.low{background:repeating-linear-gradient(135deg,#F7B9CF 0 2px,#FFF0F5 2px 6px)}
+.bar.sel{background:#141414}
+.barcol:hover .bar{filter:brightness(.94)}
+.tip{position:absolute;left:50%;transform:translate(-50%,-100%);margin-top:-10px;height:30px;padding:0 10px;border-radius:999px;background:#141414;color:#FFFFFF;font-size:13.5px;display:inline-flex;align-items:center;white-space:nowrap;pointer-events:none;font-variant-numeric:tabular-nums;z-index:2}
+.tip.r{transform:translate(-86%,-100%)}
+.tip.l{transform:translate(-14%,-100%)}
+.grid{position:absolute;left:0;right:0;height:0;border-top:1px solid #F0F0F0}
+.target{position:absolute;left:0;right:0;height:0;border-top:1.5px dashed #9A9A9A;z-index:1;pointer-events:none}
+.ttag{position:absolute;right:0;top:-14px;height:26px;padding:0 10px;border-radius:999px;background:#FFFFFF;border:1px solid #DADADA;font-size:12.5px;color:#3D3D3D;display:inline-flex;align-items:center;white-space:nowrap}
+.xl{flex:1;min-width:0;text-align:center;font-size:12.5px;color:#6B6B6B;white-space:nowrap;overflow:visible}
+.xl.on{color:#141414;font-weight:500}
+.lg{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;color:#3D3D3D;white-space:nowrap}
+.sw{width:14px;height:14px;border-radius:4px;flex:none}
+.dfacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));border:1px solid #2E2E2E;border-radius:18px;overflow:hidden}
+.dfact{padding:14px 16px;border-left:1px solid #2E2E2E;min-width:0}
+.dfact:first-child{border-left:0}
+.dlab{display:block;font-size:13px;color:#A8A8A8;white-space:nowrap}
+.dval{display:block;margin-top:4px;font-size:16px;color:#FFFFFF;white-space:nowrap;font-variant-numeric:tabular-nums}
+.gauge{position:relative;width:300px;height:160px;margin:0 auto}
+.tk{position:absolute;left:150px;bottom:0;width:4px;margin-left:-2px;height:150px;transform-origin:50% 100%}
+.tk i{display:block;width:4px;height:24px;border-radius:2px;background:#383838}
+.tk.on i{background:#FAEC5C}
+.tk.par i{height:34px;margin-top:-10px;background:#FFFFFF;width:4px}
+.hm{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:4px;min-width:960px}
+.hcol{display:flex;flex-direction:column;align-items:center;gap:8px;padding:8px 0 10px;border:0;border-radius:14px;background:transparent;cursor:pointer;transition:background-color .15s}
+.hcol:hover{background:#F7F7F7}
+.hcol.on{background:#F2F2F2}
+.htag{height:24px;display:flex;align-items:center;justify-content:center}
+.ht{height:22px;padding:0 7px;border-radius:999px;font-size:12px;font-weight:500;display:inline-flex;align-items:center;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ht.now{background:#FAEC5C;color:#141414}
+.ht.miss{background:#FFE5EF;color:#B8154F}
+.dots{display:grid;grid-template-columns:repeat(2,9px);gap:4px}
+.dt{width:9px;height:9px;border-radius:50%;background:#EEEEEE}
+.dt.o{background:#141414}
+.dt.y{background:#E9D82E}
+.dt.p{background:#F0357A}
+.dt.e{background:#FFFFFF;box-shadow:inset 0 0 0 1.5px #BDBDBD}
+.hlab{font-size:12.5px;color:#6B6B6B;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hcol.on .hlab{color:#141414;font-weight:600}
+.srch{display:flex;align-items:center;gap:10px;height:42px;width:280px;max-width:100%;padding:0 16px;border-radius:999px;background:#F4F4F4;border:1px solid transparent}
+.srch input{flex:1;min-width:0;border:0;background:transparent;outline:none;font-size:15px;color:#141414}
+.srch input::placeholder{color:#767676}
+.srch:focus-within{border-color:#141414;background:#FFFFFF}
+.cnt{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:20px;padding:0 6px;margin-left:6px;border-radius:999px;background:#E6E6E6;color:#3D3D3D;font-size:12px;font-variant-numeric:tabular-nums}
+.segb.on .cnt{background:#141414;color:#FFFFFF}
+.segl .segb.on .cnt{background:#141414;color:#FFFFFF}
+.cnt.warn{background:#FFE5EF;color:#B8154F}
+table.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;table-layout:fixed}
+table.t th{font-size:13.5px;font-weight:400;color:#6B6B6B;text-align:left;height:44px;padding:0 12px;white-space:nowrap;border-bottom:1px solid #ECECEC}
+table.t td{height:64px;padding:0 12px;font-size:15px;color:#141414;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-bottom:1px solid #F3F3F3}
+table.t tbody tr:last-child td{border-bottom:0}
+table.t th:first-child,table.t td:first-child{padding-left:4px}
+table.t tbody tr:hover td{background:#FAFAFA}
+table.t.tight th,table.t.tight td{padding:0 8px}
+table.t.tight th:first-child,table.t.tight td:first-child{padding-left:4px}
+.sc{display:inline-block;width:0;height:0;border-left:3.5px solid transparent;border-right:3.5px solid transparent;border-top:4.5px solid #9A9A9A;margin-left:7px;vertical-align:2px}
+.chip{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:999px;font-size:13.5px;white-space:nowrap}
+.c-g{background:#F1F1F1;color:#3D3D3D}
+.c-gr{background:#E3F5EA;color:#137A45}
+.c-p{background:#F0357A;color:#FFFFFF}
+.c-pl{background:#FFE5EF;color:#B8154F}
+.av{flex:none;width:30px;height:30px;border-radius:50%;font-size:11px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;letter-spacing:.02em}
+.sku{flex:none;width:38px;height:38px;border-radius:12px;font-size:11.5px;font-weight:600;display:inline-flex;align-items:center;justify-content:center}
+.btn{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:999px;border:1px solid #DADADA;background:#FFFFFF;font-size:14px;color:#141414;cursor:pointer;white-space:nowrap;transition:background-color .15s,border-color .15s}
+.btn:hover{background:#F6F6F6;border-color:#C9C9C9}
+.btn.solid{background:#141414;border-color:#141414;color:#FFFFFF}
+.btn.solid:hover{background:#2A2A2A}
+.lnk{border:0;background:transparent;padding:0 4px;font-size:14px;color:#3D3D3D;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.lnk:hover{color:#141414}
+.act{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;border:0;background:transparent;color:#3D3D3D;cursor:pointer;padding:0}
+.act:hover{background:#F1F1F1;color:#141414}
+.pg{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:999px;border:1px solid #E3E3E3;background:#FFFFFF;font-size:14px;color:#141414;cursor:pointer}
+.pg:disabled{color:#A3A3A3;cursor:default;background:#FCFCFC}
+.share{position:relative;flex:1;height:8px;border-radius:999px;background:#EFEFEF;overflow:hidden;min-width:24px}
+.share span{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:#141414}
+.scroll{overflow-x:auto}
+
+.ph{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px;margin-top:18px}
+.kgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.kcard{display:flex;flex-direction:column;gap:18px;padding:22px 24px}
+.idb{border:0;background:transparent;padding:0;font:inherit;color:#141414;cursor:pointer;text-decoration:underline;text-decoration-color:#C9C9C9;text-underline-offset:4px;white-space:nowrap}
+.idb:hover{text-decoration-color:#141414}
+table.t tbody tr.on td{background:#FFFBDB}
+table.t tbody tr.on:hover td{background:#FFF8C7}
+.thb{border:0;background:transparent;padding:0;font:inherit;color:inherit;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center}
+.thb:hover{color:#141414}
+.thb.on{color:#141414;font-weight:500}
+.sc.up{transform:rotate(180deg)}
+table.t.sm td{height:52px}
+table.t tfoot td{height:40px;border-bottom:0;font-size:14.5px;color:#3D3D3D}
+table.t tfoot tr:first-child td{border-top:1px solid #ECECEC}
+table.t tfoot tr:last-child td{color:#141414;font-weight:500;font-size:15.5px}
+.sub2{display:block;font-size:12.5px;color:#6B6B6B;margin-top:2px;overflow:hidden;text-overflow:ellipsis}
+.spark{display:flex;align-items:flex-end;gap:1.5px;height:26px;width:100%}
+.spark span{flex:1;min-width:1px;border-radius:1px;background:#CFCFCF}
+.spark span.l{background:#141414}
+.dhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.tagy{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;background:#FAEC5C;color:#141414;font-size:13px;font-weight:500;white-space:nowrap}
+.btn:disabled{opacity:.45;cursor:default}
+.muted{color:#6B6B6B}
+.empty{height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center}
+.srch{width:300px}
+
+.fld{display:flex;flex-direction:column;gap:8px;min-width:0}
+.lab{font-size:14px;color:#3D3D3D}
+.hint{font-size:13px;color:#6B6B6B;line-height:1.4}
+.err{font-size:13px;color:#B8154F}
+.inp{height:48px;width:100%;padding:0 16px;border-radius:14px;border:1px solid #E3E3E3;background:#FAFAFA;font-size:15.5px;color:#141414;outline:none;transition:border-color .15s,background-color .15s}
+.inp:hover{border-color:#D0D0D0}
+.inp:focus{border-color:#141414;background:#FFFFFF}
+.inp.bad{border-color:#F0357A;background:#FFF7FA}
+.inp::placeholder{color:#8A8A8A}
+textarea.inp{height:auto;min-height:132px;padding:14px 16px;line-height:1.55;resize:vertical}
+select.inp{appearance:none;-webkit-appearance:none;padding-right:40px;cursor:pointer}
+.selw{position:relative}
+.selw::after{content:"";position:absolute;right:18px;top:50%;margin-top:-2px;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid #3D3D3D;pointer-events:none}
+.pre{position:relative}
+.pre .inp{padding-left:32px}
+.pre>span{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:#6B6B6B;font-size:15.5px;pointer-events:none}
+.ico-in{position:relative}
+.ico-in .inp{padding-left:42px}
+.ico-in svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);pointer-events:none}
+.ov{position:fixed;inset:0;z-index:50;background:rgba(20,20,20,.38);display:flex;align-items:flex-start;justify-content:center;padding:48px 20px;overflow-y:auto}
+.modal{width:min(760px,100%);background:#FFFFFF;border-radius:28px;box-shadow:0 24px 64px rgba(0,0,0,.18);display:flex;flex-direction:column}
+.mh{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:26px 28px 0}
+.mb{padding:22px 28px 24px;display:flex;flex-direction:column;gap:22px}
+.mf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:18px 28px 22px;border-top:1px solid #F0F0F0}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.sugg{border:1px solid #ECECEC;border-radius:18px;overflow:hidden;background:#FFFFFF}
+.sgi{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:8px 14px;border:0;border-top:1px solid #F3F3F3;background:#FFFFFF;cursor:pointer;text-align:left;font:inherit;color:#141414}
+.sgi:first-child{border-top:0}
+.sgi:hover,.sgi:focus-visible{background:#FAFAFA}
+.pickd{display:flex;align-items:center;gap:12px;padding:10px 10px 10px 12px;border-radius:18px;background:#F6F6F6}
+.qty{display:inline-flex;align-items:center;gap:2px;height:38px;padding:3px;border-radius:999px;background:#F2F2F2;flex:none}
+.qty button{width:32px;height:32px;border-radius:50%;border:0;background:transparent;cursor:pointer;font-size:17px;line-height:1;color:#141414;padding:0}
+.qty button:hover{background:#FFFFFF}
+.qty button:disabled{color:#B5B5B5;cursor:default;background:transparent}
+.qty span{min-width:28px;text-align:center;font-size:15px;font-variant-numeric:tabular-nums}
+.line{display:grid;grid-template-columns:minmax(0,1fr) auto 88px 36px;align-items:center;gap:14px;min-height:60px;padding:6px 0;border-bottom:1px solid #F3F3F3}
+.line:last-child{border-bottom:0}
+.swt{width:46px;height:28px;border-radius:999px;border:0;background:#D6D6D6;position:relative;cursor:pointer;flex:none;padding:0;transition:background-color .15s}
+.swt::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:left .15s}
+.swt.on{background:#141414}
+.swt.on::after{left:21px}
+.row-sw{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;border-bottom:1px solid #F3F3F3}
+.row-sw:last-child{border-bottom:0}
+.cbx{display:flex;align-items:center;gap:12px;min-height:44px;font-size:15px;cursor:pointer}
+.cbx input{width:20px;height:20px;margin:0;accent-color:#141414;cursor:pointer}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:60;display:inline-flex;align-items:center;gap:14px;min-height:50px;padding:0 8px 0 20px;border-radius:999px;background:#141414;color:#FFFFFF;font-size:15px;box-shadow:0 12px 30px rgba(0,0,0,.22);white-space:nowrap}
+.toast button{height:36px;padding:0 14px;border-radius:999px;border:0;background:#2E2E2E;color:#FFFFFF;cursor:pointer;font:inherit;font-size:14px}
+.toast button:hover{background:#3A3A3A}
+.tagc{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 6px 0 12px;border-radius:999px;background:#F1F1F1;font-size:14px}
+.tagc button{width:22px;height:22px;border-radius:50%;border:0;background:transparent;cursor:pointer;color:#3D3D3D;padding:0;display:inline-flex;align-items:center;justify-content:center}
+.tagc button:hover{background:#E2E2E2}
+.btn.lg{height:48px;padding:0 22px;font-size:15.5px}
+textarea,select{font:inherit;color:inherit}
+.fld>.segl,.card>.segl{align-self:flex-start}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #F2F2F2; font-family: 'Inter Tight', Inter, system-ui, sans-serif; color: #141414">
+<div style="max-width: 1360px; margin: 0 auto; padding: 24px clamp(14px, 3.5vw, 40px) 64px; display: flex; flex-direction: column; gap: 18px">
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px">
+<div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap">
+<a href="Main.dc.html" aria-label="Tillery home" style="display: inline-flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 18px; background: #FAEC5C; flex: none">
+<svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true"><rect x="3" y="3" width="9" height="9" rx="3" fill="#141414"></rect><rect x="14" y="3" width="9" height="9" rx="4.5" fill="#141414"></rect><rect x="3" y="14" width="9" height="9" rx="4.5" fill="#141414"></rect><rect x="14" y="14" width="9" height="9" rx="3" fill="#141414"></rect></svg>
+</a>
+<button class="pillbox" aria-label="Switch store, current: Hollow Pine Home" style="height: 56px; padding: 0 18px 0 8px">
+<span class="av" style="width: 40px; height: 40px; font-size: 13px; background: #E9F0E4; color: #33572A">HP</span>
+<span style="display: flex; flex-direction: column; align-items: flex-start; line-height: 1.2"><span style="font-size: 15.5px">Hollow Pine Home</span><span style="font-size: 12.5px; color: #6B6B6B; display: inline-flex; align-items: center; gap: 6px"><span style="width: 7px; height: 7px; border-radius: 50%; background: #1E9E5A"></span>38 on site now</span></span>
+<span class="caret" style="margin-left: 8px"></span>
+</button>
+</div>
+<nav class="navwrap" aria-label="Main">
+<a class="nav" href="Main.dc.html">Overview</a>
+<a class="nav on" href="Orders.dc.html" aria-current="page">Orders</a>
+<a class="nav" href="Products.dc.html">Products</a>
+<a class="nav" href="Customers.dc.html">Customers</a>
+<a class="nav" href="Marketing.dc.html">Marketing</a>
+<a class="nav" href="Reports.dc.html">Reports</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 8px">
+<button class="circ dark" aria-label="Search the store"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4 4"></path></svg></button>
+<button class="circ" aria-label="Notifications, 3 unread"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 1112 0v5l1.5 2h-15z"></path><path d="M10 20.5a2 2 0 004 0"></path></svg><span style="position: absolute; top: 12px; right: 13px; width: 8px; height: 8px; border-radius: 50%; background: #F0357A; box-shadow: 0 0 0 2px #FFFFFF"></span></button>
+<button class="circ" aria-label="Settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2.8v2.4M12 18.8v2.4M4.2 7.5l2 1.2M17.8 15.3l2 1.2M4.2 16.5l2-1.2M17.8 8.7l2-1.2"></path></svg></button>
+<button class="circ" aria-label="Account: Jordan Reyes" style="background: #141414; color: #FFFFFF; font-size: 14px; font-weight: 500">JR</button>
+</div>
+</header>
+<section class="ph">
+<div style="min-width: 0">
+<div style="display: flex; align-items: center; gap: 8px; font-size: 15px; color: #6B6B6B"><a href="Main.dc.html" style="color: #6B6B6B">Hollow Pine Home</a><span aria-hidden="true">/</span><a href="Orders.dc.html" style="color: #6B6B6B">Orders</a><span aria-hidden="true">/</span><span>Analytics</span></div>
+<h1 style="margin: 8px 0 0; font-size: 52px; font-weight: 400; letter-spacing: -0.035em; line-height: 1.05">Order analytics</h1>
+<p style="margin: 8px 0 0; font-size: 16px; color: #3D3D3D">Who buys, where from, what they buy and how long they take to decide</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px"><div class="seg" role="group" aria-label="Orders views"><a class="segb" href="Orders.dc.html" style="display: inline-flex; align-items: center">Orders</a><a class="segb on" href="Analytics.dc.html" aria-current="page" style="display: inline-flex; align-items: center">Analytics</a></div><div class="pillbox" style="cursor: default"><span class="tnum">Last 30 days · 13 Nov – 12 Dec</span></div></div>
+</section>
+
+<section aria-label="Key figures" class="kgrid">
+<sc-for list="{{ kpis }}" as="k" hint-placeholder-count="4">
+<div class="card kcard">
+<div style="display: flex; align-items: center; gap: 12px"><span style="font-size: 16px; white-space: nowrap">{{k.label}}</span><span class="{{k.cCls}}" style="margin-left: auto">{{k.chip}}</span></div>
+<div><div class="big">{{k.value}}<span class="unit">{{k.post}}</span></div>
+<div style="margin-top: 12px; font-size: 13.5px; color: #6B6B6B; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{k.note}}</div></div>
+</div>
+</sc-for>
+</section>
+
+<section class="card">
+<div class="dhead" style="align-items: flex-start">
+<div><h2 class="ctitle">From cart to paid</h2><p class="csub">Every add to cart in the last 30 days and how far it got. Only the biggest drop is flagged.</p></div>
+<div class="segl" role="group" aria-label="Device"><sc-for list="{{ devs }}" as="o" hint-placeholder-count="3"><button class="{{o.cls}}" onClick="{{ o.pick }}" aria-pressed="{{o.on}}">{{o.label}}</button></sc-for></div>
+</div>
+<div class="scroll" style="margin-top: 22px"><div style="min-width: 640px; display: flex; flex-direction: column; gap: 6px">
+<sc-for list="{{ funnel }}" as="f" hint-placeholder-count="4">
+<div style="display: grid; grid-template-columns: 190px minmax(0, 1fr) 110px; align-items: center; gap: 18px; min-height: 52px">
+<span style="line-height: 1.3"><span style="display: block; font-size: 15.5px">{{f.label}}</span><span class="hint">{{f.sub}}</span></span>
+<span style="height: 40px; display: flex; align-items: center"><span style="height: 40px; width: {{f.w}}; border-radius: 14px; background: {{f.bg}}; display: flex; align-items: center; padding: 0 14px; color: {{f.fg}}; font-size: 14px; white-space: nowrap" class="tnum">{{f.pct}}</span></span>
+<span class="tnum" style="text-align: right; font-size: 16px">{{f.n}}</span>
+</div>
+<sc-if value="{{ f.hasDrop }}" hint-placeholder-val="{{ false }}"><div style="padding-left: 208px; margin: -2px 0 2px"><span class="{{f.dropCls}}">{{f.drop}}</span></div></sc-if>
+</sc-for>
+</div></div>
+<div class="facts" style="margin-top: 18px">
+<div class="fact"><span class="flab">Sessions</span><span class="fval">{{fx.sessions}}</span></div>
+<div class="fact"><span class="flab">Added to cart</span><span class="fval">{{fx.atc}}</span></div>
+<div class="fact"><span class="flab">Conversion</span><span class="fval">{{fx.conv}}</span></div>
+<div class="fact"><span class="flab">Share of orders</span><span class="fval">{{fx.share}}</span></div>
+<div class="fact"><span class="flab">Won back by cart emails</span><span class="fval">{{fx.rec}}</span></div>
+</div>
+<p class="why"><b>Why:</b> {{fx.why}}</p>
+</section>
+
+<section class="card">
+<div class="dhead" style="align-items: flex-start">
+<div><h2 class="ctitle">How long they take to buy</h2><p class="csub">Time from the first add to cart to payment. Pick a bar for the exact count.</p></div>
+<div class="segl" role="group" aria-label="Customer type"><sc-for list="{{ segs }}" as="o" hint-placeholder-count="3"><button class="{{o.cls}}" onClick="{{ o.pick }}" aria-pressed="{{o.on}}">{{o.label}}</button></sc-for></div>
+</div>
+<div style="position: relative; display: flex; align-items: flex-end; gap: 12px; height: 250px; padding-top: 46px; margin-top: 18px">
+<sc-for list="{{ tbars }}" as="b" hint-placeholder-count="9">
+<button onClick="{{ b.pick }}" aria-pressed="{{b.on}}" aria-label="{{b.aria}}" style="position: relative; flex: 1; min-width: 0; height: 100%; border: 0; padding: 0; background: transparent; cursor: pointer; display: flex; flex-direction: column; justify-content: flex-end; align-items: center">
+<sc-if value="{{ b.on }}" hint-placeholder-val="{{ false }}"><span class="tip" style="top: {{b.tipTop}}">{{b.tip}}</span></sc-if>
+<span style="width: 100%; max-width: 92px; height: {{b.h}}; border-radius: 16px; background: {{b.bg}}"></span>
+</button>
+</sc-for>
+</div>
+<div style="display: flex; gap: 12px; margin-top: 10px" aria-hidden="true"><sc-for list="{{ tbars }}" as="b" hint-placeholder-count="9"><span style="flex: 1; min-width: 0; text-align: center; font-size: 13px; color: {{b.xc}}; white-space: nowrap">{{b.label}}</span></sc-for></div>
+<div style="display: flex; gap: 12px; margin-top: 4px" aria-hidden="true"><sc-for list="{{ tbands }}" as="t" hint-placeholder-count="3"><span style="flex: {{t.n}}; border-top: 1.5px solid #E3E3E3; padding-top: 6px; text-align: center; font-size: 12.5px; color: #6B6B6B">{{t.label}}</span></sc-for></div>
+<div class="facts" style="margin-top: 18px">
+<div class="fact"><span class="flab">Median time</span><span class="fval">{{tx.median}}</span></div>
+<div class="fact"><span class="flab">Paid in the same visit</span><span class="fval">{{tx.same}}</span></div>
+<div class="fact"><span class="flab">Took over a day</span><span class="fval">{{tx.day}}</span></div>
+<div class="fact"><span class="flab">Bought on the first visit</span><span class="fval">{{tx.first}}</span></div>
+<div class="fact"><span class="flab">Visits before buying, 4+</span><span class="fval">{{tx.many}}</span></div>
+</div>
+<p class="why"><b>Why:</b> {{tx.why}}</p>
+</section>
+
+<section class="card">
+<div class="dhead" style="align-items: flex-start">
+<div><h2 class="ctitle">Where buyers are</h2><p class="csub">Orders by delivery state. Darker means more orders. Pick a state on the map or in the list.</p></div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; padding-top: 4px">
+<span class="lg"><span class="sw" style="background: #141414"></span>Most orders</span>
+<span class="lg"><span class="sw" style="background: #E6E6E6"></span>Fewest</span>
+<span class="lg"><span class="sw" style="background: #FFFFFF; box-shadow: inset 0 0 0 2px #F0357A"></span>Delivery over 6 days</span>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 28px; margin-top: 20px; align-items: flex-start">
+<div style="flex: 1 1 560px; min-width: 0">
+<div class="scroll"><div style="min-width: 520px">
+<div style="display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); grid-template-rows: repeat(8, auto); gap: 6px" role="group" aria-label="US states">
+<sc-for list="{{ tiles }}" as="t" hint-placeholder-count="51"><button onClick="{{ t.pick }}" aria-pressed="{{t.on}}" aria-label="{{t.aria}}" title="{{t.aria}}" style="grid-column: {{t.col}}; grid-row: {{t.row}}; aspect-ratio: 1 / 1; border: 0; border-radius: 12px; background: {{t.bg}}; color: {{t.fg}}; box-shadow: {{t.ring}}; font: inherit; font-size: 12.5px; font-weight: 500; cursor: pointer; padding: 0">{{t.code}}</button></sc-for>
+</div>
+<div style="display: flex; align-items: center; gap: 6px; margin-top: 16px">
+<span class="hint" style="width: 70px">Canada</span>
+<sc-for list="{{ ctiles }}" as="t" hint-placeholder-count="3"><button onClick="{{ t.pick }}" aria-pressed="{{t.on}}" aria-label="{{t.aria}}" title="{{t.aria}}" style="width: 48px; height: 48px; border: 0; border-radius: 12px; background: {{t.bg}}; color: {{t.fg}}; box-shadow: {{t.ring}}; font: inherit; font-size: 12.5px; font-weight: 500; cursor: pointer; padding: 0">{{t.code}}</button></sc-for>
+</div>
+</div></div>
+</div>
+<div style="flex: 1 1 440px; min-width: 0">
+<div class="scroll">
+<table class="t sm" style="min-width: 420px">
+<thead><tr><th scope="col" style="width: 40%">Top 10 states</th><th scope="col" style="width: 18%; text-align: right">Orders</th><th scope="col" style="width: 22%; text-align: right">Revenue</th><th scope="col" style="width: 20%; text-align: right">Delivery</th></tr></thead>
+<tbody>
+<sc-for list="{{ top }}" as="r" hint-placeholder-count="10">
+<tr class="{{r.trCls}}"><td><button class="idb" onClick="{{ r.pick }}" aria-pressed="{{r.on}}">{{r.name}}</button></td><td class="tnum" style="text-align: right">{{r.orders}}</td><td class="tnum" style="text-align: right">{{r.rev}}</td><td class="tnum" style="text-align: right">{{r.days}}</td></tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="facts" style="margin-top: 20px">
+<div class="fact"><span class="flab">State</span><span class="fval">{{sx.name}}</span></div>
+<div class="fact"><span class="flab">Orders</span><span class="fval">{{sx.orders}}</span></div>
+<div class="fact"><span class="flab">Revenue</span><span class="fval">{{sx.rev}}</span></div>
+<div class="fact"><span class="flab">Avg. order</span><span class="fval">{{sx.aov}}</span></div>
+<div class="fact"><span class="flab">Delivery time</span><span class="fval" style="color: {{sx.dColor}}">{{sx.days}}</span></div>
+<div class="fact"><span class="flab">Best seller</span><span class="fval">{{sx.top}}</span></div>
+</div>
+<p class="why"><b>Why:</b> {{sx.why}}</p>
+</section>
+
+<section class="card">
+<div><h2 class="ctitle">What they buy</h2><p class="csub">Products that appear in the most orders, and the pairs people buy together.</p></div>
+<div class="facts" style="margin-top: 18px">
+<div class="fact"><span class="flab">1 item</span><span class="fval">{{bk.one}} of orders</span></div>
+<div class="fact"><span class="flab">2 items</span><span class="fval">{{bk.two}} of orders</span></div>
+<div class="fact"><span class="flab">3 or more</span><span class="fval">{{bk.three}} of orders</span></div>
+<div class="fact"><span class="flab">Items per order</span><span class="fval">{{bk.ipo}}</span></div>
+<div class="fact"><span class="flab">Avg. order</span><span class="fval">{{bk.aov}}</span></div>
+</div>
+<div class="scroll" style="margin-top: 10px">
+<table class="t" style="min-width: 900px">
+<thead><tr><th scope="col" style="width: 30%">Product</th><th scope="col" style="width: 12%; text-align: right">Orders with it</th><th scope="col" style="width: 24%; padding-left: 24px">Share of all orders</th><th scope="col" style="width: 10%; text-align: right">Avg. qty</th><th scope="col" style="width: 12%; text-align: right">New buyers</th><th scope="col" style="width: 12%; text-align: right">Net sales</th></tr></thead>
+<tbody>
+<sc-for list="{{ buy }}" as="b" hint-placeholder-count="8">
+<tr><td><span style="display: block">{{b.name}}</span><span class="sub2">{{b.cat}}</span></td><td class="tnum" style="text-align: right">{{b.orders}}</td>
+<td style="padding-left: 24px"><div style="display: flex; align-items: center; gap: 10px"><span class="share"><span style="width: {{b.w}}"></span></span><span class="tnum" style="width: 40px; font-size: 13.5px; color: #3D3D3D">{{b.share}}</span></div></td>
+<td class="tnum" style="text-align: right">{{b.q}}</td><td class="tnum" style="text-align: right">{{b.newp}}</td><td class="tnum" style="text-align: right">{{b.net}}</td></tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+<h3 style="margin: 26px 0 0; font-size: 17px; font-weight: 500">Bought together</h3>
+<p class="csub">Lift is how much more often the pair appears than chance would predict.</p>
+<div class="scroll" style="margin-top: 8px">
+<table class="t sm" style="min-width: 760px">
+<thead><tr><th scope="col" style="width: 58%">Pair</th><th scope="col" style="width: 14%; text-align: right">Orders</th><th scope="col" style="width: 12%; text-align: right">Lift</th><th scope="col" style="width: 16%; text-align: right">Cross-sell</th></tr></thead>
+<tbody>
+<sc-for list="{{ pairs }}" as="p" hint-placeholder-count="5">
+<tr><td>{{p.a}} <span class="muted">+</span> {{p.b}}</td><td class="tnum" style="text-align: right">{{p.n}}</td><td class="tnum" style="text-align: right">{{p.lift}}</td><td style="text-align: right"><span class="{{p.cls}}">{{p.status}}</span></td></tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+<p class="why"><b>Why:</b> Linen napkins and the tablecloth have the strongest pull at 4.1×, but they are not cross-sold anywhere yet. Adding the tablecloth to the napkins' "Goes well with" row is the easiest win on this page.</p>
+</section>
+
+<section class="card">
+<div class="dhead" style="align-items: flex-start">
+<div><h2 class="ctitle">When they buy</h2><p class="csub">Orders by weekday and hour over the last 30 days. Bigger, darker dots mean more orders. Times are the store's time zone.</p></div>
+<span class="lg"><span class="dt" style="background: #141414"></span>Busiest</span>
+</div>
+<div class="scroll" style="margin-top: 18px">
+<div style="min-width: 880px">
+<div style="display: grid; grid-template-columns: 52px repeat(24, minmax(0, 1fr)); gap: 4px; align-items: center">
+<span></span><sc-for list="{{ hours }}" as="h" hint-placeholder-count="24"><span class="tnum" style="text-align: center; font-size: 11.5px; color: #6B6B6B">{{h}}</span></sc-for>
+<sc-for list="{{ heat }}" as="r" hint-placeholder-count="7"><span style="font-size: 13.5px; color: #3D3D3D; height: 30px; display: flex; align-items: center">{{r.day}}</span><sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="24"><span title="{{c.t}}" style="height: 30px; display: flex; align-items: center; justify-content: center"><span style="width: {{c.s}}; height: {{c.s}}; border-radius: 50%; background: {{c.bg}}"></span></span></sc-for></sc-for>
+</div>
+</div>
+</div>
+<div class="facts" style="margin-top: 18px">
+<div class="fact"><span class="flab">Busiest hour</span><span class="fval">{{wx.peak}}</span></div>
+<div class="fact"><span class="flab">Busiest day</span><span class="fval">{{wx.day}}</span></div>
+<div class="fact"><span class="flab">Quietest day</span><span class="fval">{{wx.quiet}}</span></div>
+<div class="fact"><span class="flab">Ordered 18:00–23:00</span><span class="fval">{{wx.evening}}</span></div>
+</div>
+<p class="why"><b>Why:</b> {{wx.why}}</p>
+</section>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4190}}'>
+
+var MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+var WD = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+var TINTS = [["#EDEBFF","#4B3FB5"],["#E2EEFB","#1D5FAD"],["#E6F1E0","#3A6B22"],["#F4ECE2","#7A4F1E"],["#EEEEEE","#3D3D3D"],["#E7F1F3","#255C68"]];
+var comma = function (n) { var neg = n < 0; var s = Math.round(Math.abs(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ","); return (neg ? "−" : "") + s; };
+var money = function (n) { return (n < 0 ? "−$" : "$") + comma(Math.abs(n)); };
+var money2 = function (n) { var a = Math.abs(n), w = Math.floor(a), c = Math.round((a - w) * 100); if (c === 100) { w += 1; c = 0; } return (n < 0 ? "−$" : "$") + comma(w) + "." + (c < 10 ? "0" : "") + c; };
+var kfmt = function (n) { return (n / 1000).toFixed(1) + "k"; };
+var signed = function (v, d, suf) { var s = Math.abs(v).toFixed(d) + (suf || ""); return (v > 0.0001 ? "+" : (v < -0.0001 ? "−" : "")) + s; };
+var initials = function (n) { var p = n.replace(/[()&]/g, " ").trim().split(/\s+/); return (p[0][0] + (p.length > 1 ? p[p.length - 1][0] : "")).toUpperCase(); };
+var tint = function (n) { var h = 0; for (var i = 0; i < n.length; i++) h = (h * 31 + n.charCodeAt(i)) % 997; return TINTS[h % TINTS.length]; };
+var hhmm = function (m) { var h = Math.floor(m / 60), mm = m % 60; return (h < 10 ? "0" : "") + h + ":" + (mm < 10 ? "0" : "") + mm; };
+var cap = function (s) { return s.charAt(0).toUpperCase() + s.slice(1); };
+var dcls = function (d, flip) { if (flip) d = -d; return "delta " + (d > 0.05 ? "dg" : (d < -0.05 ? "dr" : "dn")); };
+
+var D = {"rows":[["AK","Alaska",0,0,13,554,7.4,"Stoneware mug, charcoal",64],["ME","Maine",10,0,39,1520,4.9,"Soy candle, cedar & fig",67],["WI","Wisconsin",5,1,88,3564,3.9,"Soy candle, winter citrus",65],["VT","Vermont",9,1,44,1688,4.8,"Brass taper holders (2)",74],["NH","New Hampshire",10,1,35,1311,4.8,"Stoneware mug, charcoal",58],["WA","Washington",0,2,219,9376,2.1,"Beeswax tapers (6)",63],["ID","Idaho",1,2,26,1106,2.6,"Wool throw, moss",74],["MT","Montana",2,2,22,965,3.1,"Beeswax tapers (6)",63],["ND","North Dakota",3,2,7,277,3.6,"Soy candle, cedar & fig",60],["MN","Minnesota",4,2,132,5410,3.7,"Stoneware mug, charcoal",73],["IL","Illinois",5,2,219,8487,3.9,"Wool throw, moss",60],["MI","Michigan",6,2,110,4175,4.1,"Wool throw, moss",72],["NY","New York",8,2,439,18117,4.6,"Soy candle, winter citrus",60],["MA","Massachusetts",9,2,176,6702,4.7,"Brass taper holders (2)",64],["OR","Oregon",0,3,197,8317,1.6,"Soy candle, cedar & fig",61],["NV","Nevada",1,3,39,1605,2.4,"Soy candle, cedar & fig",61],["WY","Wyoming",2,3,9,353,3.2,"Brass taper holders (2)",61],["SD","South Dakota",3,3,9,357,3.6,"Soy candle, winter citrus",59],["IA","Iowa",4,3,31,1326,3.8,"Beeswax tapers (6)",74],["IN","Indiana",5,3,53,2069,4.0,"Soy candle, winter citrus",73],["OH","Ohio",6,3,110,4403,4.2,"Wool throw, moss",70],["PA","Pennsylvania",7,3,176,6603,4.4,"Soy candle, cedar & fig",59],["NJ","New Jersey",8,3,132,5363,4.6,"Soy candle, cedar & fig",69],["CT","Connecticut",9,3,53,2243,4.7,"Beeswax tapers (6)",61],["RI","Rhode Island",10,3,35,1368,4.7,"Soy candle, winter citrus",73],["CA","California",0,4,567,21543,2.3,"Beeswax tapers (6)",61],["UT","Utah",1,4,66,2533,2.7,"Soy candle, winter citrus",60],["CO","Colorado",2,4,176,6608,3.1,"Beeswax tapers (6)",69],["NE","Nebraska",3,4,18,781,3.6,"Beeswax tapers (6)",58],["MO","Missouri",4,4,66,2497,3.8,"Beeswax tapers (6)",62],["KY","Kentucky",5,4,31,1312,4.1,"Soy candle, cedar & fig",58],["WV","West Virginia",6,4,9,351,4.3,"Brass taper holders (2)",72],["VA","Virginia",7,4,110,4198,4.4,"Beeswax tapers (6)",73],["MD","Maryland",8,4,88,3353,4.5,"Wool throw, moss",65],["DE","Delaware",9,4,13,509,4.6,"Soy candle, cedar & fig",63],["AZ","Arizona",1,5,88,3387,2.8,"Soy candle, cedar & fig",59],["NM","New Mexico",2,5,35,1526,3.2,"Wool throw, moss",74],["KS","Kansas",3,5,26,1102,3.6,"Soy candle, winter citrus",71],["AR","Arkansas",4,5,13,528,4.0,"Stoneware mug, charcoal",61],["TN","Tennessee",5,5,88,3561,4.1,"Beeswax tapers (6)",67],["NC","North Carolina",6,5,132,5401,4.4,"Stoneware mug, charcoal",72],["SC","South Carolina",7,5,53,2282,4.5,"Soy candle, cedar & fig",73],["DC","Washington, DC",8,5,35,1326,4.5,"Soy candle, cedar & fig",62],["OK","Oklahoma",3,6,26,975,3.8,"Brass taper holders (2)",61],["LA","Louisiana",4,6,31,1262,4.3,"Brass taper holders (2)",60],["MS","Mississippi",5,6,9,382,4.4,"Wool throw, moss",61],["AL","Alabama",6,6,26,1133,4.4,"Beeswax tapers (6)",67],["GA","Georgia",7,6,132,5333,4.5,"Beeswax tapers (6)",70],["HI","Hawaii",0,7,22,851,6.8,"Brass taper holders (2)",71],["TX","Texas",3,7,351,15051,3.7,"Stoneware mug, charcoal",60],["FL","Florida",8,7,219,9408,4.9,"Stoneware mug, charcoal",68],["ON","Ontario",1,9,79,3717,6.1,"Stoneware mug, charcoal",73],["BC","British Columbia",3,9,61,2819,6.4,"Brass taper holders (2)",77],["QC","Quebec",5,9,26,1233,6.9,"Brass taper holders (2)",78]],"buy":[["Soy candle, cedar & fig","Candles",578,1.03,56,18510],["Stoneware mug, charcoal","Kitchen & dining",571,1.18,54,11101],["Soy candle, winter citrus","Candles",443,1.03,56,14186],["Brass taper holders (2)","Decor",347,1.03,52,10453],["Pillar candle, tall","Candles",319,1.18,54,8279],["Stoneware mug, oat","Kitchen & dining",305,1.18,61,5929],["Ceramic planter, small","Ceramics & vases",286,1.18,54,8017],["Beeswax tapers (6)","Candles",246,1.18,59,4511]],"basket":[78,17,5],"pairs":[["Beeswax tapers (6)","Brass taper holders (2)",212,3.4],["Stoneware mug, oat","Stoneware mug, charcoal",188,2.9],["Soy candle, cedar & fig","Soy candle, winter citrus",141,2.2],["Linen napkin set (4), sage","Linen tablecloth, natural",96,4.1],["Wool throw, moss","Bouclé cushion cover",74,2.6]],"heat":[[8,4,4,4,4,4,8,16,28,36,40,40,43,47,47,47,43,43,47,64,59,49,28,16],[6,3,3,3,3,3,6,12,21,27,29,29,32,35,35,35,32,32,35,48,44,37,21,12],[6,3,3,3,3,3,6,12,21,27,30,30,33,36,36,36,33,33,36,49,45,37,21,12],[6,3,3,3,3,3,6,13,22,28,31,31,34,38,38,38,34,34,38,51,47,39,22,13],[11,5,5,5,5,5,11,21,37,48,53,53,59,64,64,64,59,59,64,87,80,67,37,21],[10,5,5,5,5,5,10,20,35,56,62,62,68,74,59,59,54,54,59,80,74,62,35,20],[6,3,3,3,3,3,6,12,21,34,38,38,42,45,36,36,33,33,36,64,59,49,21,12]],"ord30":5009,"rev30":201623};
+
+var FUN = {
+  all: { label: "All devices", s: 145171, f: [14370, 7960, 6410, 5009], why: "The biggest drop is from cart to checkout: 45% of carts never start checkout, and 49% on mobile. Shipping costs first appear at checkout, so showing the free-shipping-over-$75 progress in the cart is the first fix to try." },
+  mob: { label: "Mobile", s: 92909, f: [8640, 4370, 3280, 2420], why: "Mobile brings 64% of visits but 48% of orders. Only half of mobile carts reach checkout, against 62% on desktop. Apple Pay in the cart drawer would skip the checkout start step completely." },
+  desk: { label: "Desktop", s: 45003, f: [5160, 3180, 2800, 2370], why: "Desktop converts at 5.27%, twice the mobile rate. Most wholesale and gift-set orders come from desktop, where people compare products in tabs." },
+  tab: { label: "Tablet", s: 7259, f: [570, 410, 330, 219], why: "Small but steady. Tablet buyers have the biggest baskets, at $46.10 an order, mostly evening browsing on the sofa." }
+};
+var TB = ["<5m", "5–15m", "15–30m", "30–60m", "1–3h", "3–24h", "1–3d", "3–7d", "7d+"];
+var TD = {
+  all: { label: "All buyers", d: [14, 29, 17, 9, 7, 8, 10, 4, 2], median: "18 minutes", first: [58, 22, 9, 11], why: "Most orders are quick: 60% pay within 30 minutes of adding to cart. The long tail is gift shoppers who save a cart and come back, often after the cart email at 4 hours." },
+  newc: { label: "New", d: [9, 21, 15, 10, 9, 11, 14, 7, 4], median: "41 minutes", first: [44, 27, 13, 16], why: "New customers take longer, with a median of 41 minutes, and 1 in 4 come back on another day to finish. The 4-hour cart email brings back about 1 in 9 of them." },
+  ret: { label: "Returning", d: [23, 42, 20, 7, 3, 2, 2, 1, 0], median: "9 minutes", first: [76, 15, 5, 4], why: "Returning customers know what they want: half pay within 9 minutes and 95% in the same visit. They rarely need a reminder." }
+};
+var DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], DAYL = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+var pct1 = function (a, b) { return (a / b * 100).toFixed(1) + "%"; };
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { dev: "all", seg: "all", bucket: 1, st: "CA" }; }
+  renderVals() {
+    var self = this, st = this.state;
+    var mkSeg = function (key, opts) { return opts.map(function (o) { var on = st[key] === o[0]; return { label: o[1], on: on, cls: on ? "segb on" : "segb", pick: function () { var u = {}; u[key] = o[0]; self.setState(u); } }; }); };
+    var kpis = [
+      { label: "Orders", value: comma(D.ord30), post: "", chip: "+40.4%", cCls: "delta dg", note: "vs 3,567 in the 30 days before" },
+      { label: "Conversion", value: "3.45", post: "%", chip: "+0.13 pts", cCls: "delta dg", note: "145,171 visits to the store" },
+      { label: "Median time to buy", value: "18", post: " min", chip: "−3 min", cCls: "delta dg", note: "From first add to cart to payment" },
+      { label: "Carts not bought", value: "65.1", post: "%", chip: "412 won back", cCls: "delta dn", note: "Of 14,370 carts, by the cart emails" }
+    ];
+    // funnel
+    var F = FUN[st.dev], steps = ["Added to cart", "Started checkout", "Entered delivery", "Paid"];
+    var drops = F.f.slice(1).map(function (v, i) { return 1 - v / F.f[i]; });
+    var worst = drops.indexOf(Math.max.apply(null, drops));
+    var funnel = steps.map(function (lab, i) {
+      var last = i === 3, n = F.f[i], w = n / F.f[0];
+      return { label: lab, sub: i === 0 ? pct1(n, F.s) + " of visits" : pct1(n, F.f[0]) + " of carts", n: comma(n), w: (w * 100).toFixed(1) + "%", pct: Math.round(w * 100) + "%",
+        bg: last ? "#141414" : "repeating-linear-gradient(135deg,#DCDCDC 0 2px,#F3F3F3 2px 6px)", fg: last ? "#FFFFFF" : "#141414",
+        hasDrop: i < 3, drop: "−" + comma(F.f[i] - F.f[i + 1]) + " dropped here, " + Math.round(drops[i] * 100) + "%", dropCls: i === worst ? "chip c-pl" : "chip c-g" };
+    });
+    var fx = { sessions: comma(F.s), atc: pct1(F.f[0], F.s), conv: (F.f[3] / F.s * 100).toFixed(2) + "%", share: Math.round(F.f[3] / 5009 * 100) + "% of orders", rec: st.dev === "all" ? "412 orders · $17.9k" : (st.dev === "mob" ? "251 orders" : (st.dev === "desk" ? "148 orders" : "13 orders")), why: F.why };
+    // time
+    var T = TD[st.seg], mx = Math.max.apply(null, T.d), b = Math.min(st.bucket, 8);
+    var tbars = T.d.map(function (v, i) {
+      var on = i === b, hP = v / mx * 100;
+      return { label: TB[i], on: on, h: Math.max(2, hP).toFixed(1) + "%", bg: on ? "#141414" : "repeating-linear-gradient(135deg,#DCDCDC 0 2px,#F3F3F3 2px 6px)",
+        tip: v + "% · " + comma(Math.round(v / 100 * (st.seg === "all" ? 5009 : (st.seg === "newc" ? 3306 : 1703)))) + " orders", tipTop: (100 - hP).toFixed(1) + "%",
+        xc: on ? "#141414" : "#6B6B6B", aria: TB[i] + ", " + v + " percent of orders", pick: function () { self.setState({ bucket: i }); } };
+    });
+    var same = T.d[0] + T.d[1] + T.d[2] + T.d[3] + T.d[4];
+    var tx = { median: T.median, same: same + "%", day: (T.d[6] + T.d[7] + T.d[8]) + "%", first: T.first[0] + "%", many: T.first[3] + "%", why: T.why };
+    // where
+    var R = D.rows, us = R.filter(function (r) { return r[3] < 9; }), cn = R.filter(function (r) { return r[3] === 9; });
+    var maxO = Math.max.apply(null, us.map(function (r) { return r[4]; }));
+    var tile = function (r) {
+      var on = r[0] === st.st, t = Math.sqrt(r[4] / maxO), g = Math.round(230 - t * 210);
+      var bg = on ? "#FAEC5C" : "rgb(" + g + "," + g + "," + g + ")";
+      return { code: r[0], col: r[2] + 1, row: r[3] + 1, on: on, bg: bg, fg: on ? "#141414" : (t > 0.45 ? "#FFFFFF" : "#141414"),
+        ring: r[6] > 6 ? "inset 0 0 0 2px #F0357A" : "none", aria: r[1] + ", " + comma(r[4]) + " orders", pick: function () { self.setState({ st: r[0] }); } };
+    };
+    var ranked = us.slice().sort(function (a, b2) { return b2[4] - a[4]; });
+    var top = ranked.slice(0, 10).map(function (r) { var on = r[0] === st.st; return { name: r[1], on: on, trCls: on ? "on" : "", orders: comma(r[4]), rev: "$" + kfmt(r[5]), days: r[6].toFixed(1) + " days", pick: function () { self.setState({ st: r[0] }); } }; });
+    var s = R.filter(function (r) { return r[0] === st.st; })[0];
+    var isCa = s[3] === 9, rank = isCa ? 0 : ranked.indexOf(s) + 1;
+    var ord = function (n) { var t = n % 100; if (t >= 11 && t <= 13) return n + "th"; return n + (["th", "st", "nd", "rd"][n % 10] || "th"); };
+    var why = isCa ? s[1] + " is part of Canada, " + comma(cn.reduce(function (a, r) { return a + r[4]; }, 0)) + " orders in all. Duties are paid at checkout, so there are no surprise fees on delivery, but parcels take " + s[6].toFixed(1) + " days." :
+      s[1] + " is " + ord(rank) + " by orders, with " + Math.round(s[4] / D.ord30 * 1000) / 10 + "% of the total. Parcels leave the Portland studio and take " + s[6].toFixed(1) + " days on average." + (s[6] > 6 ? " That is slower than the 5-day promise, so checkout suggests express delivery here." : (s[6] < 2.5 ? " Close to the studio, so most arrive within two days." : ""));
+    var sx = { name: s[1], orders: comma(s[4]), rev: "$" + comma(s[5]), aov: "$" + (s[5] / s[4]).toFixed(2), days: s[6].toFixed(1) + " days", dColor: s[6] > 6 ? "#B8154F" : "#141414", top: s[7], why: why };
+    // buy
+    var buy = D.buy.map(function (b) { return { name: b[0], cat: b[1], orders: comma(b[2]), w: (b[2] / D.buy[0][2] * 100).toFixed(0) + "%", share: pct1(b[2], D.ord30), q: b[3].toFixed(2), newp: b[4] + "%", net: "$" + comma(b[5]) }; });
+    var pairs = D.pairs.map(function (p, i) { var live = i < 2; return { a: p[0], b: p[1], n: comma(p[2]), lift: p[3].toFixed(1) + "×", status: live ? "In cart" : "Not set up", cls: live ? "chip c-gr" : (p[3] >= 4 ? "chip c-pl" : "chip c-g") }; });
+    var bk = { one: D.basket[0] + "%", two: D.basket[1] + "%", three: D.basket[2] + "%", ipo: "1.21", aov: "$" + (D.rev30 / D.ord30).toFixed(2) };
+    // when
+    var H = D.heat, hmax = 0, peak = [0, 0];
+    H.forEach(function (r, i) { r.forEach(function (v, h) { if (v > hmax) { hmax = v; peak = [i, h]; } }); });
+    var dayTot = H.map(function (r) { return r.reduce(function (a, v) { return a + v; }, 0); });
+    var hours = []; for (var h = 0; h < 24; h++) hours.push(h % 3 === 0 ? (h < 10 ? "0" : "") + h : "·");
+    var heat = H.map(function (r, i) { return { day: DAYS[i], cells: r.map(function (v, hh) { var t = v / hmax; return { s: Math.max(4, Math.round(6 + t * 18)) + "px", bg: "rgb(" + Math.round(225 - t * 205) + "," + Math.round(225 - t * 205) + "," + Math.round(225 - t * 205) + ")", t: DAYL[i] + " " + (hh < 10 ? "0" : "") + hh + ":00 · " + v + " orders in 30 days" }; }) }; });
+    var allT = dayTot.reduce(function (a, v) { return a + v; }, 0), eve = 0;
+    H.forEach(function (r) { for (var x = 18; x < 23; x++) eve += r[x]; });
+    var di = dayTot.indexOf(Math.max.apply(null, dayTot)), qi = dayTot.indexOf(Math.min.apply(null, dayTot));
+    var wx = { peak: DAYL[peak[0]] + ", " + (peak[1] < 10 ? "0" : "") + peak[1] + ":00", day: DAYL[di] + " · " + comma(dayTot[di]), quiet: DAYL[qi] + " · " + comma(dayTot[qi]), evening: Math.round(eve / allT * 100) + "% of orders",
+      why: "Most buying happens in the evening, with " + Math.round(eve / allT * 100) + "% of orders between 18:00 and 23:00. Friday and Saturday look biggest because Black Friday weekend falls in this window; without it, Saturday still leads and Tuesday is quietest. Emails go out at 07:00 but are opened most at 20:00, so try a 19:00 send for the Last order dates email on 15 Dec." };
+    return { kpis: kpis, devs: mkSeg("dev", [["all", "All"], ["mob", "Mobile"], ["desk", "Desktop"], ["tab", "Tablet"]]), funnel: funnel, fx: fx,
+      segs: mkSeg("seg", [["all", "All buyers"], ["newc", "New"], ["ret", "Returning"]]), tbars: tbars, tbands: [{ n: 5, label: "Same visit" }, { n: 1, label: "Same day" }, { n: 3, label: "Came back later" }], tx: tx,
+      tiles: us.map(tile), ctiles: cn.map(tile), top: top, sx: sx, buy: buy, pairs: pairs, bk: bk, hours: hours, heat: heat, wx: wx };
+  }
+}
+
+</script>
+</body>
+</html>

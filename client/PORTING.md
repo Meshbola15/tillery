@@ -1,0 +1,25 @@
+# Porting a design page to React
+
+The design export lives in `design/*.dc.html` (project root). Each file has:
+1. `<helmet>` with a `<style>` block. **Already extracted** to `client/src/pages/<Name>.css`, scoped under `.pg-<scope>` (see `scripts/extract-page-css.mjs`). Do not hand-edit the generated part; if you need extra rules, append them at the end of that file inside a second `.pg-<scope> { }` block.
+2. A template inside `<x-dc>`: plain HTML plus `{{ expr }}` bindings, `<sc-for list="{{ xs }}" as="x">` loops and `<sc-if value="{{ cond }}">` conditionals. `hint-placeholder-*` attributes are editor hints: ignore them. `onClick="{{ fn }}"` / `onInput` / `onChange` are React-style handlers.
+3. A `<script type="text/x-dc">` with seed data (`var X = ...`), helpers, and `class Component extends DCLogic` whose `renderVals()` returns the values the template binds to, using `this.state` / `this.setState`.
+
+## Target
+- One default-exported function component per page in `client/src/pages/<Name>.tsx`, with `import './<Name>.css'`.
+- Wrap the page in `<PageShell scope="pg-<scope>" title="...">` from `../components/PageShell` (it renders the shared header and the max-width wrapper, so **do not** port the design's `<header>` or the two outer wrapper `<div>`s). Login is the exception: no PageShell, render its own root `<div className="pg-login">`.
+- Reproduce the design pixel-for-pixel: same markup structure, same class names, same inline styles (converted to React style objects, numbers for px), same copy, same SVG icons (camelCase attributes: `strokeWidth`, `strokeLinecap`, `viewBox` stays). `class` → `className`, `for` → `htmlFor`, `aria-*` stays as is.
+- Port `renderVals()` logic faithfully into the component (use `useState` + plain derived values or `useMemo`). Keep every interaction the design has: tabs, sorting, paging, search, selecting rows/bars/days, toggles, modals, form validation, inline actions (Ship, Reorder, Turn off...).
+- Seed data: move the design's `var` data verbatim into `client/src/data/pages/<scope>.ts` as typed `export const`s (tuples are fine; add a comment naming each tuple index). Do not change numbers or copy.
+- Shared helpers are in `client/src/lib/format.ts` (`comma`, `money`, `money2`, `kfmt`, `pct`, `signed`, `initials`, `tint`, `TINTS`, `hhmm`, `cap`, `dcls`, `MON`, `WD`, `asset`). Use them instead of re-declaring. If a page's helper differs from these (check!), keep a local copy with the page's behaviour.
+- Products: wherever the design shows a product initials tile (`<span class="sku" ...>` with 2 letters), render `<ProductThumb name={productName} size={38} radius={12} />` from `../components/ProductThumb` instead (same size/radius as the design tile). It shows the product photo when one exists and falls back to the same initials tile. Product catalog lookups: `productByName`, `productBySku`, `productBySlug`, `products` from `../data/catalog` (types in `../data/types.ts`). The generated JSON may still be being written by another process; if `client/src/data/generated/*.json` is missing or `[]`, your code must still compile and render (fallbacks).
+- Navigation: design links like `href="Orders.dc.html"` become react-router `<Link to="/orders">`. Routes: `/` overview, `/orders`, `/orders/analytics`, `/products`, `/products/:slug` (product editor; slug from the catalog, e.g. `wool-throw-moss`), `/customers`, `/marketing`, `/reports`, `/login`. Import from `react-router` (v8, not react-router-dom).
+- Actions that would need a server (export CSV, run report, send email, sync audience, print) should do the design's local state change if it has one, otherwise call `useToast()` from `../components/Toast` with a short honest message. "Export as CSV" can actually download a CSV built from the table data via a Blob — prefer real behaviour when it is cheap.
+- Text: keep the design's typographic characters (− minus, –, ×, ·, …).
+- TypeScript strict-ish: `noUnusedLocals`, `noUnusedParameters`, `verbatimModuleSyntax` (use `import type`), `erasableSyntaxOnly` (no enums, no parameter properties).
+
+## Check your work
+From `client/`: `~/Library/pnpm/pnpm exec tsc -b` must pass for your files (ignore errors in files owned by other agents). Then compare visually: a static server for the design runs at `http://localhost:8765/<File>.dc.html`; start the app with `~/Library/pnpm/pnpm exec vite --port <your port> --strictPort` (pick the port you were given) and screenshot both at 1440 wide with Playwright:
+`node /private/tmp/claude-501/s/610353710257/scratchpad/shot/shot.js <baseUrl> <outDir> <path...>` (env `CHROME` = `$HOME/Library/Caches/ms-playwright/chromium-1254/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing`; app paths are like `#/orders`). Look at both images and fix differences. Stop your vite server when done (kill the pid you started, nothing else).
+
+Do not edit files outside the ones you own, except appending to `client/src/lib/format.ts` is NOT allowed (keep local helpers instead). Do not install packages.

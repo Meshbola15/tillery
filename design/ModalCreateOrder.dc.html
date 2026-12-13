@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tillery — Create order</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F2F2F2}
+*{box-sizing:border-box}
+a{color:#141414;text-decoration:none}a:hover{color:#3D3D3D}
+button,input{font:inherit;color:inherit}
+.tnum{font-variant-numeric:tabular-nums}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #141414;outline-offset:2px}
+.card{background:#FFFFFF;border-radius:28px;padding:26px 26px 24px;min-width:0}
+.ctitle{margin:0;font-size:22px;font-weight:400;letter-spacing:-0.01em;color:#141414;white-space:nowrap}
+.csub{margin:4px 0 0;font-size:14.5px;color:#6B6B6B}
+.navwrap{display:inline-flex;align-items:center;gap:2px;padding:5px;border-radius:999px;background:#FFFFFF;flex-wrap:wrap}
+.nav{display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:999px;font-size:16px;color:#3D3D3D;white-space:nowrap;transition:background-color .15s,color .15s}
+.nav:hover{background:#F4F4F4;color:#141414}
+.nav.on{background:#141414;color:#FFFFFF}
+.circ{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;border:0;background:#FFFFFF;color:#141414;cursor:pointer;padding:0;position:relative;flex:none;transition:background-color .15s}
+.circ:hover{background:#FAFAFA}
+.circ.dark{background:#141414;color:#FFFFFF}
+.circ.dark:hover{background:#2A2A2A}
+.circ.sm{width:40px;height:40px;background:#F4F4F4}
+.circ.sm:hover{background:#ECECEC}
+.seg{display:inline-flex;align-items:center;gap:2px;padding:5px;border-radius:999px;background:#FFFFFF}
+.segb{height:40px;min-width:52px;padding:0 16px;border-radius:999px;border:0;background:transparent;font-size:16px;color:#3D3D3D;cursor:pointer;white-space:nowrap;transition:background-color .15s,color .15s}
+.segb:hover{background:#F4F4F4;color:#141414}
+.segb.on{background:#141414;color:#FFFFFF}
+.segl{display:inline-flex;align-items:center;gap:2px;padding:4px;border-radius:999px;background:#F4F4F4;max-width:100%;overflow-x:auto}
+.segl .segb{height:34px;min-width:0;padding:0 14px;font-size:15px}
+.segl .segb:hover{background:#ECECEC}
+.segl .segb.on{background:#FFFFFF;color:#141414;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.pillbox{display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 20px;border-radius:999px;background:#FFFFFF;font-size:16px;color:#141414;white-space:nowrap;border:0;cursor:pointer}
+.pillbox:hover{background:#FAFAFA}
+.caret{display:inline-block;width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid #3D3D3D}
+.big{font-size:46px;font-weight:400;letter-spacing:-0.035em;line-height:1;color:#141414;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cur{font-size:0.5em;vertical-align:0.72em;color:#767676;letter-spacing:0;margin-right:1px}
+.unit{font-size:0.5em;vertical-align:0.72em;color:#767676;letter-spacing:0;margin-left:2px}
+.delta{display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 10px;border-radius:999px;font-size:13.5px;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dg{background:#E3F5EA;color:#137A45}
+.dr{background:#FFE5EF;color:#B8154F}
+.dn{background:#F1F1F1;color:#3D3D3D}
+.ico{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:#F4F4F4;color:#141414;flex:none}
+.wave{display:flex;align-items:flex-end;gap:3px;height:40px;flex:0 1 100px;min-width:0;overflow:hidden;justify-content:flex-end}
+.wave span{flex:1;min-width:2px;max-width:8px;border-radius:2px;background:#DADADA}
+.wave.dense{gap:1px}
+.bars.dense,.xrow.dense{gap:3px}
+.xrow{display:flex;gap:8px;margin-top:10px}
+.wave span.last{background:#141414}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));border:1px solid #ECECEC;border-radius:18px;overflow:hidden}
+.fact{padding:14px 18px;border-left:1px solid #ECECEC;min-width:0}
+.fact:first-child{border-left:0}
+.flab{display:block;font-size:13px;color:#6B6B6B;white-space:nowrap}
+.fval{display:block;margin-top:4px;font-size:16px;color:#141414;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.why{margin:12px 2px 0;font-size:14.5px;color:#3D3D3D;line-height:1.45}
+.why b{font-weight:500;color:#141414}
+.bars{position:relative;display:flex;align-items:flex-end;gap:8px;height:250px;padding-top:44px}
+.barcol{position:relative;flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;border:0;background:transparent;padding:0;cursor:pointer}
+.bar{width:100%;max-width:46px;border-radius:999px;background:repeating-linear-gradient(135deg,#E3E3E3 0 2px,#F5F5F5 2px 6px);transition:filter .15s}
+.bar.low{background:repeating-linear-gradient(135deg,#F7B9CF 0 2px,#FFF0F5 2px 6px)}
+.bar.sel{background:#141414}
+.barcol:hover .bar{filter:brightness(.94)}
+.tip{position:absolute;left:50%;transform:translate(-50%,-100%);margin-top:-10px;height:30px;padding:0 10px;border-radius:999px;background:#141414;color:#FFFFFF;font-size:13.5px;display:inline-flex;align-items:center;white-space:nowrap;pointer-events:none;font-variant-numeric:tabular-nums;z-index:2}
+.tip.r{transform:translate(-86%,-100%)}
+.tip.l{transform:translate(-14%,-100%)}
+.grid{position:absolute;left:0;right:0;height:0;border-top:1px solid #F0F0F0}
+.target{position:absolute;left:0;right:0;height:0;border-top:1.5px dashed #9A9A9A;z-index:1;pointer-events:none}
+.ttag{position:absolute;right:0;top:-14px;height:26px;padding:0 10px;border-radius:999px;background:#FFFFFF;border:1px solid #DADADA;font-size:12.5px;color:#3D3D3D;display:inline-flex;align-items:center;white-space:nowrap}
+.xl{flex:1;min-width:0;text-align:center;font-size:12.5px;color:#6B6B6B;white-space:nowrap;overflow:visible}
+.xl.on{color:#141414;font-weight:500}
+.lg{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;color:#3D3D3D;white-space:nowrap}
+.sw{width:14px;height:14px;border-radius:4px;flex:none}
+.dfacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));border:1px solid #2E2E2E;border-radius:18px;overflow:hidden}
+.dfact{padding:14px 16px;border-left:1px solid #2E2E2E;min-width:0}
+.dfact:first-child{border-left:0}
+.dlab{display:block;font-size:13px;color:#A8A8A8;white-space:nowrap}
+.dval{display:block;margin-top:4px;font-size:16px;color:#FFFFFF;white-space:nowrap;font-variant-numeric:tabular-nums}
+.gauge{position:relative;width:300px;height:160px;margin:0 auto}
+.tk{position:absolute;left:150px;bottom:0;width:4px;margin-left:-2px;height:150px;transform-origin:50% 100%}
+.tk i{display:block;width:4px;height:24px;border-radius:2px;background:#383838}
+.tk.on i{background:#FAEC5C}
+.tk.par i{height:34px;margin-top:-10px;background:#FFFFFF;width:4px}
+.hm{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:4px;min-width:960px}
+.hcol{display:flex;flex-direction:column;align-items:center;gap:8px;padding:8px 0 10px;border:0;border-radius:14px;background:transparent;cursor:pointer;transition:background-color .15s}
+.hcol:hover{background:#F7F7F7}
+.hcol.on{background:#F2F2F2}
+.htag{height:24px;display:flex;align-items:center;justify-content:center}
+.ht{height:22px;padding:0 7px;border-radius:999px;font-size:12px;font-weight:500;display:inline-flex;align-items:center;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ht.now{background:#FAEC5C;color:#141414}
+.ht.miss{background:#FFE5EF;color:#B8154F}
+.dots{display:grid;grid-template-columns:repeat(2,9px);gap:4px}
+.dt{width:9px;height:9px;border-radius:50%;background:#EEEEEE}
+.dt.o{background:#141414}
+.dt.y{background:#E9D82E}
+.dt.p{background:#F0357A}
+.dt.e{background:#FFFFFF;box-shadow:inset 0 0 0 1.5px #BDBDBD}
+.hlab{font-size:12.5px;color:#6B6B6B;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hcol.on .hlab{color:#141414;font-weight:600}
+.srch{display:flex;align-items:center;gap:10px;height:42px;width:280px;max-width:100%;padding:0 16px;border-radius:999px;background:#F4F4F4;border:1px solid transparent}
+.srch input{flex:1;min-width:0;border:0;background:transparent;outline:none;font-size:15px;color:#141414}
+.srch input::placeholder{color:#767676}
+.srch:focus-within{border-color:#141414;background:#FFFFFF}
+.cnt{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:20px;padding:0 6px;margin-left:6px;border-radius:999px;background:#E6E6E6;color:#3D3D3D;font-size:12px;font-variant-numeric:tabular-nums}
+.segb.on .cnt{background:#141414;color:#FFFFFF}
+.segl .segb.on .cnt{background:#141414;color:#FFFFFF}
+.cnt.warn{background:#FFE5EF;color:#B8154F}
+table.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;table-layout:fixed}
+table.t th{font-size:13.5px;font-weight:400;color:#6B6B6B;text-align:left;height:44px;padding:0 12px;white-space:nowrap;border-bottom:1px solid #ECECEC}
+table.t td{height:64px;padding:0 12px;font-size:15px;color:#141414;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-bottom:1px solid #F3F3F3}
+table.t tbody tr:last-child td{border-bottom:0}
+table.t th:first-child,table.t td:first-child{padding-left:4px}
+table.t tbody tr:hover td{background:#FAFAFA}
+table.t.tight th,table.t.tight td{padding:0 8px}
+table.t.tight th:first-child,table.t.tight td:first-child{padding-left:4px}
+.sc{display:inline-block;width:0;height:0;border-left:3.5px solid transparent;border-right:3.5px solid transparent;border-top:4.5px solid #9A9A9A;margin-left:7px;vertical-align:2px}
+.chip{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:999px;font-size:13.5px;white-space:nowrap}
+.c-g{background:#F1F1F1;color:#3D3D3D}
+.c-gr{background:#E3F5EA;color:#137A45}
+.c-p{background:#F0357A;color:#FFFFFF}
+.c-pl{background:#FFE5EF;color:#B8154F}
+.av{flex:none;width:30px;height:30px;border-radius:50%;font-size:11px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;letter-spacing:.02em}
+.sku{flex:none;width:38px;height:38px;border-radius:12px;font-size:11.5px;font-weight:600;display:inline-flex;align-items:center;justify-content:center}
+.btn{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:999px;border:1px solid #DADADA;background:#FFFFFF;font-size:14px;color:#141414;cursor:pointer;white-space:nowrap;transition:background-color .15s,border-color .15s}
+.btn:hover{background:#F6F6F6;border-color:#C9C9C9}
+.btn.solid{background:#141414;border-color:#141414;color:#FFFFFF}
+.btn.solid:hover{background:#2A2A2A}
+.lnk{border:0;background:transparent;padding:0 4px;font-size:14px;color:#3D3D3D;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.lnk:hover{color:#141414}
+.act{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;border:0;background:transparent;color:#3D3D3D;cursor:pointer;padding:0}
+.act:hover{background:#F1F1F1;color:#141414}
+.pg{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:999px;border:1px solid #E3E3E3;background:#FFFFFF;font-size:14px;color:#141414;cursor:pointer}
+.pg:disabled{color:#A3A3A3;cursor:default;background:#FCFCFC}
+.share{position:relative;flex:1;height:8px;border-radius:999px;background:#EFEFEF;overflow:hidden;min-width:24px}
+.share span{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:#141414}
+.scroll{overflow-x:auto}
+
+.ph{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px;margin-top:18px}
+.kgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.kcard{display:flex;flex-direction:column;gap:18px;padding:22px 24px}
+.idb{border:0;background:transparent;padding:0;font:inherit;color:#141414;cursor:pointer;text-decoration:underline;text-decoration-color:#C9C9C9;text-underline-offset:4px;white-space:nowrap}
+.idb:hover{text-decoration-color:#141414}
+table.t tbody tr.on td{background:#FFFBDB}
+table.t tbody tr.on:hover td{background:#FFF8C7}
+.thb{border:0;background:transparent;padding:0;font:inherit;color:inherit;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center}
+.thb:hover{color:#141414}
+.thb.on{color:#141414;font-weight:500}
+.sc.up{transform:rotate(180deg)}
+table.t.sm td{height:52px}
+table.t tfoot td{height:40px;border-bottom:0;font-size:14.5px;color:#3D3D3D}
+table.t tfoot tr:first-child td{border-top:1px solid #ECECEC}
+table.t tfoot tr:last-child td{color:#141414;font-weight:500;font-size:15.5px}
+.sub2{display:block;font-size:12.5px;color:#6B6B6B;margin-top:2px;overflow:hidden;text-overflow:ellipsis}
+.spark{display:flex;align-items:flex-end;gap:1.5px;height:26px;width:100%}
+.spark span{flex:1;min-width:1px;border-radius:1px;background:#CFCFCF}
+.spark span.l{background:#141414}
+.dhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.tagy{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;background:#FAEC5C;color:#141414;font-size:13px;font-weight:500;white-space:nowrap}
+.btn:disabled{opacity:.45;cursor:default}
+.muted{color:#6B6B6B}
+.empty{height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center}
+.srch{width:300px}
+
+.fld{display:flex;flex-direction:column;gap:8px;min-width:0}
+.lab{font-size:14px;color:#3D3D3D}
+.hint{font-size:13px;color:#6B6B6B;line-height:1.4}
+.err{font-size:13px;color:#B8154F}
+.inp{height:48px;width:100%;padding:0 16px;border-radius:14px;border:1px solid #E3E3E3;background:#FAFAFA;font-size:15.5px;color:#141414;outline:none;transition:border-color .15s,background-color .15s}
+.inp:hover{border-color:#D0D0D0}
+.inp:focus{border-color:#141414;background:#FFFFFF}
+.inp.bad{border-color:#F0357A;background:#FFF7FA}
+.inp::placeholder{color:#8A8A8A}
+textarea.inp{height:auto;min-height:132px;padding:14px 16px;line-height:1.55;resize:vertical}
+select.inp{appearance:none;-webkit-appearance:none;padding-right:40px;cursor:pointer}
+.selw{position:relative}
+.selw::after{content:"";position:absolute;right:18px;top:50%;margin-top:-2px;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid #3D3D3D;pointer-events:none}
+.pre{position:relative}
+.pre .inp{padding-left:32px}
+.pre>span{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:#6B6B6B;font-size:15.5px;pointer-events:none}
+.ico-in{position:relative}
+.ico-in .inp{padding-left:42px}
+.ico-in svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);pointer-events:none}
+.ov{position:fixed;inset:0;z-index:50;background:rgba(20,20,20,.38);display:flex;align-items:flex-start;justify-content:center;padding:48px 20px;overflow-y:auto}
+.modal{width:min(760px,100%);background:#FFFFFF;border-radius:28px;box-shadow:0 24px 64px rgba(0,0,0,.18);display:flex;flex-direction:column}
+.mh{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:26px 28px 0}
+.mb{padding:22px 28px 24px;display:flex;flex-direction:column;gap:22px}
+.mf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:18px 28px 22px;border-top:1px solid #F0F0F0}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.sugg{border:1px solid #ECECEC;border-radius:18px;overflow:hidden;background:#FFFFFF}
+.sgi{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:8px 14px;border:0;border-top:1px solid #F3F3F3;background:#FFFFFF;cursor:pointer;text-align:left;font:inherit;color:#141414}
+.sgi:first-child{border-top:0}
+.sgi:hover,.sgi:focus-visible{background:#FAFAFA}
+.pickd{display:flex;align-items:center;gap:12px;padding:10px 10px 10px 12px;border-radius:18px;background:#F6F6F6}
+.qty{display:inline-flex;align-items:center;gap:2px;height:38px;padding:3px;border-radius:999px;background:#F2F2F2;flex:none}
+.qty button{width:32px;height:32px;border-radius:50%;border:0;background:transparent;cursor:pointer;font-size:17px;line-height:1;color:#141414;padding:0}
+.qty button:hover{background:#FFFFFF}
+.qty button:disabled{color:#B5B5B5;cursor:default;background:transparent}
+.qty span{min-width:28px;text-align:center;font-size:15px;font-variant-numeric:tabular-nums}
+.line{display:grid;grid-template-columns:minmax(0,1fr) auto 88px 36px;align-items:center;gap:14px;min-height:60px;padding:6px 0;border-bottom:1px solid #F3F3F3}
+.line:last-child{border-bottom:0}
+.swt{width:46px;height:28px;border-radius:999px;border:0;background:#D6D6D6;position:relative;cursor:pointer;flex:none;padding:0;transition:background-color .15s}
+.swt::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:left .15s}
+.swt.on{background:#141414}
+.swt.on::after{left:21px}
+.row-sw{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;border-bottom:1px solid #F3F3F3}
+.row-sw:last-child{border-bottom:0}
+.cbx{display:flex;align-items:center;gap:12px;min-height:44px;font-size:15px;cursor:pointer}
+.cbx input{width:20px;height:20px;margin:0;accent-color:#141414;cursor:pointer}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:60;display:inline-flex;align-items:center;gap:14px;min-height:50px;padding:0 8px 0 20px;border-radius:999px;background:#141414;color:#FFFFFF;font-size:15px;box-shadow:0 12px 30px rgba(0,0,0,.22);white-space:nowrap}
+.toast button{height:36px;padding:0 14px;border-radius:999px;border:0;background:#2E2E2E;color:#FFFFFF;cursor:pointer;font:inherit;font-size:14px}
+.toast button:hover{background:#3A3A3A}
+.tagc{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 6px 0 12px;border-radius:999px;background:#F1F1F1;font-size:14px}
+.tagc button{width:22px;height:22px;border-radius:50%;border:0;background:transparent;cursor:pointer;color:#3D3D3D;padding:0;display:inline-flex;align-items:center;justify-content:center}
+.tagc button:hover{background:#E2E2E2}
+.btn.lg{height:48px;padding:0 22px;font-size:15.5px}
+textarea,select{font:inherit;color:inherit}
+.fld>.segl,.card>.segl{align-self:flex-start}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #E9E9E9; font-family: 'Inter Tight', Inter, system-ui, sans-serif; color: #141414; padding: 48px 20px; display: flex; flex-direction: column; align-items: center; gap: 18px">
+<div style="width: min(760px, 100%); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 14px; color: #3D3D3D"><span>Orders › Create order</span><a href="Orders.dc.html" style="text-decoration: underline; text-underline-offset: 3px">Open the Orders page</a></div>
+<div class="modal" role="dialog" aria-modal="true" aria-labelledby="co-title">
+<div class="mh">
+<div><h2 id="co-title" class="ctitle">Create order</h2><p class="csub">For phone, email and in-person sales. Stock is reserved as soon as the order is created.</p></div>
+<button class="circ sm" onClick="{{ m.close }}" aria-label="{{m.closeAria}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
+<sc-if value="{{ m.done }}" hint-placeholder-val="{{ false }}">
+<div class="mb">
+<div style="display: flex; align-items: center; gap: 14px"><span class="circ" style="width: 48px; height: 48px; background: #E3F5EA; color: #137A45" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><div><div style="font-size: 20px">Order {{m.doneId}} created</div><div class="hint">{{m.doneSub}}</div></div></div>
+</div>
+<div class="mf"><span class="hint">It is in the 15:00 pick wave.</span><button class="btn solid" onClick="{{ m.reset }}">Create another</button></div>
+</sc-if>
+<sc-if value="{{ m.editing }}" hint-placeholder-val="{{ true }}">
+<div class="mb">
+<div class="fld">
+<span class="lab">Customer</span>
+<sc-if value="{{ m.hasCust }}" hint-placeholder-val="{{ false }}">
+<div class="pickd"><span class="av" style="width: 40px; height: 40px; font-size: 13px; background: {{m.cust.avBg}}; color: {{m.cust.avFg}}">{{m.cust.ini}}</span><span style="flex: 1; min-width: 0; line-height: 1.3"><span style="display: block; font-size: 15.5px">{{m.cust.name}}</span><span class="hint">{{m.cust.sub}}</span></span><button class="btn" onClick="{{ m.clearCust }}">Change</button></div>
+</sc-if>
+<sc-if value="{{ m.searchCust }}" hint-placeholder-val="{{ true }}">
+<div class="ico-in"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B6B6B" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4 4"></path></svg><input class="{{m.custInpCls}}" type="search" aria-label="Search customers" placeholder="Search by name or city" value="{{m.cq}}" onChange="{{ m.onCq }}"></div>
+<sc-if value="{{ m.showCust }}" hint-placeholder-val="{{ false }}">
+<div class="sugg">
+<sc-for list="{{ m.custSugg }}" as="c" hint-placeholder-count="3"><button class="sgi" onClick="{{ c.pick }}"><span class="av" style="background: {{c.avBg}}; color: {{c.avFg}}">{{c.ini}}</span><span style="flex: 1; min-width: 0; line-height: 1.3"><span style="display: block">{{c.name}}</span><span class="hint">{{c.city}}</span></span><span class="hint tnum">{{c.orders}}</span></button></sc-for>
+<button class="sgi" onClick="{{ m.startNew }}"><span class="circ sm" style="width: 30px; height: 30px" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span><span>{{m.newLabel}}</span></button>
+</div>
+</sc-if>
+</sc-if>
+<sc-if value="{{ m.isNew }}" hint-placeholder-val="{{ false }}">
+<div class="g2">
+<label class="fld"><span class="hint">Full name</span><input class="{{m.nameCls}}" value="{{m.nn}}" onChange="{{ m.onNn }}" placeholder="First and last name"></label>
+<label class="fld"><span class="hint">City and state</span><input class="{{m.cityCls}}" value="{{m.nc}}" onChange="{{ m.onNc }}" placeholder="e.g. Portland, OR"></label>
+</div>
+<div><button class="lnk" style="padding: 0" onClick="{{ m.cancelNew }}">Search existing customers instead</button></div>
+</sc-if>
+<sc-if value="{{ m.custErr }}" hint-placeholder-val="{{ false }}"><span class="err">{{m.custErrText}}</span></sc-if>
+</div>
+<div class="fld">
+<span class="lab">Items</span>
+<div class="ico-in"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B6B6B" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4 4"></path></svg><input class="{{m.itemInpCls}}" type="search" aria-label="Search products to add" placeholder="Search products by name or SKU" value="{{m.pq}}" onChange="{{ m.onPq }}"></div>
+<sc-if value="{{ m.showProd }}" hint-placeholder-val="{{ false }}">
+<div class="sugg">
+<sc-for list="{{ m.prodSugg }}" as="p" hint-placeholder-count="3"><button class="sgi" onClick="{{ p.pick }}"><span style="flex: 1; min-width: 0; line-height: 1.3"><span style="display: block">{{p.name}}</span><span class="hint">{{p.sku}}</span></span><sc-if value="{{ p.low }}" hint-placeholder-val="{{ false }}"><span class="chip c-pl" style="height: 24px; font-size: 12.5px">{{p.stock}}</span></sc-if><span class="tnum" style="width: 72px; text-align: right">{{p.price}}</span></button></sc-for>
+<sc-if value="{{ m.noProd }}" hint-placeholder-val="{{ false }}"><div class="sgi" style="cursor: default"><span class="hint">No products match. Try a SKU such as SM-OAT-12.</span></div></sc-if>
+</div>
+</sc-if>
+<sc-if value="{{ m.hasLines }}" hint-placeholder-val="{{ false }}">
+<div>
+<sc-for list="{{ m.lines }}" as="l" hint-placeholder-count="2">
+<div class="line">
+<span style="min-width: 0; line-height: 1.3"><span style="display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{l.name}}</span><span class="hint tnum">{{l.sku}} · {{l.price}} each</span></span>
+<span class="qty"><button onClick="{{ l.dec }}" disabled="{{ l.atMin }}" aria-label="One fewer {{l.name}}">−</button><span>{{l.q}}</span><button onClick="{{ l.inc }}" aria-label="One more {{l.name}}">+</button></span>
+<span class="tnum" style="text-align: right">{{l.total}}</span>
+<button class="act" onClick="{{ l.remove }}" aria-label="Remove {{l.name}}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12"></path></svg></button>
+</div>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ m.noLines }}" hint-placeholder-val="{{ true }}"><div style="padding: 18px; border: 1.5px dashed #E0E0E0; border-radius: 18px; text-align: center" class="hint">No items yet. Search the catalogue above to add some.</div></sc-if>
+<sc-if value="{{ m.itemErr }}" hint-placeholder-val="{{ false }}"><span class="err">Add at least one item.</span></sc-if>
+</div>
+<div class="g2">
+<div class="fld"><span class="lab">Delivery</span><div class="segl" role="group" aria-label="Delivery method"><sc-for list="{{ m.ships }}" as="o" hint-placeholder-count="3"><button class="{{o.cls}}" onClick="{{ o.pick }}" aria-pressed="{{o.on}}">{{o.label}}</button></sc-for></div><span class="hint">{{m.shipHint}}</span></div>
+<div class="fld"><span class="lab">Discount code</span><div class="segl" role="group" aria-label="Discount code"><sc-for list="{{ m.codes }}" as="o" hint-placeholder-count="3"><button class="{{o.cls}}" onClick="{{ o.pick }}" aria-pressed="{{o.on}}">{{o.label}}</button></sc-for></div><span class="hint" style="color: {{m.codeColor}}">{{m.codeHint}}</span></div>
+</div>
+<div class="fld"><span class="lab">Payment</span><div class="segl" role="group" aria-label="Payment"><sc-for list="{{ m.pays }}" as="o" hint-placeholder-count="3"><button class="{{o.cls}}" onClick="{{ o.pick }}" aria-pressed="{{o.on}}">{{o.label}}</button></sc-for></div><span class="hint">{{m.payHint}}</span></div>
+<div class="facts">
+<div class="fact"><span class="flab">Subtotal</span><span class="fval">{{m.sub}}</span></div>
+<div class="fact"><span class="flab">Discount</span><span class="fval">{{m.disc}}</span></div>
+<div class="fact"><span class="flab">Shipping</span><span class="fval">{{m.ship}}</span></div>
+<div class="fact" style="background: #FAFAFA"><span class="flab">Total</span><span class="fval" style="font-weight: 500">{{m.total}}</span></div>
+</div>
+</div>
+<div class="mf">
+<span class="hint">{{m.foot}}</span>
+<div style="display: flex; gap: 8px"><button class="btn lg" onClick="{{ m.close }}">Cancel</button><button class="btn solid lg" onClick="{{ m.submit }}">Create order</button></div>
+</div>
+</sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1090}}'>
+
+var MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+var WD = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+var TINTS = [["#EDEBFF","#4B3FB5"],["#E2EEFB","#1D5FAD"],["#E6F1E0","#3A6B22"],["#F4ECE2","#7A4F1E"],["#EEEEEE","#3D3D3D"],["#E7F1F3","#255C68"]];
+var comma = function (n) { var neg = n < 0; var s = Math.round(Math.abs(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ","); return (neg ? "−" : "") + s; };
+var money = function (n) { return (n < 0 ? "−$" : "$") + comma(Math.abs(n)); };
+var money2 = function (n) { var a = Math.abs(n), w = Math.floor(a), c = Math.round((a - w) * 100); if (c === 100) { w += 1; c = 0; } return (n < 0 ? "−$" : "$") + comma(w) + "." + (c < 10 ? "0" : "") + c; };
+var kfmt = function (n) { return (n / 1000).toFixed(1) + "k"; };
+var signed = function (v, d, suf) { var s = Math.abs(v).toFixed(d) + (suf || ""); return (v > 0.0001 ? "+" : (v < -0.0001 ? "−" : "")) + s; };
+var initials = function (n) { var p = n.replace(/[()&]/g, " ").trim().split(/\s+/); return (p[0][0] + (p.length > 1 ? p[p.length - 1][0] : "")).toUpperCase(); };
+var tint = function (n) { var h = 0; for (var i = 0; i < n.length; i++) h = (h * 31 + n.charCodeAt(i)) % 997; return TINTS[h % TINTS.length]; };
+var hhmm = function (m) { var h = Math.floor(m / 60), mm = m % 60; return (h < 10 ? "0" : "") + h + ":" + (mm < 10 ? "0" : "") + mm; };
+var cap = function (s) { return s.charAt(0).toUpperCase() + s.slice(1); };
+var dcls = function (d, flip) { if (flip) d = -d; return "delta " + (d > 0.05 ? "dg" : (d < -0.05 ? "dr" : "dn")); };
+
+var CAT = [["Wool throw, moss","WT-MOSS-01",128,18,"Active"],["Wool throw, oat","WT-OAT-01",128,212,"Active"],["Linen napkin set (4), sage","LN-SAGE-4",42,51,"Active"],["Linen napkin set (4), clay","LN-CLAY-4",42,155,"Active"],["Linen tablecloth, natural","LT-NAT-180",118,39,"Active"],["Waffle hand towels (2)","WH-TWL-2",36,426,"Active"],["Bouclé cushion cover","BC-CUSH-50",58,97,"Active"],["Beeswax tapers (6)","BC-TAPER-6",17,64,"Active"],["Advent candle set","AC-SET-24",46,22,"Active"],["Pillar candle, tall","PC-TALL-1",24,434,"Active"],["Soy candle, cedar & fig","SC-CEDAR-8",34,1331,"Active"],["Soy candle, winter citrus","SC-CITR-8",34,955,"Active"],["Brass candle snuffer","CS-BRASS-1",22,178,"Active"],["Stoneware mug, oat","SM-OAT-12",18,140,"Active"],["Stoneware mug, charcoal","SM-CHAR-12",18,1394,"Active"],["Walnut serving board","WB-WAL-40",89,110,"Active"],["Glass carafe","GC-CARAFE-1",38,279,"Active"],["Linen apron","LA-APRON-1",48,66,"Active"],["Olive wood spoons (3)","OW-SPOON-3",29,319,"Active"],["Stoneware dinner plates (4)","SD-PLATE-4",96,69,"Active"],["Ceramic planter, small","CP-SMALL-1",26,393,"Active"],["Ceramic planter, large","CP-LARGE-1",64,74,"Active"],["Bud vase trio","BV-TRIO-3",45,100,"Active"],["Ceramic salt cellar","SC-SALT-1",16,830,"Active"],["Brass taper holders (2)","BH-BRASS-2",32,988,"Active"],["Woven storage basket","WB-BASKET-M",54,203,"Active"],["Dried flower bundle","DF-BUNDLE-1",28,549,"Active"],["Oak hook rail","HR-OAK-60",44,87,"Active"],["Hostess gift box","GB-HOST-1",78,204,"Active"],["Cosy night-in set","GB-COSY-1",112,75,"Active"],["Linen tablecloth, rust","LT-RUST-180",118,80,"Draft"]];
+var CUSTS = [["Aisha Hughes","Seattle, WA",1],["Aisha Rossi","Seattle, WA",2],["Alice Choi","Philadelphia, PA",1],["Alice Dubois","Santa Fe, NM",1],["Alice Hartmann","Los Angeles, CA",1],["Alice Ortega","Los Angeles, CA",4],["Amara Boateng","Denver, CO",1],["Amara Nwosu","Chicago, IL",1],["Amara Santos","San Francisco, CA",2],["Andre Garcia","Portland, OR",5],["Andre Hughes","Santa Fe, NM",4],["Andre Larsen","Chicago, IL",1],["Andre Nguyen","Minneapolis, MN",1],["Andre Okafor","Chicago, IL",1],["Andre Osei","Minneapolis, MN",1],["Andre Vega","Toronto, ON",7],["Anika Haddad","Los Angeles, CA",1],["Anika Moreau","Providence, RI",15],["Arjun Duarte","Brooklyn, NY",2],["Arjun Tanaka","Brooklyn, NY",2],["Ava Raman","Atlanta, GA",2],["Beatriz Nguyen","Austin, TX",8],["Beatriz Nguyen","Denver, CO",1],["Benji Bauer","Seattle, WA",1],["Benji Larsen","Atlanta, GA",1],["Caleb Ahmed","Ann Arbor, MI",2],["Caleb Ahmed","Ann Arbor, MI",6],["Caleb Brooks","Oakland, CA",2],["Caleb Ellis","Los Angeles, CA",1],["Caleb Sorensen","Los Angeles, CA",1],["Camille Novak","Vancouver, BC",4],["Camille Okoye","Portland, OR",2],["Chloe Choi","San Francisco, CA",1],["Chloe Duarte","Los Angeles, CA",1],["Chloe Martin","Oakland, CA",1],["Clara Bello","Brooklyn, NY",1],["Clara Diaz","Philadelphia, PA",1],["Clara Garcia","Seattle, WA",4],["Clara Garcia","Seattle, WA",15],["Clara Martin","Denver, CO",1],["Clara Nwosu","Chicago, IL",4],["Daniel Ellis","Denver, CO",7],["Daniel Novak","Ann Arbor, MI",5],["Diego Adeyemi","Asheville, NC",3],["Diego Choi","Nashville, TN",2],["Diego Cohen","Los Angeles, CA",2],["Diego Murphy","Providence, RI",1],["Elena Duarte","Chicago, IL",10],["Elena Ivanova","Vancouver, BC",2],["Elena Marino","Boston, MA",1],["Elena Marino","Los Angeles, CA",8],["Elena Raman","Kansas City, MO",8],["Elena Rossi","Los Angeles, CA",3],["Elena Santos","Brooklyn, NY",5],["Esme Kaur","Denver, CO",7],["Esme Mendes","Portland, OR",4],["Ethan Brooks","Los Angeles, CA",1],["Ethan Mendes","Brooklyn, NY",7],["Ethan Mendes","San Francisco, CA",6],["Ethan Ruiz","Toronto, ON",1],["Ezra Choi","Chicago, IL",1],["Ezra Ellis","Brooklyn, NY",1],["Ezra Park","San Francisco, CA",1],["Fatima Bauer","Austin, TX",2],["Fatima Park","Philadelphia, PA",2],["Fatima Santos","Asheville, NC",2],["Felix Boateng","Providence, RI",2],["Felix Gallo","Madison, WI",3],["Felix Kowalski","Brooklyn, NY",7],["Felix Yilmaz","Santa Fe, NM",1],["Finn Boateng","Austin, TX",8],["Finn Boateng","Portland, OR",2],["Finn Patel","Los Angeles, CA",1],["Freya Romero","Madison, WI",2],["Gabriel Brooks","Denver, CO",1],["Gabriel Varga","Burlington, VT",2],["Grace Fraser","Atlanta, GA",2],["Grace Hughes","Toronto, ON",1],["Grace Lin","Seattle, WA",2],["Hana Cole","Seattle, WA",1],["Hana Park","San Francisco, CA",1],["Hana Shah","Portland, OR",3],["Hannah Cole","Burlington, VT",2],["Hannah Hughes","Chicago, IL",2],["Hannah Kaur","Vancouver, BC",6],["Henry Boateng","Burlington, VT",1],["Henry Mensah","Vancouver, BC",2],["Henry Murphy","Burlington, VT",1],["Henry Nakamura","Salt Lake City, UT",2],["Henry Novak","Salt Lake City, UT",4],["Henry Price","Los Angeles, CA",2],["Henry Price","San Francisco, CA",4],["Henry Yilmaz","Brooklyn, NY",1],["Hugo Fraser","San Francisco, CA",2],["Hugo Lund","Brooklyn, NY",1],["Imani Becker","Brooklyn, NY",3],["Imani Becker","Portland, OR",1],["Imani Cohen","Los Angeles, CA",1],["Imani Lund","Austin, TX",1],["Imani Mendes","Atlanta, GA",1],["Ingrid Bauer","Atlanta, GA",1],["Isla Schmidt","Toronto, ON",6],["Isla Sorensen","Salt Lake City, UT",1],["Isla Wagner","Burlington, VT",4],["Jasper Martin","Austin, TX",3],["Jasper Nguyen","Asheville, NC",3],["Jonah Bianchi","Chicago, IL",3],["Jonah Mendes","Minneapolis, MN",8],["Jonah Schmidt","Philadelphia, PA",1],["Jonah Walsh","Los Angeles, CA",1],["Jonah Yilmaz","Philadelphia, PA",1],["Julian Fraser","Philadelphia, PA",1],["Kofi Becker","Brooklyn, NY",1],["Kofi Hartmann","Los Angeles, CA",1],["Kofi Price","San Francisco, CA",2],["Kwame Bello","Asheville, NC",3],["Kwame Okafor","Chicago, IL",1],["Kwame Okoye","Chicago, IL",2],["Kwame Okoye","Chicago, IL",8],["Kwame Sato","San Francisco, CA",1],["Kwame Sorensen","Boston, MA",1],["Leah Adeyemi","Austin, TX",2],["Leah Adeyemi","Providence, RI",6],["Leah Brooks","Philadelphia, PA",2],["Leila Becker","Boston, MA",2],["Leila Cohen","Boston, MA",6],["Leila Mendes","Oakland, CA",7],["Lena Lin","Seattle, WA",4],["Lena Lund","Chicago, IL",1],["Lena Park","Portland, OR",5],["Lucia Fraser","Seattle, WA",2],["Lucia Novak","Austin, TX",1],["Lucia Novak","Denver, CO",5],["Lucia Patel","Los Angeles, CA",1],["Lucia Romero","Brooklyn, NY",2],["Lukas Brandt","Atlanta, GA",1],["Lukas Dubois","Seattle, WA",2],["Lukas Vega","Portland, OR",2],["Malik Murphy","Brooklyn, NY",5],["Malik Ruiz","San Francisco, CA",1],["Marcus Duarte","San Francisco, CA",4],["Mateo Vega","Brooklyn, NY",2],["Maya Okafor","Los Angeles, CA",3],["Maya Shah","Nashville, TN",6],["Mei Cole","Providence, RI",1],["Mei Hughes","Atlanta, GA",2],["Mei Kowalski","Boston, MA",1],["Mei Larsen","San Francisco, CA",1],["Mei Ruiz","Brooklyn, NY",1],["Mei Schmidt","Seattle, WA",1],["Nadia Ahmed","Brooklyn, NY",1],["Nadia Brooks","Brooklyn, NY",4],["Nadia Kim","Asheville, NC",2],["Nadia Kowalski","Minneapolis, MN",10],["Nadia Vega","Philadelphia, PA",4],["Nina Fischer","Vancouver, BC",4],["Nina Haddad","Ann Arbor, MI",5],["Nina Larsen","Austin, TX",1],["Nina Vega","Portland, OR",1],["Noah Brooks","Toronto, ON",1],["Noah Cole","Chicago, IL",3],["Noah Santos","Chicago, IL",1],["Nora Bianchi","Nashville, TN",1],["Nora Dubois","Los Angeles, CA",3],["Nora Novak","Austin, TX",2],["Nora Price","Providence, RI",5],["Nora Santos","Los Angeles, CA",1],["Oliver Hughes","Seattle, WA",1],["Oliver Kowalski","Toronto, ON",6],["Oliver Mensah","Chicago, IL",1],["Oliver Ortega","Los Angeles, CA",1],["Oliver Raman","Burlington, VT",2],["Oliver Varga","Los Angeles, CA",1],["Oliver Walsh","Nashville, TN",2],["Omar Clarke","Boston, MA",1],["Omar Cole","Oakland, CA",4],["Omar Fraser","Boston, MA",2],["Omar Moreau","Atlanta, GA",2],["Omar Osei","Nashville, TN",2],["Omar Park","Toronto, ON",7],["Owen Bauer","Denver, CO",4],["Owen Bauer","Minneapolis, MN",6],["Owen Ellis","Portland, OR",7],["Paloma Ellis","Boston, MA",1],["Paloma Ivanova","Los Angeles, CA",1],["Paloma Kaur","Nashville, TN",6],["Paloma Kaur","Vancouver, BC",1],["Paloma Kowalski","Chicago, IL",1],["Paloma Nwosu","Austin, TX",8],["Paloma Vega","Denver, CO",6],["Paloma Walsh","Brooklyn, NY",1],["Priya Gallo","Boston, MA",11],["Priya Park","Brooklyn, NY",2],["Priya Raman","Charleston, SC",1],["Priya Reyes","Madison, WI",1],["Priya Schmidt","Oakland, CA",4],["Priya Walsh","Austin, TX",2],["Priyanka Martin","San Francisco, CA",1],["Rahul Bauer","Chicago, IL",1],["Rahul Bianchi","Denver, CO",2],["Rahul Choi","Madison, WI",1],["Rahul Gallo","San Francisco, CA",2],["Rahul Nwosu","San Francisco, CA",6],["Rahul Patel","Philadelphia, PA",1],["Rahul Romero","Los Angeles, CA",2],["Ravi Choi","Austin, TX",2],["Ravi Kaur","Toronto, ON",4],["Ravi Marino","Austin, TX",2],["Ravi Osei","Burlington, VT",1],["Ravi Sato","Denver, CO",1],["Ravi Walsh","Boston, MA",4],["Rosa Patel","Providence, RI",2],["Rosa Yilmaz","Los Angeles, CA",1],["Rowan Fischer","Austin, TX",1],["Rowan Kowalski","Chicago, IL",1],["Rowan Martin","Charleston, SC",5],["Rowan Park","Kansas City, MO",1],["Samuel Tanaka","Portland, OR",4],["Selin Hughes","Oakland, CA",1],["Selin Kaur","Portland, OR",1],["Selin Nakamura","Chicago, IL",3],["Sienna Kim","Brooklyn, NY",1],["Sienna Nguyen","Vancouver, BC",2],["Sienna Park","Minneapolis, MN",2],["Sienna Walsh","Seattle, WA",1],["Sofia Bello","Chicago, IL",1],["Sofia Mendes","Boston, MA",1],["Sofia Okoye","Brooklyn, NY",2],["Sofia Raman","Minneapolis, MN",5],["Talia Kim","Burlington, VT",1],["Talia Ortega","Philadelphia, PA",2],["Tessa Andersen","Chicago, IL",4],["Tessa Laurent","Chicago, IL",3],["Theo Cole","Toronto, ON",2],["Theo Dubois","Chicago, IL",2],["Theo Fischer","Los Angeles, CA",2],["Theo Kim","Philadelphia, PA",2],["Theo Mensah","Oakland, CA",1],["Tobias Ivanova","Ann Arbor, MI",6],["Tobias Ivanova","Boston, MA",1],["Tobias Kowalski","Santa Fe, NM",1],["Tobias Reyes","Portland, OR",1],["Tomás Brooks","Seattle, WA",2],["Tomás Lin","Denver, CO",2],["Tomás Nguyen","Ann Arbor, MI",5],["Tomás Ruiz","Denver, CO",1],["Victor Fraser","Burlington, VT",1],["Victor Garcia","Kansas City, MO",1],["Victor Ivanova","Austin, TX",3],["Victor Ruiz","San Francisco, CA",2],["Victor Shah","Salt Lake City, UT",1],["Wen Fraser","Chicago, IL",1],["Wen Kim","Atlanta, GA",1],["Wen Romero","Burlington, VT",7],["Yuki Silva","Atlanta, GA",3],["Zainab Choi","Vancouver, BC",5],["Zainab Haddad","Salt Lake City, UT",2],["Zainab Kim","Philadelphia, PA",2],["Zainab Mensah","Nashville, TN",2],["Zainab Okoye","Madison, WI",8],["Zainab Okoye","Seattle, WA",2],["Zainab Park","Denver, CO",3]];
+var DEMO = {"coCust":{"name":"Maya Okafor","city":"Los Angeles, CA","orders":3},"coLines":[[0,1],[7,2],[24,1]],"coCode":"HOLIDAY15","coShip":"exp"};
+
+var CO_INIT = { coQ: "", coCust: null, coNew: false, coNn: "", coNc: "", coPq: "", coLines: [], coShip: "std", coCode: "", coPay: "paid", coTried: false };
+function createOrderModal(self, st, CAT, CUSTS, nextId, onDone, onClose) {
+  var set = function (o) { self.setState(o); };
+  var val = function (e) { return (e && e.target && e.target.value) || ""; };
+  var lines = st.coLines.map(function (l) { return { p: CAT[l[0]], i: l[0], q: l[1] }; });
+  var sub = lines.reduce(function (a, l) { return a + l.p[2] * l.q; }, 0);
+  var cust = st.coCust;
+  var isNewCust = st.coNew;
+  var disc = 0, codeHint = "Codes apply to the items, not shipping.", codeColor = "#6B6B6B";
+  if (st.coCode === "HOLIDAY15") { if (sub >= 60) { disc = Math.round(sub * 15) / 100; codeHint = "15% off, saving " + money2(disc) + "."; } else { codeHint = "Needs $60 of items. Add " + money2(60 - sub) + " more."; codeColor = "#B8154F"; } }
+  if (st.coCode === "WELCOME10") { if (isNewCust || (cust && cust.orders === 0)) { disc = Math.round(sub * 10) / 100; codeHint = "10% off a first order, saving " + money2(disc) + "."; } else { codeHint = "First orders only, and this customer has ordered before."; codeColor = "#B8154F"; } }
+  var after = sub - disc;
+  var ship = st.coShip === "exp" ? 14 : (st.coShip === "pick" ? 0 : (after >= 75 || !lines.length ? 0 : 7.5));
+  var shipHint = st.coShip === "exp" ? "$14.00, arrives in 1–2 days." : (st.coShip === "pick" ? "Free. Ready at the studio from 10:00 tomorrow." : (after >= 75 ? "Free over $75. Arrives in 3–5 days." : "$7.50, free over $75. " + (lines.length ? "Add " + money2(75 - after) + " for free shipping." : "")));
+  var total = after + ship;
+  var q = st.coQ.toLowerCase().trim();
+  var custSugg = q ? CUSTS.filter(function (c) { return (c[0] + " " + c[1]).toLowerCase().indexOf(q) >= 0; }).slice(0, 4).map(function (c) {
+    var tn = tint(c[0]);
+    return { name: c[0], city: c[1], ini: initials(c[0]), avBg: tn[0], avFg: tn[1], orders: c[2] + (c[2] === 1 ? " order" : " orders"),
+      pick: function () { set({ coCust: { name: c[0], city: c[1], orders: c[2] }, coQ: "", coNew: false }); } };
+  }) : [];
+  var pq = st.coPq.toLowerCase().trim();
+  var prodSugg = pq ? CAT.map(function (p, i) { return [p, i]; }).filter(function (x) { return x[0][4] === "Active" && (x[0][0] + " " + x[0][1]).toLowerCase().indexOf(pq) >= 0; }).slice(0, 5).map(function (x) {
+    var p = x[0], i = x[1];
+    return { name: p[0], sku: p[1], price: money2(p[2]), low: p[3] < 30, stock: "Only " + p[3] + " left",
+      pick: function () { var ls = self.state.coLines.map(function (l) { return l.slice(); }); var f = ls.filter(function (l) { return l[0] === i; })[0]; if (f) f[1] += 1; else ls.push([i, 1]); set({ coLines: ls, coPq: "" }); } };
+  }) : [];
+  var hasCust = !!cust || (isNewCust && st.coNn.trim().length > 1 && st.coNc.trim().length > 2);
+  var custErr = st.coTried && !hasCust;
+  var itemErr = st.coTried && !lines.length;
+  var tn = cust ? tint(cust.name) : ["#EEE", "#333"];
+  var mkSeg = function (key, opts) { return opts.map(function (o) { var on = st[key] === o[0]; return { label: o[1], on: on, cls: on ? "segb on" : "segb", pick: function () { var u = {}; u[key] = o[0]; set(u); } }; }); };
+  var setLine = function (i, d) { var ls = self.state.coLines.map(function (l) { return l.slice(); }).map(function (l) { if (l[0] === i) l[1] = Math.max(1, l[1] + d); return l; }); set({ coLines: ls }); };
+  var reset = function () { var o = Object.assign({}, CO_INIT, { coDone: null }); set(o); };
+  var items = lines.reduce(function (a, l) { return a + l.q; }, 0);
+  return {
+    done: !!st.coDone, editing: !st.coDone, doneId: st.coDone ? "#" + st.coDone.id : "", doneSub: st.coDone ? st.coDone.sub : "", reset: reset,
+    close: onClose || reset, closeAria: onClose ? "Close" : "Clear the form",
+    hasCust: !!cust, searchCust: !cust && !isNewCust, isNew: isNewCust,
+    cust: cust ? { name: cust.name, ini: initials(cust.name), avBg: tn[0], avFg: tn[1], sub: cust.city + " · " + (cust.orders ? cust.orders + (cust.orders === 1 ? " order" : " orders") + " so far" : "New customer") } : { name: "", ini: "", avBg: "", avFg: "", sub: "" },
+    clearCust: function () { set({ coCust: null, coCode: self.state.coCode === "WELCOME10" ? "" : self.state.coCode }); },
+    cq: st.coQ, onCq: function (e) { set({ coQ: val(e) }); }, custInpCls: custErr ? "inp bad" : "inp",
+    showCust: !!q, custSugg: custSugg, newLabel: q ? "Add “" + st.coQ.trim() + "” as a new customer" : "Add a new customer",
+    startNew: function () { set({ coNew: true, coNn: self.state.coQ.trim(), coQ: "" }); }, cancelNew: function () { set({ coNew: false, coNn: "", coNc: "" }); },
+    nn: st.coNn, nc: st.coNc, onNn: function (e) { set({ coNn: val(e) }); }, onNc: function (e) { set({ coNc: val(e) }); },
+    nameCls: st.coTried && st.coNn.trim().length < 2 ? "inp bad" : "inp", cityCls: st.coTried && st.coNc.trim().length < 3 ? "inp bad" : "inp",
+    custErr: custErr, custErrText: isNewCust ? "Add the customer's full name and city." : "Choose a customer, or add a new one.",
+    pq: st.coPq, onPq: function (e) { set({ coPq: val(e) }); }, itemInpCls: itemErr ? "inp bad" : "inp",
+    showProd: !!pq, prodSugg: prodSugg, noProd: !!pq && !prodSugg.length,
+    hasLines: lines.length > 0, noLines: !lines.length, itemErr: itemErr,
+    lines: lines.map(function (l) { return { name: l.p[0], sku: l.p[1], price: money2(l.p[2]), q: l.q, total: money2(l.p[2] * l.q), atMin: l.q <= 1,
+      inc: function () { setLine(l.i, 1); }, dec: function () { setLine(l.i, -1); }, remove: function () { set({ coLines: self.state.coLines.filter(function (x) { return x[0] !== l.i; }) }); } }; }),
+    ships: mkSeg("coShip", [["std", "Standard"], ["exp", "Express"], ["pick", "Studio pickup"]]), shipHint: shipHint,
+    codes: mkSeg("coCode", [["", "None"], ["HOLIDAY15", "HOLIDAY15"], ["WELCOME10", "WELCOME10"]]), codeHint: codeHint, codeColor: codeColor,
+    pays: mkSeg("coPay", [["paid", "Mark as paid"], ["invoice", "Send invoice"]]),
+    payHint: st.coPay === "paid" ? "Use this when the customer has already paid by card over the phone or in person." : "Emails a payment link to the customer, due in 7 days. The order ships once it is paid.",
+    sub: money2(sub), disc: disc ? "−" + money2(disc) : "$0.00", ship: lines.length ? (ship ? money2(ship) : "Free") : "—", total: money2(total),
+    foot: lines.length ? items + (items === 1 ? " item" : " items") + " · order " + "#" + nextId : "Order #" + nextId + " will be created",
+    submit: function () {
+      if (!hasCust || !lines.length) { set({ coTried: true }); return; }
+      var c = cust || { name: self.state.coNn.trim(), city: self.state.coNc.trim(), orders: 0 };
+      var order = { id: nextId, name: c.name, city: c.city, orders: c.orders + 1, lines: self.state.coLines.map(function (l) { return l.slice(); }), sub: sub, disc: disc, ship: ship,
+        exp: self.state.coShip === "exp", pickup: self.state.coShip === "pick", pay: self.state.coPay === "paid" ? "Paid by card, phone order" : "Invoice sent, due 20 Dec", code: disc ? self.state.coCode : "",
+        sub2: c.name + " · " + money2(total) + " · " + items + (items === 1 ? " item" : " items") };
+      onDone(order);
+    }
+  };
+}
+
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = Object.assign({}, CO_INIT, DEMO, { coDone: null, next: 24188 }); }
+  renderVals() {
+    var self = this, st = this.state;
+    return { m: createOrderModal(self, st, CAT, CUSTS, st.next, function (o) {
+      self.setState(Object.assign({}, CO_INIT, { coDone: { id: o.id, sub: o.sub2 + (o.pay.indexOf("Invoice") === 0 ? ". Invoice emailed, due 20 Dec." : ". Marked as paid.") }, next: o.id + 1 }));
+    }, null) };
+  }
+}
+
+</script>
+</body>
+</html>

@@ -1,0 +1,750 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tillery — Store overview</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F2F2F2}
+*{box-sizing:border-box}
+a{color:#141414;text-decoration:none}a:hover{color:#3D3D3D}
+button,input{font:inherit;color:inherit}
+.tnum{font-variant-numeric:tabular-nums}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #141414;outline-offset:2px}
+.card{background:#FFFFFF;border-radius:28px;padding:26px 26px 24px;min-width:0}
+.ctitle{margin:0;font-size:22px;font-weight:400;letter-spacing:-0.01em;color:#141414;white-space:nowrap}
+.csub{margin:4px 0 0;font-size:14.5px;color:#6B6B6B}
+.navwrap{display:inline-flex;align-items:center;gap:2px;padding:5px;border-radius:999px;background:#FFFFFF;flex-wrap:wrap}
+.nav{display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:999px;font-size:16px;color:#3D3D3D;white-space:nowrap;transition:background-color .15s,color .15s}
+.nav:hover{background:#F4F4F4;color:#141414}
+.nav.on{background:#141414;color:#FFFFFF}
+.circ{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;border:0;background:#FFFFFF;color:#141414;cursor:pointer;padding:0;position:relative;flex:none;transition:background-color .15s}
+.circ:hover{background:#FAFAFA}
+.circ.dark{background:#141414;color:#FFFFFF}
+.circ.dark:hover{background:#2A2A2A}
+.circ.sm{width:40px;height:40px;background:#F4F4F4}
+.circ.sm:hover{background:#ECECEC}
+.seg{display:inline-flex;align-items:center;gap:2px;padding:5px;border-radius:999px;background:#FFFFFF}
+.segb{height:40px;min-width:52px;padding:0 16px;border-radius:999px;border:0;background:transparent;font-size:16px;color:#3D3D3D;cursor:pointer;white-space:nowrap;transition:background-color .15s,color .15s}
+.segb:hover{background:#F4F4F4;color:#141414}
+.segb.on{background:#141414;color:#FFFFFF}
+.segl{display:inline-flex;align-items:center;gap:2px;padding:4px;border-radius:999px;background:#F4F4F4;max-width:100%;overflow-x:auto}
+.segl .segb{height:34px;min-width:0;padding:0 14px;font-size:15px}
+.segl .segb:hover{background:#ECECEC}
+.segl .segb.on{background:#FFFFFF;color:#141414;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.pillbox{display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 20px;border-radius:999px;background:#FFFFFF;font-size:16px;color:#141414;white-space:nowrap;border:0;cursor:pointer}
+.pillbox:hover{background:#FAFAFA}
+.caret{display:inline-block;width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid #3D3D3D}
+.big{font-size:46px;font-weight:400;letter-spacing:-0.035em;line-height:1;color:#141414;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cur{font-size:0.5em;vertical-align:0.72em;color:#767676;letter-spacing:0;margin-right:1px}
+.unit{font-size:0.5em;vertical-align:0.72em;color:#767676;letter-spacing:0;margin-left:2px}
+.delta{display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 10px;border-radius:999px;font-size:13.5px;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dg{background:#E3F5EA;color:#137A45}
+.dr{background:#FFE5EF;color:#B8154F}
+.dn{background:#F1F1F1;color:#3D3D3D}
+.ico{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:#F4F4F4;color:#141414;flex:none}
+.wave{display:flex;align-items:flex-end;gap:3px;height:40px;flex:0 1 100px;min-width:0;overflow:hidden;justify-content:flex-end}
+.wave span{flex:1;min-width:2px;max-width:8px;border-radius:2px;background:#DADADA}
+.wave.dense{gap:1px}
+.bars.dense,.xrow.dense{gap:3px}
+.xrow{display:flex;gap:8px;margin-top:10px}
+.wave span.last{background:#141414}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));border:1px solid #ECECEC;border-radius:18px;overflow:hidden}
+.fact{padding:14px 18px;border-left:1px solid #ECECEC;min-width:0}
+.fact:first-child{border-left:0}
+.flab{display:block;font-size:13px;color:#6B6B6B;white-space:nowrap}
+.fval{display:block;margin-top:4px;font-size:16px;color:#141414;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.why{margin:12px 2px 0;font-size:14.5px;color:#3D3D3D;line-height:1.45}
+.why b{font-weight:500;color:#141414}
+.bars{position:relative;display:flex;align-items:flex-end;gap:8px;height:250px;padding-top:44px}
+.barcol{position:relative;flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;border:0;background:transparent;padding:0;cursor:pointer}
+.bar{width:100%;max-width:46px;border-radius:999px;background:repeating-linear-gradient(135deg,#E3E3E3 0 2px,#F5F5F5 2px 6px);transition:filter .15s}
+.bar.low{background:repeating-linear-gradient(135deg,#F7B9CF 0 2px,#FFF0F5 2px 6px)}
+.bar.sel{background:#141414}
+.barcol:hover .bar{filter:brightness(.94)}
+.tip{position:absolute;left:50%;transform:translate(-50%,-100%);margin-top:-10px;height:30px;padding:0 10px;border-radius:999px;background:#141414;color:#FFFFFF;font-size:13.5px;display:inline-flex;align-items:center;white-space:nowrap;pointer-events:none;font-variant-numeric:tabular-nums;z-index:2}
+.tip.r{transform:translate(-86%,-100%)}
+.tip.l{transform:translate(-14%,-100%)}
+.grid{position:absolute;left:0;right:0;height:0;border-top:1px solid #F0F0F0}
+.target{position:absolute;left:0;right:0;height:0;border-top:1.5px dashed #9A9A9A;z-index:1;pointer-events:none}
+.ttag{position:absolute;right:0;top:-14px;height:26px;padding:0 10px;border-radius:999px;background:#FFFFFF;border:1px solid #DADADA;font-size:12.5px;color:#3D3D3D;display:inline-flex;align-items:center;white-space:nowrap}
+.xl{flex:1;min-width:0;text-align:center;font-size:12.5px;color:#6B6B6B;white-space:nowrap;overflow:visible}
+.xl.on{color:#141414;font-weight:500}
+.lg{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;color:#3D3D3D;white-space:nowrap}
+.sw{width:14px;height:14px;border-radius:4px;flex:none}
+.dfacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));border:1px solid #2E2E2E;border-radius:18px;overflow:hidden}
+.dfact{padding:14px 16px;border-left:1px solid #2E2E2E;min-width:0}
+.dfact:first-child{border-left:0}
+.dlab{display:block;font-size:13px;color:#A8A8A8;white-space:nowrap}
+.dval{display:block;margin-top:4px;font-size:16px;color:#FFFFFF;white-space:nowrap;font-variant-numeric:tabular-nums}
+.gauge{position:relative;width:300px;height:160px;margin:0 auto}
+.tk{position:absolute;left:150px;bottom:0;width:4px;margin-left:-2px;height:150px;transform-origin:50% 100%}
+.tk i{display:block;width:4px;height:24px;border-radius:2px;background:#383838}
+.tk.on i{background:#FAEC5C}
+.tk.par i{height:34px;margin-top:-10px;background:#FFFFFF;width:4px}
+.hm{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:4px;min-width:960px}
+.hcol{display:flex;flex-direction:column;align-items:center;gap:8px;padding:8px 0 10px;border:0;border-radius:14px;background:transparent;cursor:pointer;transition:background-color .15s}
+.hcol:hover{background:#F7F7F7}
+.hcol.on{background:#F2F2F2}
+.htag{height:24px;display:flex;align-items:center;justify-content:center}
+.ht{height:22px;padding:0 7px;border-radius:999px;font-size:12px;font-weight:500;display:inline-flex;align-items:center;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ht.now{background:#FAEC5C;color:#141414}
+.ht.miss{background:#FFE5EF;color:#B8154F}
+.dots{display:grid;grid-template-columns:repeat(2,9px);gap:4px}
+.dt{width:9px;height:9px;border-radius:50%;background:#EEEEEE}
+.dt.o{background:#141414}
+.dt.y{background:#E9D82E}
+.dt.p{background:#F0357A}
+.dt.e{background:#FFFFFF;box-shadow:inset 0 0 0 1.5px #BDBDBD}
+.hlab{font-size:12.5px;color:#6B6B6B;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hcol.on .hlab{color:#141414;font-weight:600}
+.srch{display:flex;align-items:center;gap:10px;height:42px;width:280px;max-width:100%;padding:0 16px;border-radius:999px;background:#F4F4F4;border:1px solid transparent}
+.srch input{flex:1;min-width:0;border:0;background:transparent;outline:none;font-size:15px;color:#141414}
+.srch input::placeholder{color:#767676}
+.srch:focus-within{border-color:#141414;background:#FFFFFF}
+.cnt{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:20px;padding:0 6px;margin-left:6px;border-radius:999px;background:#E6E6E6;color:#3D3D3D;font-size:12px;font-variant-numeric:tabular-nums}
+.segb.on .cnt{background:#141414;color:#FFFFFF}
+.segl .segb.on .cnt{background:#141414;color:#FFFFFF}
+.cnt.warn{background:#FFE5EF;color:#B8154F}
+table.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;table-layout:fixed}
+table.t th{font-size:13.5px;font-weight:400;color:#6B6B6B;text-align:left;height:44px;padding:0 12px;white-space:nowrap;border-bottom:1px solid #ECECEC}
+table.t td{height:64px;padding:0 12px;font-size:15px;color:#141414;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-bottom:1px solid #F3F3F3}
+table.t tbody tr:last-child td{border-bottom:0}
+table.t th:first-child,table.t td:first-child{padding-left:4px}
+table.t tbody tr:hover td{background:#FAFAFA}
+table.t.tight th,table.t.tight td{padding:0 8px}
+table.t.tight th:first-child,table.t.tight td:first-child{padding-left:4px}
+.sc{display:inline-block;width:0;height:0;border-left:3.5px solid transparent;border-right:3.5px solid transparent;border-top:4.5px solid #9A9A9A;margin-left:7px;vertical-align:2px}
+.chip{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:999px;font-size:13.5px;white-space:nowrap}
+.c-g{background:#F1F1F1;color:#3D3D3D}
+.c-gr{background:#E3F5EA;color:#137A45}
+.c-p{background:#F0357A;color:#FFFFFF}
+.c-pl{background:#FFE5EF;color:#B8154F}
+.av{flex:none;width:30px;height:30px;border-radius:50%;font-size:11px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;letter-spacing:.02em}
+.sku{flex:none;width:38px;height:38px;border-radius:12px;font-size:11.5px;font-weight:600;display:inline-flex;align-items:center;justify-content:center}
+.btn{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:999px;border:1px solid #DADADA;background:#FFFFFF;font-size:14px;color:#141414;cursor:pointer;white-space:nowrap;transition:background-color .15s,border-color .15s}
+.btn:hover{background:#F6F6F6;border-color:#C9C9C9}
+.btn.solid{background:#141414;border-color:#141414;color:#FFFFFF}
+.btn.solid:hover{background:#2A2A2A}
+.lnk{border:0;background:transparent;padding:0 4px;font-size:14px;color:#3D3D3D;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.lnk:hover{color:#141414}
+.act{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;border:0;background:transparent;color:#3D3D3D;cursor:pointer;padding:0}
+.act:hover{background:#F1F1F1;color:#141414}
+.pg{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:999px;border:1px solid #E3E3E3;background:#FFFFFF;font-size:14px;color:#141414;cursor:pointer}
+.pg:disabled{color:#A3A3A3;cursor:default;background:#FCFCFC}
+.share{position:relative;flex:1;height:8px;border-radius:999px;background:#EFEFEF;overflow:hidden;min-width:24px}
+.share span{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:#141414}
+.scroll{overflow-x:auto}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #F2F2F2; font-family: 'Inter Tight', Inter, system-ui, sans-serif; color: #141414">
+<div style="max-width: 1360px; margin: 0 auto; padding: 24px clamp(14px, 3.5vw, 40px) 64px; display: flex; flex-direction: column; gap: 18px">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px">
+<div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap">
+<a href="Main.dc.html" aria-label="Tillery home" style="display: inline-flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 18px; background: #FAEC5C; flex: none">
+<svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true"><rect x="3" y="3" width="9" height="9" rx="3" fill="#141414"></rect><rect x="14" y="3" width="9" height="9" rx="4.5" fill="#141414"></rect><rect x="3" y="14" width="9" height="9" rx="4.5" fill="#141414"></rect><rect x="14" y="14" width="9" height="9" rx="3" fill="#141414"></rect></svg>
+</a>
+<button class="pillbox" aria-label="Switch store, current: Hollow Pine Home" style="height: 56px; padding: 0 18px 0 8px">
+<span class="av" style="width: 40px; height: 40px; font-size: 13px; background: #E9F0E4; color: #33572A">HP</span>
+<span style="display: flex; flex-direction: column; align-items: flex-start; line-height: 1.2"><span style="font-size: 15.5px">Hollow Pine Home</span><span style="font-size: 12.5px; color: #6B6B6B; display: inline-flex; align-items: center; gap: 6px"><span style="width: 7px; height: 7px; border-radius: 50%; background: #1E9E5A"></span>{{liveVisitors}} on site now</span></span>
+<span class="caret" style="margin-left: 8px"></span>
+</button>
+</div>
+<nav class="navwrap" aria-label="Main">
+<a class="nav on" href="Main.dc.html" aria-current="page">Overview</a>
+<a class="nav" href="Orders.dc.html">Orders</a>
+<a class="nav" href="Products.dc.html">Products</a>
+<a class="nav" href="Customers.dc.html">Customers</a>
+<a class="nav" href="Marketing.dc.html">Marketing</a>
+<a class="nav" href="Reports.dc.html">Reports</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 8px">
+<button class="circ dark" aria-label="Search the store"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4 4"></path></svg></button>
+<button class="circ" aria-label="Notifications, 3 unread"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 1112 0v5l1.5 2h-15z"></path><path d="M10 20.5a2 2 0 004 0"></path></svg><span style="position: absolute; top: 12px; right: 13px; width: 8px; height: 8px; border-radius: 50%; background: #F0357A; box-shadow: 0 0 0 2px #FFFFFF"></span></button>
+<button class="circ" aria-label="Settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2.8v2.4M12 18.8v2.4M4.2 7.5l2 1.2M17.8 15.3l2 1.2M4.2 16.5l2-1.2M17.8 8.7l2-1.2"></path></svg></button>
+<button class="circ" aria-label="Account: Jordan Reyes" style="background: #141414; color: #FFFFFF; font-size: 14px; font-weight: 500">JR</button>
+</div>
+</header>
+
+<section style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px; margin-top: 18px">
+<div style="min-width: 0">
+<div style="display: flex; align-items: center; gap: 8px; font-size: 15px; color: #6B6B6B"><span>Hollow Pine Home</span><span aria-hidden="true">/</span><span>Overview</span></div>
+<h1 style="margin: 8px 0 0; font-size: 52px; font-weight: 400; letter-spacing: -0.035em; line-height: 1.05">Store overview</h1>
+<p style="margin: 8px 0 0; font-size: 16px; color: #3D3D3D">Sunday 13 December · holiday peak, 9 days to the last guaranteed delivery (22 Dec)</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+<span style="font-size: 15px; color: #6B6B6B; margin-right: 2px">Showing last</span>
+<div class="seg" role="group" aria-label="Reporting period">
+<sc-for list="{{ periods }}" as="p" hint-placeholder-count="3">
+<button class="{{p.cls}}" onClick="{{ p.pick }}" aria-pressed="{{p.on}}">{{p.label}}</button>
+</sc-for>
+</div>
+<div class="pillbox" style="cursor: default; gap: 12px; padding: 0 8px 0 8px">
+<span class="circ dark" style="width: 36px; height: 36px" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="3"></rect><path d="M4 10h16M9 3v4M15 3v4"></path></svg></span>
+<span class="tnum" style="padding-right: 12px">{{rangeLabel}}</span>
+</div>
+<button class="pillbox">All channels<span class="caret"></span></button>
+</div>
+</section>
+
+<section aria-label="Key figures" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px">
+<sc-for list="{{ kpis }}" as="k" hint-placeholder-count="4">
+<div class="card" style="display: flex; flex-direction: column; gap: 20px; padding: 22px 24px">
+<div style="display: flex; align-items: center; gap: 12px">
+<span class="ico" aria-hidden="true">
+<sc-if value="{{ k.isRev }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19V10M12 19V5M19 19v-6"></path></svg></sc-if>
+<sc-if value="{{ k.isOrd }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5L12 4l8 3.5v9L12 20l-8-3.5z"></path><path d="M4 7.5l8 3.5 8-3.5M12 11v9"></path></svg></sc-if>
+<sc-if value="{{ k.isAov }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11H6.2z"></path><path d="M9 8V6.5a3 3 0 016 0V8"></path></svg></sc-if>
+<sc-if value="{{ k.isConv }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16l-6 7.5V19l-4-2v-4.5z"></path></svg></sc-if>
+</span>
+<span style="font-size: 16px; white-space: nowrap">{{k.label}}</span>
+<span class="{{k.dCls}}" style="margin-left: auto">{{k.delta}}</span>
+</div>
+<div>
+<div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 12px">
+<div class="big"><span class="cur">{{k.pre}}</span>{{k.value}}<span class="unit">{{k.post}}</span></div>
+<div class="{{k.waveCls}}" role="img" aria-label="{{k.waveAria}}">
+<sc-for list="{{ k.wave }}" as="w" hint-placeholder-count="7"><span class="{{w.cls}}" style="height: {{w.h}}"></span></sc-for>
+</div>
+</div>
+<div style="margin-top: 12px; font-size: 13.5px; color: #6B6B6B; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{k.compare}}</div>
+</div>
+</div>
+</sc-for>
+</section>
+
+<section style="display: flex; flex-wrap: wrap; gap: 16px; align-items: stretch">
+<div class="card" style="flex: 999 1 640px; display: flex; flex-direction: column">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px">
+<div>
+<h2 class="ctitle">Revenue by day</h2>
+<p class="csub">Net of refunds. Pick a day to see how it was made.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding-top: 4px">
+<span class="lg"><span class="sw" style="background: repeating-linear-gradient(135deg,#D6D6D6 0 2px,#F3F3F3 2px 5px)"></span>Revenue</span>
+<sc-if value="{{ anyLow }}" hint-placeholder-val="{{ false }}"><span class="lg"><span class="sw" style="background: repeating-linear-gradient(135deg,#F3A2BF 0 2px,#FFF0F5 2px 5px)"></span>December day under target</span></sc-if>
+<span class="lg tnum"><span style="width: 18px; border-top: 1.5px dashed #9A9A9A"></span>Daily target {{dailyTargetLabel}}</span>
+</div>
+</div>
+<div style="display: flex; gap: 12px; margin-top: 18px">
+<div style="position: relative; width: 40px; flex: none; height: 250px; padding-top: 44px" aria-hidden="true">
+<div style="position: relative; height: 100%">
+<sc-for list="{{ yTicks }}" as="y" hint-placeholder-count="5"><span class="tnum" style="position: absolute; right: 0; top: {{y.top}}; transform: translateY(-50%); font-size: 12.5px; color: #6B6B6B">{{y.label}}</span></sc-for>
+</div>
+</div>
+<div style="flex: 1; min-width: 0">
+<div style="position: relative">
+<div style="position: absolute; left: 0; right: 0; top: 44px; bottom: 0; pointer-events: none">
+<sc-for list="{{ yTicks }}" as="y" hint-placeholder-count="5"><div class="grid" style="top: {{y.top}}"></div></sc-for>
+<div class="target" style="top: {{targetTop}}"></div>
+</div>
+<div class="{{barsCls}}">
+<sc-for list="{{ bars }}" as="b" hint-placeholder-count="7">
+<button class="barcol" onClick="{{ b.pick }}" aria-label="{{b.aria}}" aria-pressed="{{b.on}}">
+<sc-if value="{{ b.on }}" hint-placeholder-val="{{ false }}"><span class="{{b.tipCls}}" style="top: {{b.tipTop}}">{{b.tip}}</span></sc-if>
+<span class="{{b.cls}}" style="height: {{b.h}}"></span>
+</button>
+</sc-for>
+</div>
+</div>
+<div class="{{xrowCls}}" aria-hidden="true">
+<sc-for list="{{ bars }}" as="b" hint-placeholder-count="7"><span class="{{b.xCls}}">{{b.x}}</span></sc-for>
+</div>
+</div>
+</div>
+<div style="margin-top: 22px">
+<div class="facts">
+<div class="fact"><span class="flab">Day</span><span class="fval">{{day.date}}</span></div>
+<div class="fact"><span class="flab">Revenue</span><span class="fval">{{day.rev}}</span></div>
+<div class="fact"><span class="flab">Orders</span><span class="fval">{{day.orders}}</span></div>
+<div class="fact"><span class="flab">Avg. order</span><span class="fval">{{day.aov}}</span></div>
+<div class="fact"><span class="flab">Conversion</span><span class="fval">{{day.conv}}</span></div>
+<div class="fact"><span class="flab">Week on week</span><span class="fval" style="color: {{day.wowColor}}">{{day.wow}}</span></div>
+</div>
+<p class="why"><b>Why:</b> {{periodWhy}}</p>
+</div>
+</div>
+
+<div class="card" style="flex: 1 1 380px; display: flex; flex-direction: column; background: #141414; color: #FFFFFF">
+<div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px">
+<div>
+<h2 class="ctitle" style="color: #FFFFFF">December target</h2>
+<p class="csub" style="color: #A8A8A8">Revenue so far, with today</p>
+</div>
+<span class="chip c-gr" style="background: #1F3A2A; color: #8FE0B0">{{tgt.status}}</span>
+</div>
+<div class="gauge" style="margin-top: 26px" role="img" aria-label="{{tgt.aria}}">
+<sc-for list="{{ ticks }}" as="t" hint-placeholder-count="41"><span class="{{t.cls}}" style="transform: rotate({{t.deg}})"><i></i></span></sc-for>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; text-align: center">
+<div class="big" style="color: #FFFFFF; font-size: 48px"><span class="cur" style="color: #A8A8A8">$</span>{{tgt.mtd}}</div>
+<div style="margin-top: 8px; font-size: 14px; color: #A8A8A8">{{tgt.pct}} of {{tgt.goal}}</div>
+</div>
+</div>
+<div style="display: flex; justify-content: center; gap: 18px; margin-top: 18px">
+<span class="lg" style="color: #CFCFCF"><span style="width: 4px; height: 14px; border-radius: 2px; background: #FAEC5C"></span>Earned</span>
+<span class="lg" style="color: #CFCFCF"><span style="width: 4px; height: 14px; border-radius: 2px; background: #FFFFFF"></span>Where we should be today</span>
+</div>
+<div style="margin-top: auto; padding-top: 24px">
+<div class="dfacts">
+<div class="dfact"><span class="dlab">Need / day</span><span class="dval">{{tgt.need}}</span></div>
+<div class="dfact"><span class="dlab">7-day pace</span><span class="dval">{{tgt.pace}}</span></div>
+<div class="dfact"><span class="dlab">Projected</span><span class="dval">{{tgt.proj}}</span></div>
+</div>
+<p class="why" style="color: #CFCFCF"><b style="color: #FFFFFF">Why:</b> {{tgt.why}}</p>
+</div>
+</div>
+</section>
+
+<section class="card">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 16px">
+<div>
+<h2 class="ctitle">Today, hour by hour</h2>
+<p class="csub">Each dot is one order. Missed orders are shown only where an hour fell well short of last Sunday.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px 28px">
+<div><div class="big" style="font-size: 40px">{{today.orders}}<span class="unit">orders</span></div><div style="margin-top: 8px; font-size: 13.5px; color: #6B6B6B; white-space: nowrap">so far, by {{nowLabel}}</div></div>
+<div><div class="big" style="font-size: 40px"><span class="cur">$</span>{{today.rev}}</div><div style="margin-top: 8px; font-size: 13.5px; color: #6B6B6B; white-space: nowrap">{{today.paceLine}}</div></div>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 18px; margin-top: 18px">
+<span class="lg"><span class="dt o"></span>Orders</span>
+<span class="lg"><span class="dt y"></span>This hour, so far</span>
+<span class="lg"><span class="dt e"></span>Last Sunday, still to come</span>
+<span class="lg"><span class="dt p"></span>Missed against last Sunday</span>
+</div>
+<div class="scroll" style="margin-top: 14px; margin-left: -8px; margin-right: -8px">
+<div class="hm" role="group" aria-label="Orders by hour today">
+<sc-for list="{{ hours }}" as="h" hint-placeholder-count="24">
+<button class="{{h.cls}}" onClick="{{ h.pick }}" aria-label="{{h.aria}}" title="{{h.tip}}" aria-pressed="{{h.on}}">
+<span class="htag">
+<sc-if value="{{ h.isNow }}" hint-placeholder-val="{{ false }}"><span class="ht now">Now</span></sc-if>
+<sc-if value="{{ h.isMiss }}" hint-placeholder-val="{{ false }}"><span class="ht miss">{{h.missLabel}}</span></sc-if>
+</span>
+<span class="dots" aria-hidden="true">
+<sc-for list="{{ h.dots }}" as="d" hint-placeholder-count="20"><span class="{{d}}"></span></sc-for>
+</span>
+<span class="hlab">{{h.label}}</span>
+</button>
+</sc-for>
+</div>
+</div>
+<div style="margin-top: 18px">
+<div class="facts">
+<div class="fact"><span class="flab">Hour</span><span class="fval">{{hr.span}}</span></div>
+<div class="fact"><span class="flab">Orders</span><span class="fval">{{hr.orders}}</span></div>
+<div class="fact"><span class="flab">Revenue</span><span class="fval">{{hr.rev}}</span></div>
+<div class="fact"><span class="flab">Last Sunday</span><span class="fval">{{hr.base}}</span></div>
+<div class="fact"><span class="flab">Difference</span><span class="fval" style="color: {{hr.diffColor}}">{{hr.diff}}</span></div>
+<div class="fact" style="grid-column: span 2"><span class="flab">Best seller this hour</span><span class="fval">{{hr.top}}</span></div>
+</div>
+<p class="why"><b>Why:</b> {{hr.why}}</p>
+</div>
+</section>
+
+<section class="card">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 16px">
+<div>
+<h2 class="ctitle">Orders</h2>
+<p class="csub">Anything placed before 15:00 makes today's 17:00 courier. <a href="Orders.dc.html" style="text-decoration: underline; text-underline-offset: 3px">Open all orders</a></p>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; min-width: 0; max-width: 100%">
+<div class="segl" role="tablist" aria-label="Order filter">
+<sc-for list="{{ otabs }}" as="t" hint-placeholder-count="4">
+<button class="{{t.cls}}" onClick="{{ t.pick }}" role="tab" aria-selected="{{t.on}}">{{t.label}}<span class="{{t.cntCls}}">{{t.n}}</span></button>
+</sc-for>
+</div>
+<div class="srch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B6B6B" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4 4"></path></svg><input type="search" aria-label="Search orders" placeholder="Order, customer or product" onInput="{{ onSearch }}"></div>
+</div>
+</div>
+<div class="scroll" style="margin-top: 14px">
+<table class="t" style="min-width: 980px">
+<thead><tr><th scope="col" style="width: 11%">Order<span class="sc"></span></th><th scope="col" style="width: 15%">Customer</th><th scope="col" style="width: 21%">Items</th><th scope="col" style="width: 11%">Channel</th><th scope="col" style="width: 9%; text-align: right">Total<span class="sc"></span></th><th scope="col" style="width: 16%; padding-left: 24px">Status</th><th scope="col" style="width: 8%">Placed<span class="sc"></span></th><th scope="col" style="width: 9%; text-align: right">Action</th></tr></thead>
+<tbody>
+<sc-for list="{{ rows }}" as="o" hint-placeholder-count="6">
+<tr>
+<td class="tnum">{{o.id}}</td>
+<td><div style="display: flex; align-items: center; gap: 12px; min-width: 0"><span class="av" style="background: {{o.avBg}}; color: {{o.avFg}}">{{o.ini}}</span><span style="overflow: hidden; text-overflow: ellipsis">{{o.name}}</span></div></td>
+<td><div style="display: flex; align-items: center; gap: 8px; min-width: 0"><span style="overflow: hidden; text-overflow: ellipsis">{{o.item}}</span><sc-if value="{{ o.hasMore }}" hint-placeholder-val="{{ false }}"><span class="chip c-g" style="height: 24px; padding: 0 8px; font-size: 12.5px">{{o.more}}</span></sc-if></div></td>
+<td style="color: #3D3D3D">{{o.channel}}</td>
+<td class="tnum" style="text-align: right">{{o.total}}</td>
+<td style="padding-left: 24px"><span class="{{o.stCls}}">{{o.status}}</span></td>
+<td class="tnum" style="color: #3D3D3D">{{o.placed}}</td>
+<td style="text-align: right">
+<sc-if value="{{ o.canShip }}" hint-placeholder-val="{{ true }}"><button class="btn" onClick="{{ o.ship }}" aria-label="Mark order {{o.id}} as shipped">Ship</button></sc-if>
+<sc-if value="{{ o.canRefund }}" hint-placeholder-val="{{ false }}"><button class="btn" onClick="{{ o.refund }}" aria-label="Approve return for order {{o.id}}">Approve</button></sc-if>
+<sc-if value="{{ o.canUndo }}" hint-placeholder-val="{{ false }}"><button class="lnk" onClick="{{ o.undo }}" aria-label="Undo the change to order {{o.id}}">Undo</button></sc-if>
+<sc-if value="{{ o.isQuiet }}" hint-placeholder-val="{{ false }}"><button class="act" aria-label="More actions for order {{o.id}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"></circle><circle cx="12" cy="12" r="1.8"></circle><circle cx="19" cy="12" r="1.8"></circle></svg></button></sc-if>
+</td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+<sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}">
+<div style="height: 240px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center">
+<span style="font-size: 16px">{{emptyTitle}}</span>
+<span style="font-size: 14.5px; color: #6B6B6B">{{emptyText}}</span>
+</div>
+</sc-if>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px">
+<span class="tnum" style="font-size: 14.5px; color: #6B6B6B">{{showing}}</span>
+<div style="display: flex; align-items: center; gap: 12px">
+<button class="pg" onClick="{{ prevPage }}" disabled="{{ prevDis }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>Prev</button>
+<span class="tnum" style="font-size: 14.5px">{{pageNo}} of {{pageCount}}</span>
+<button class="pg" onClick="{{ nextPage }}" disabled="{{ nextDis }}">Next<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+</div>
+</div>
+</section>
+
+<section style="display: flex; flex-wrap: wrap; gap: 16px; align-items: stretch">
+<div class="card" style="flex: 3 1 720px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px">
+<div>
+<h2 class="ctitle">Stock at risk</h2>
+<p class="csub">Only products with under two weeks of stock at the current 7-day sales rate.</p>
+</div>
+<span class="chip c-pl">{{riskCount}}</span>
+</div>
+<div class="scroll" style="margin-top: 14px">
+<table class="t tight" style="min-width: 700px">
+<thead><tr><th scope="col" style="width: 31%">Product</th><th scope="col" style="width: 8%; text-align: right">Stock</th><th scope="col" style="width: 9%; text-align: right">Per day</th><th scope="col" style="width: 19%; padding-left: 24px">Runs out<span class="sc"></span></th><th scope="col" style="width: 18%">Inbound</th><th scope="col" style="width: 15%; text-align: right">Action</th></tr></thead>
+<tbody>
+<sc-for list="{{ stock }}" as="s" hint-placeholder-count="5">
+<tr>
+<td><div style="display: flex; align-items: center; gap: 12px; min-width: 0"><span class="sku" style="background: {{s.bg}}; color: {{s.fg}}" aria-hidden="true">{{s.ini}}</span><span style="display: flex; flex-direction: column; min-width: 0; line-height: 1.3"><span style="overflow: hidden; text-overflow: ellipsis">{{s.name}}</span><span style="font-size: 12.5px; color: #6B6B6B">{{s.sku}}</span></span></div></td>
+<td class="tnum" style="text-align: right">{{s.stock}}</td>
+<td class="tnum" style="text-align: right">{{s.rate}}</td>
+<td style="padding-left: 24px"><span class="{{s.cls}}" title="{{s.outDate}}">{{s.out}}</span></td>
+<td class="tnum" style="color: #3D3D3D">{{s.inbound}}</td>
+<td style="text-align: right">
+<sc-if value="{{ s.canOrder }}" hint-placeholder-val="{{ true }}"><button class="btn solid" onClick="{{ s.order }}" aria-label="Draft a purchase order for {{s.name}}">Reorder</button></sc-if>
+<sc-if value="{{ s.ordered }}" hint-placeholder-val="{{ false }}"><button class="chip c-gr" onClick="{{ s.undo }}" aria-label="Purchase order drafted for {{s.name}}. Cancel draft" title="Purchase order drafted. Click to cancel" style="border: 0; cursor: pointer; font-family: inherit">Drafted</button></sc-if>
+<sc-if value="{{ s.covered }}" hint-placeholder-val="{{ false }}"><span style="font-size: 14px; color: #6B6B6B">Covered</span></sc-if>
+</td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</div>
+
+<div class="card" style="flex: 2 1 460px">
+<div>
+<h2 class="ctitle">Revenue by channel</h2>
+<p class="csub tnum">{{rangeLabel}}, against the {{periodWord}} before</p>
+</div>
+<div class="scroll" style="margin-top: 14px">
+<table class="t" style="min-width: 420px">
+<thead><tr><th scope="col" style="width: 30%">Channel</th><th scope="col" style="width: 21%; text-align: right">Revenue</th><th scope="col" style="width: 25%; padding-left: 20px">Share</th><th scope="col" style="width: 24%; text-align: right">Change</th></tr></thead>
+<tbody>
+<sc-for list="{{ channels }}" as="c" hint-placeholder-count="4">
+<tr>
+<td>{{c.name}}</td>
+<td class="tnum" style="text-align: right">{{c.rev}}</td>
+<td style="padding-left: 20px"><div style="display: flex; align-items: center; gap: 10px"><span class="share" role="img" aria-label="{{c.shareLabel}} of revenue"><span style="width: {{c.share}}"></span></span><span class="tnum" style="width: 34px; font-size: 13.5px; color: #3D3D3D">{{c.shareLabel}}</span></div></td>
+<td style="text-align: right"><span class="{{c.dCls}}">{{c.delta}}</span></td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+<div class="facts" style="margin-top: 20px">
+<div class="fact"><span class="flab">Returning customers</span><span class="fval">{{returning}}</span></div>
+<div class="fact"><span class="flab">Refunds</span><span class="fval">{{refunds}}</span></div>
+</div>
+<p class="why"><b>Why:</b> Instagram Shop is gaining share from the gift-guide reels posted on 3 December.</p>
+</div>
+</section>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2840}}'>
+var D = [["10-14",3770,97,2885],["10-15",3853,95,2886],["10-16",4124,102,3178],["10-17",4775,124,3848],["10-18",4728,113,3497],["10-19",4014,98,2851],["10-20",4114,103,2991],["10-21",3862,92,2811],["10-22",4182,108,3296],["10-23",4991,128,3826],["10-24",5259,132,3956],["10-25",4769,124,3814],["10-26",4609,115,3508],["10-27",4381,109,3328],["10-28",4664,113,3465],["10-29",4780,118,3452],["10-30",5249,133,3861],["10-31",5165,129,3806],["11-01",5125,127,3957],["11-02",4863,117,3500],["11-03",4868,123,3646],["11-04",4809,118,3561],["11-05",5295,125,3767],["11-06",5501,143,4237],["11-07",5960,140,4111],["11-08",5586,140,4158],["11-09",4667,116,3578],["11-10",4577,119,3508],["11-11",4715,120,3639],["11-12",5629,146,4408],["11-13",5724,136,3994],["11-14",6505,165,4994],["11-15",5977,142,4129],["11-16",5028,129,3959],["11-17",4921,122,3645],["11-18",5083,133,4025],["11-19",5493,135,3926],["11-20",6192,153,4561],["11-21",6688,174,5080],["11-22",6728,160,4707],["11-23",5514,138,4278],["11-24",5540,144,4476],["11-25",5292,136,4140],["11-26",4508,118,3644],["11-27",14646,368,8133],["11-28",10996,283,6725],["11-29",6625,171,3721],["11-30",12421,308,7584],["12-01",5538,132,4074],["12-02",5394,131,4047],["12-03",6258,152,4413],["12-04",7003,173,5256],["12-05",6795,165,4860],["12-06",6873,164,5205],["12-07",6467,155,5027],["12-08",5821,146,4816],["12-09",6308,154,4846],["12-10",6985,173,5730],["12-11",6616,157,5104],["12-12",7684,192,6072]];
+var PROMO = { "11-27": "Black Friday", "11-28": "Black Friday", "11-30": "Cyber Monday" };
+var MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+var WD = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+var GOAL = 175000;
+var DAILY_TARGET = GOAL / 31;
+var NOW_H = 14, NOW_M = 20;
+var TODAY = [2,2,1,1,0,1,3,5,8,12,3,14,15,14,6,0,0,0,0,0,0,0,0,0];
+var BASE = [2,1,1,0,1,1,2,4,6,9,11,11,12,12,12,11,10,10,11,11,10,8,5,3];
+var HAOV = [28.05, 33.0, 117.0, 18.0, 0, 32.3, 28.43, 30.41, 44.12, 41.7, 47.6, 51.9, 34.58, 37.47, 57.82];
+var HTOP = ["Ceramic planter, small", "Pillar candle, tall", "Stoneware mug, charcoal", "Stoneware mug, charcoal", "None", "Glass carafe", "Soy candle, winter citrus", "Olive wood spoons (3)", "Soy candle, cedar & fig", "Brass taper holders (2)", "Soy candle, cedar & fig", "Brass candle snuffer", "Stoneware mug, charcoal", "Beeswax tapers (6)", "Stoneware mug, oat"];
+var ORDERS = [{"id": "#24187", "name": "Maya Okafor", "item": "Wool throw, moss", "more": 0, "channel": "Marketplace", "total": 128, "st": "open", "placed": "14:18"}, {"id": "#24186", "name": "Lukas Brandt", "item": "Stoneware mug, oat × 4", "more": 0, "channel": "Marketplace", "total": 79.5, "st": "open", "placed": "14:15"}, {"id": "#24185", "name": "Priya Raman", "item": "Beeswax tapers (6)", "more": 2, "channel": "Online store", "total": 77.35, "st": "open", "placed": "14:12"}, {"id": "#24184", "name": "Imani Cohen", "item": "Olive wood spoons (3)", "more": 0, "channel": "Online store", "total": 32.15, "st": "open", "placed": "14:11"}, {"id": "#24183", "name": "Jonah Bianchi", "item": "Soy candle, winter citrus", "more": 0, "channel": "Instagram Shop", "total": 36.4, "st": "open", "placed": "14:03"}, {"id": "#24182", "name": "Alice Dubois", "item": "Ceramic salt cellar", "more": 0, "channel": "Online store", "total": 23.5, "st": "open", "placed": "14:00"}, {"id": "#24181", "name": "Tomás Ruiz", "item": "Walnut serving board", "more": 0, "channel": "Online store", "total": 89, "st": "open", "placed": "13:55"}, {"id": "#24180", "name": "Fatima Bauer", "item": "Ceramic salt cellar", "more": 0, "channel": "Online store", "total": 21.1, "st": "open", "placed": "13:53"}, {"id": "#24179", "name": "Nina Larsen", "item": "Ceramic salt cellar", "more": 0, "channel": "Online store", "total": 27.6, "st": "open", "placed": "13:50"}, {"id": "#24178", "name": "Talia Kim", "item": "Olive wood spoons (3)", "more": 0, "channel": "Online store", "total": 32.15, "st": "open", "placed": "13:49"}, {"id": "#24177", "name": "Hana Park", "item": "Ceramic planter, small", "more": 1, "channel": "Online store", "total": 58.5, "st": "open", "placed": "13:48"}, {"id": "#24176", "name": "Hannah Cole", "item": "Advent candle set", "more": 0, "channel": "Online store", "total": 46.6, "st": "open", "placed": "13:45"}, {"id": "#24175", "name": "Daniel Novak", "item": "Soy candle, winter citrus", "more": 0, "channel": "Instagram Shop", "total": 41.5, "st": "open", "placed": "13:41"}, {"id": "#24174", "name": "Chloe Duarte", "item": "Beeswax tapers (6) × 2", "more": 0, "channel": "Online store", "total": 48, "st": "open", "placed": "13:33"}, {"id": "#24173", "name": "Victor Shah", "item": "Ceramic salt cellar", "more": 1, "channel": "Online store", "total": 40.5, "st": "open", "placed": "13:32"}, {"id": "#24172", "name": "Fatima Park", "item": "Hostess gift box", "more": 1, "channel": "Online store", "total": 95, "st": "open", "placed": "13:27"}, {"id": "#24171", "name": "Sienna Park", "item": "Soy candle, winter citrus", "more": 0, "channel": "Instagram Shop", "total": 41.5, "st": "open", "placed": "13:24"}, {"id": "#24170", "name": "Ravi Choi", "item": "Beeswax tapers (6)", "more": 0, "channel": "Online store", "total": 24.5, "st": "open", "placed": "13:17"}, {"id": "#24169", "name": "Priya Reyes", "item": "Olive wood spoons (3)", "more": 0, "channel": "Online store", "total": 32.15, "st": "open", "placed": "13:12"}, {"id": "#24168", "name": "Tessa Laurent", "item": "Brass candle snuffer", "more": 0, "channel": "Marketplace", "total": 29.5, "st": "open", "placed": "13:09"}, {"id": "#23716", "name": "Grace Lin", "item": "Wool throw, oat", "more": 1, "channel": "Online store", "total": 144.5, "st": "late", "placed": "10 Dec", "late": 3}, {"id": "#23688", "name": "Oliver Hughes", "item": "Glass carafe", "more": 0, "channel": "Marketplace", "total": 45.5, "st": "late", "placed": "10 Dec", "late": 3}, {"id": "#23497", "name": "Amara Nwosu", "item": "Wool throw, oat", "more": 0, "channel": "Online store", "total": 108.8, "st": "late", "placed": "9 Dec", "late": 4}, {"id": "#23402", "name": "Elena Rossi", "item": "Glass carafe × 2", "more": 0, "channel": "Instagram Shop", "total": 76, "st": "return", "placed": "8 Dec", "reason": "chipped"}, {"id": "#23366", "name": "Jonah Walsh", "item": "Woven storage basket", "more": 0, "channel": "Online store", "total": 53.4, "st": "return", "placed": "8 Dec", "reason": "changed mind"}, {"id": "#23310", "name": "Ravi Kaur", "item": "Bouclé cushion cover × 2", "more": 0, "channel": "Online store", "total": 116, "st": "return", "placed": "7 Dec", "reason": "not as pictured"}, {"id": "#23245", "name": "Nina Haddad", "item": "Stoneware dinner plates (4)", "more": 0, "channel": "Online store", "total": 96, "st": "return", "placed": "6 Dec", "reason": "chipped"}, {"id": "#23102", "name": "Chloe Martin", "item": "Glass carafe", "more": 0, "channel": "Online store", "total": 39.8, "st": "return", "placed": "4 Dec", "reason": "chipped"}, {"id": "#22981", "name": "Ethan Brooks", "item": "Linen napkin set (4), clay", "more": 0, "channel": "Online store", "total": 49.7, "st": "return", "placed": "3 Dec", "reason": "wrong colour"}, {"id": "#24167", "name": "Oliver Raman", "item": "Ceramic planter, small", "more": 0, "channel": "Online store", "total": 33.5, "st": "shipped", "placed": "12:49"}, {"id": "#24166", "name": "Mateo Vega", "item": "Stoneware mug, charcoal", "more": 0, "channel": "Instagram Shop", "total": 25.5, "st": "shipped", "placed": "12:47"}, {"id": "#24165", "name": "Jonah Bianchi", "item": "Soy candle, winter citrus", "more": 0, "channel": "Online store", "total": 36.4, "st": "shipped", "placed": "12:43"}, {"id": "#24164", "name": "Selin Nakamura", "item": "Ceramic planter, small", "more": 1, "channel": "Online store", "total": 57.5, "st": "shipped", "placed": "12:40"}, {"id": "#24163", "name": "Chloe Choi", "item": "Stoneware mug, charcoal", "more": 0, "channel": "Online store", "total": 22.8, "st": "shipped", "placed": "12:33"}, {"id": "#24162", "name": "Clara Garcia", "item": "Hostess gift box", "more": 0, "channel": "Online store", "total": 78, "st": "shipped", "placed": "12:32"}, {"id": "#24161", "name": "Oliver Walsh", "item": "Stoneware mug, charcoal", "more": 0, "channel": "Online store", "total": 22.8, "st": "shipped", "placed": "12:27"}, {"id": "#24160", "name": "Camille Okoye", "item": "Stoneware mug, oat", "more": 0, "channel": "Online store", "total": 25.5, "st": "shipped", "placed": "12:26"}, {"id": "#24159", "name": "Oliver Mensah", "item": "Stoneware mug, charcoal", "more": 0, "channel": "Online store", "total": 22.8, "st": "shipped", "placed": "12:25"}, {"id": "#24158", "name": "Rahul Gallo", "item": "Walnut serving board", "more": 0, "channel": "Online store", "total": 89, "st": "shipped", "placed": "12:13"}, {"id": "#24157", "name": "Mei Larsen", "item": "Beeswax tapers (6)", "more": 0, "channel": "Online store", "total": 24.5, "st": "shipped", "placed": "12:10"}, {"id": "#24156", "name": "Marcus Duarte", "item": "Beeswax tapers (6)", "more": 1, "channel": "Instagram Shop", "total": 57.65, "st": "shipped", "placed": "12:06"}, {"id": "#24155", "name": "Nora Novak", "item": "Linen napkin set (4), sage", "more": 0, "channel": "Instagram Shop", "total": 43.2, "st": "shipped", "placed": "12:04"}, {"id": "#24154", "name": "Zainab Okoye", "item": "Ceramic planter, small", "more": 0, "channel": "Online store", "total": 33.5, "st": "shipped", "placed": "12:01"}, {"id": "#24153", "name": "Paloma Nwosu", "item": "Stoneware mug, charcoal × 2", "more": 0, "channel": "Instagram Shop", "total": 43.5, "st": "shipped", "placed": "12:00"}, {"id": "#24152", "name": "Henry Nakamura", "item": "Dried flower bundle × 2", "more": 1, "channel": "Instagram Shop", "total": 75.5, "st": "shipped", "placed": "11:53"}, {"id": "#24151", "name": "Rahul Choi", "item": "Ceramic salt cellar", "more": 0, "channel": "Instagram Shop", "total": 21.1, "st": "shipped", "placed": "11:52"}, {"id": "#24150", "name": "Zainab Kim", "item": "Wool throw, moss", "more": 0, "channel": "Online store", "total": 108.8, "st": "shipped", "placed": "11:46"}, {"id": "#24149", "name": "Elena Ivanova", "item": "Olive wood spoons (3)", "more": 1, "channel": "Online store", "total": 141, "st": "shipped", "placed": "11:45"}, {"id": "#24148", "name": "Felix Kowalski", "item": "Soy candle, winter citrus", "more": 0, "channel": "Online store", "total": 36.4, "st": "shipped", "placed": "11:44"}, {"id": "#24147", "name": "Ethan Mendes", "item": "Brass candle snuffer", "more": 0, "channel": "Online store", "total": 36, "st": "shipped", "placed": "11:43"}, {"id": "#24146", "name": "Theo Kim", "item": "Brass candle snuffer × 3", "more": 1, "channel": "Instagram Shop", "total": 78.2, "st": "shipped", "placed": "11:41"}, {"id": "#24145", "name": "Jasper Martin", "item": "Hostess gift box", "more": 0, "channel": "Instagram Shop", "total": 73.8, "st": "shipped", "placed": "11:38"}, {"id": "#24144", "name": "Fatima Bauer", "item": "Brass taper holders (2)", "more": 0, "channel": "Instagram Shop", "total": 39.5, "st": "shipped", "placed": "11:24"}, {"id": "#24143", "name": "Wen Fraser", "item": "Soy candle, cedar & fig", "more": 1, "channel": "Instagram Shop", "total": 65.3, "st": "shipped", "placed": "11:21"}, {"id": "#24142", "name": "Omar Osei", "item": "Pillar candle, tall", "more": 0, "channel": "Instagram Shop", "total": 31.5, "st": "shipped", "placed": "11:14"}, {"id": "#24141", "name": "Sienna Walsh", "item": "Pillar candle, tall", "more": 0, "channel": "Online store", "total": 31.5, "st": "shipped", "placed": "11:08"}, {"id": "#24140", "name": "Kwame Sato", "item": "Brass candle snuffer × 2", "more": 0, "channel": "Online store", "total": 51.5, "st": "shipped", "placed": "11:05"}, {"id": "#24139", "name": "Alice Choi", "item": "Stoneware mug, oat", "more": 0, "channel": "Online store", "total": 25.5, "st": "shipped", "placed": "11:02"}, {"id": "#24138", "name": "Rowan Park", "item": "Soy candle, cedar & fig", "more": 1, "channel": "Marketplace", "total": 59.5, "st": "shipped", "placed": "10:49"}];
+var STOCK = [
+  { id: "wt", ini: "WT", name: "Wool throw, moss", sku: "WT-MOSS-01", stock: 18, rate: 4.4, inb: "200 on 22 Dec", inbDay: 22, bg: "#E6EEDF", fg: "#3F5C2F" },
+  { id: "bc", ini: "BT", name: "Beeswax tapers (6)", sku: "BC-TAPER-6", stock: 64, rate: 9.3, inb: "None", inbDay: 0, bg: "#F6EED9", fg: "#6E5212" },
+  { id: "ac", ini: "AC", name: "Advent candle set", sku: "AC-SET-24", stock: 22, rate: 2.8, inb: "None", inbDay: 0, bg: "#F3E6E1", fg: "#7A3E2A" },
+  { id: "sm", ini: "SM", name: "Stoneware mug, oat", sku: "SM-OAT-12", stock: 140, rate: 11.6, inb: "400 on 19 Dec", inbDay: 19, bg: "#EEEBE6", fg: "#5A5247" },
+  { id: "ln", ini: "LN", name: "Linen napkin set (4)", sku: "LN-SAGE-4", stock: 51, rate: 3.9, inb: "None", inbDay: 0, bg: "#E4ECEA", fg: "#2F5A52" }
+];
+var SHARE_NOW = [["Online store", 0.57], ["Instagram Shop", 0.22], ["Wholesale", 0.13], ["Marketplace", 0.08]];
+var SHARE_PREV = [["Online store", 0.59], ["Instagram Shop", 0.18], ["Wholesale", 0.14], ["Marketplace", 0.09]];
+var TINTS = [["#EDEBFF","#4B3FB5"],["#E2EEFB","#1D5FAD"],["#E6F1E0","#3A6B22"],["#F4ECE2","#7A4F1E"],["#EEEEEE","#3D3D3D"],["#E7F1F3","#255C68"]];
+var PER_PAGE = 6;
+
+var comma = function (n) { return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ","); };
+var money = function (n) { return "$" + comma(n); };
+var kfmt = function (n) { return (n / 1000).toFixed(1) + "k"; };
+var pct = function (a, b) { return (a / b - 1) * 100; };
+var signed = function (v, d, suf) { var s = Math.abs(v).toFixed(d) + (suf || ""); return (v > 0.0001 ? "+" : (v < -0.0001 ? "−" : "")) + s; };
+var initials = function (n) { var p = n.split(/\s+/); return (p[0][0] + p[p.length - 1][0]).toUpperCase(); };
+var tint = function (n) { var h = 0; for (var i = 0; i < n.length; i++) h = (h * 31 + n.charCodeAt(i)) % 997; return TINTS[h % TINTS.length]; };
+var dateOf = function (md) { var p = md.split("-"); return new Date(2026, parseInt(p[0], 10) - 1, parseInt(p[1], 10)); };
+var dayLong = function (md) { var d = dateOf(md); return WD[d.getDay()] + " " + d.getDate() + " " + MON[d.getMonth()]; };
+var dayShort = function (md) { var d = dateOf(md); return d.getDate() + " " + MON[d.getMonth()]; };
+var sum = function (a, i) { var s = 0; a.forEach(function (x) { s += x[i]; }); return s; };
+var hh = function (h) { return (h < 10 ? "0" : "") + h + ":00"; };
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { per: 7, selDay: "12-12", selHour: 10, tab: "fulfil", q: "", page: 0, orderSt: {}, po: {} };
+  }
+  renderVals() {
+    var self = this, st = this.state, n = st.per;
+    var cur = D.slice(-n), prev = D.slice(-2 * n, -n);
+    var rev = sum(cur, 1), ord = sum(cur, 2), ses = sum(cur, 3);
+    var pRev = sum(prev, 1), pOrd = sum(prev, 2), pSes = sum(prev, 3);
+    var aov = rev / ord, pAov = pRev / pOrd, conv = ord / ses * 100, pConv = pOrd / pSes * 100;
+    var word = n === 7 ? "7 days" : (n === 14 ? "14 days" : "30 days");
+
+    var waveOf = function (idx, fn) {
+      var vals = cur.map(fn), mx = Math.max.apply(null, vals), mn = Math.min.apply(null, vals);
+      return vals.map(function (v, i) { return { h: (18 + (v - mn) / ((mx - mn) || 1) * 82).toFixed(0) + "%", cls: i === vals.length - 1 ? "last" : "" }; });
+    };
+    var mk = function (o) {
+      o.waveCls = n === 30 ? "wave dense" : "wave";
+      o.dCls = "delta " + (o.d > 0.05 ? "dg" : (o.d < -0.05 ? "dr" : "dn"));
+      o.isRev = o.kind === "rev"; o.isOrd = o.kind === "ord"; o.isAov = o.kind === "aov"; o.isConv = o.kind === "conv";
+      return o;
+    };
+    var kpis = [
+      mk({ kind: "rev", label: "Net revenue", pre: "$", value: kfmt(rev), post: "", d: pct(rev, pRev), delta: signed(pct(rev, pRev), 1, "%"), compare: "vs $" + kfmt(pRev) + " in the " + word + " before", wave: waveOf(1, function (x) { return x[1]; }), waveAria: "Daily revenue over the last " + word + ", last day highlighted" }),
+      mk({ kind: "ord", label: "Orders", pre: "", value: comma(ord), post: "", d: pct(ord, pOrd), delta: signed(pct(ord, pOrd), 1, "%"), compare: "vs " + comma(pOrd) + " in the " + word + " before", wave: waveOf(2, function (x) { return x[2]; }), waveAria: "Daily orders over the last " + word }),
+      mk({ kind: "aov", label: "Average order", pre: "$", value: aov.toFixed(2), post: "", d: pct(aov, pAov), delta: signed(pct(aov, pAov), 1, "%"), compare: "vs $" + pAov.toFixed(2) + " in the " + word + " before", wave: waveOf(1, function (x) { return x[1] / x[2]; }), waveAria: "Daily average order value over the last " + word }),
+      mk({ kind: "conv", label: "Conversion", pre: "", value: conv.toFixed(2), post: "%", d: (conv - pConv) * 10, delta: signed(conv - pConv, 2, " pts"), compare: comma(ses) + " sessions · was " + pConv.toFixed(2) + "%", wave: waveOf(3, function (x) { return x[2] / x[3]; }), waveAria: "Daily conversion rate over the last " + word })
+    ];
+
+    var periods = [[7, "7D"], [14, "14D"], [30, "30D"]].map(function (p) {
+      return { label: p[1], on: n === p[0], cls: n === p[0] ? "segb on" : "segb", pick: function () { self.setState({ per: p[0], page: 0 }); } };
+    });
+
+    var mx = Math.max.apply(null, cur.map(function (x) { return x[1]; }));
+    var step = mx > 12000 ? 4000 : 2000;
+    var axis = Math.ceil(mx / step) * step;
+    var yTicks = [];
+    for (var v = axis; v >= 0; v -= step) yTicks.push({ top: ((1 - v / axis) * 100).toFixed(2) + "%", label: v === 0 ? "0" : "$" + (v / 1000) + "k" });
+    var sel = cur.some(function (x) { return x[0] === st.selDay; }) ? st.selDay : cur[cur.length - 1][0];
+    var every = n === 7 ? 1 : (n === 14 ? 2 : 5);
+    var selIdx = cur.map(function (x) { return x[0]; }).indexOf(sel);
+    var anyLow = cur.some(function (x) { return x[0].indexOf("12-") === 0 && x[1] < DAILY_TARGET; });
+    var bars = cur.map(function (x, i) {
+      var on = x[0] === sel;
+      var dec = x[0].indexOf("12-") === 0;
+      var hP = x[1] / axis * 100;
+      var lbl = n === 7 ? WD[dateOf(x[0]).getDay()] + " " + dateOf(x[0]).getDate() : dayShort(x[0]);
+      var showX = (cur.length - 1 - i) % every === 0 && (every === 1 || Math.abs(i - selIdx) >= (n === 30 ? 2 : 1));
+      return {
+        on: on, h: hP.toFixed(1) + "%", cls: "bar" + (on ? " sel" : (dec && x[1] < DAILY_TARGET ? " low" : "")),
+        tipCls: i >= cur.length - 2 && n > 7 ? "tip r" : (i <= 1 && n > 7 ? "tip l" : "tip"), tip: money(x[1]), tipTop: (100 - hP).toFixed(1) + "%",
+        x: showX || on ? lbl : "", xCls: on ? "xl on" : "xl",
+        aria: dayLong(x[0]) + ", revenue " + money(x[1]) + (PROMO[x[0]] ? ", " + PROMO[x[0]] : ""),
+        pick: function () { self.setState({ selDay: x[0] }); }
+      };
+    });
+    var di = D.map(function (x) { return x[0]; }).indexOf(sel), dd = D[di], wk = D[di - 7];
+    var wow = pct(dd[1], wk[1]);
+    var day = {
+      date: dayLong(sel), rev: money(dd[1]), orders: comma(dd[2]),
+      aov: "$" + (dd[1] / dd[2]).toFixed(2), conv: (dd[2] / dd[3] * 100).toFixed(2) + "%",
+      wow: signed(wow, 1, "%"), wowColor: wow >= 0 ? "#137A45" : "#B8154F"
+    };
+    var promoPrev = prev.filter(function (x) { return PROMO[x[0]]; });
+    var promoCur = cur.filter(function (x) { return PROMO[x[0]]; });
+    var best = cur.reduce(function (a, b) { return b[1] > a[1] ? b : a; });
+    var names = function (a) { return a.map(function (x) { return PROMO[x[0]]; }).filter(function (v, i, arr) { return arr.indexOf(v) === i; }).join(" and "); };
+    var why;
+    if (promoPrev.length && !promoCur.length) {
+      var exP = prev.filter(function (x) { return !PROMO[x[0]]; });
+      var lift = pct(rev / cur.length, sum(exP, 1) / exP.length);
+      why = "the " + word + " before included " + names(promoPrev) + ". Leaving " + (promoPrev.length > 1 ? "those days" : "that day") + " out, revenue per day is " + (lift >= 0 ? "up " : "down ") + Math.abs(lift).toFixed(1) + "%.";
+    } else if (promoCur.length) {
+      var exC = cur.filter(function (x) { return !PROMO[x[0]]; });
+      var exP2 = prev.filter(function (x) { return !PROMO[x[0]]; });
+      why = names(promoCur) + " brought in " + money(sum(promoCur, 1)) + ". On ordinary days revenue averaged " + money(sum(exC, 1) / exC.length) + ", against " + money(sum(exP2, 1) / exP2.length) + " a day in the " + word + " before.";
+    } else {
+      why = "best day was " + dayLong(best[0]) + " at " + money(best[1]) + ".";
+    }
+    why = why.charAt(0).toUpperCase() + why.slice(1);
+
+    // Today, by hour
+    var todayOrd = 0, todayRev = 0;
+    for (var h = 0; h <= NOW_H; h++) { todayOrd += TODAY[h]; todayRev += TODAY[h] * HAOV[h]; }
+    var expectNow = 0;
+    for (var h2 = 0; h2 < NOW_H; h2++) expectNow += BASE[h2];
+    var restBase = Math.round(BASE[NOW_H] * (60 - NOW_M) / 60);
+    for (var h3 = NOW_H + 1; h3 < 24; h3++) restBase += BASE[h3];
+    var paceOrd = todayOrd + restBase, baseDay = 0;
+    BASE.forEach(function (b) { baseDay += b; });
+    var hours = TODAY.map(function (t, hIdx) {
+      var b = BASE[hIdx], past = hIdx < NOW_H, now = hIdx === NOW_H, miss = past && (b - t) >= 3;
+      var dots = [];
+      for (var r = 0; r < 10; r++) for (var c = 0; c < 2; c++) {
+        var k = (9 - r) * 2 + c, cls = "dt";
+        if (past) { if (k < t) cls += " o"; else if (miss && k < b) cls += " p"; }
+        else if (now) { if (k < t) cls += " y"; else if (k < b) cls += " e"; }
+        else if (k < b) cls += " e";
+        dots.push(cls);
+      }
+      var on = hIdx === st.selHour;
+      var spoken = past || now ? t + " orders" + (now ? " so far" : "") + ", last Sunday " + b : "last Sunday " + b + " orders, still to come";
+      return {
+        cls: on ? "hcol on" : "hcol", on: on, dots: dots, isNow: now, isMiss: miss, missLabel: "−" + (b - t),
+        label: hIdx % 3 === 0 || on || now ? hh(hIdx).slice(0, 2) : "·",
+        tip: hh(hIdx) + " · " + spoken, aria: hh(hIdx) + ", " + spoken,
+        pick: function () { self.setState({ selHour: hIdx }); }
+      };
+    });
+    var sh = st.selHour, shT = TODAY[sh], shB = BASE[sh];
+    var hr;
+    if (sh <= NOW_H) {
+      var diff = shT - shB;
+      hr = {
+        span: hh(sh) + "–" + hh((sh + 1) % 24), orders: shT + (sh === NOW_H ? " so far" : ""), rev: money(shT * HAOV[sh]),
+        base: shB + " orders", diff: shT === 0 && shB === 0 ? "0" : signed(diff, 0, " orders"), diffColor: diff >= 0 ? "#137A45" : (diff <= -3 ? "#B8154F" : "#3D3D3D"),
+        top: HTOP[sh]
+      };
+      if (sh === 10) hr.why = "card payments timed out from 10:12 to 10:41. 38 shoppers reached checkout and did not pay, so expect about 8 lost orders. The payment provider has confirmed it is fixed.";
+      if (sh === NOW_H) { var projH = Math.round(shT * 60 / NOW_M); hr.diff = "Heading for ~" + projH; hr.diffColor = projH >= shB ? "#137A45" : "#3D3D3D"; }
+      if (sh === 10) {} else if (sh === NOW_H) hr.why = NOW_M + " minutes in, " + shT + " orders against " + shB + " for the whole hour last Sunday, so on course for about " + Math.round(shT * 60 / NOW_M) + ".";
+      else hr.why = diff >= 0 ? "a normal hour, at or above last Sunday." : "within the usual hour-to-hour swing against last Sunday.";
+    } else {
+      hr = { span: hh(sh) + "–" + hh((sh + 1) % 24), orders: "Still to come", rev: "Still to come", base: shB + " orders", diff: "None yet", diffColor: "#3D3D3D", top: "None yet",
+        why: "this hour has not started. The ringed dots show last Sunday, which is the forecast for today." };
+    }
+    hr.why = hr.why.charAt(0).toUpperCase() + hr.why.slice(1);
+
+    // December target
+    var dec = D.filter(function (x) { return x[0].indexOf("12-") === 0; });
+    var decRev = sum(dec, 1), mtd = decRev + todayRev;
+    var daysLeft = 31 - 12;
+    var need = (GOAL - decRev) / daysLeft;
+    var last7 = D.slice(-7), pace = sum(last7, 1) / 7;
+    var proj = decRev + pace * daysLeft;
+    var parVal = GOAL * (12 + (NOW_H + NOW_M / 60) / 24) / 31;
+    var ahead = mtd - parVal;
+    var frac = mtd / GOAL, parFrac = parVal / GOAL;
+    var TN = 41, ticks = [], parI = Math.round(parFrac * (TN - 1));
+    for (var ti = 0; ti < TN; ti++) {
+      var f = ti / (TN - 1);
+      ticks.push({ deg: (-90 + f * 180).toFixed(2) + "deg", cls: "tk" + (ti === parI ? " par" : (f <= frac ? " on" : "")) });
+    }
+    var tgt = {
+      mtd: kfmt(mtd), goal: "$" + (GOAL / 1000) + "k", pct: Math.round(frac * 100) + "%",
+      need: "$" + kfmt(need), pace: "$" + kfmt(pace), proj: "$" + kfmt(proj),
+      status: ahead >= 0 ? "Ahead by $" + kfmt(ahead) : "Behind by $" + kfmt(-ahead),
+      aria: "$" + kfmt(mtd) + " of $" + (GOAL / 1000) + "k December target, " + Math.round(frac * 100) + " percent. Par for today is " + Math.round(parFrac * 100) + " percent.",
+      why: "the last 7 days averaged $" + kfmt(pace) + " a day, against $" + kfmt(need) + " needed. Sales usually fall after the last delivery date on 22 December, so treat the projection as a ceiling."
+    };
+    tgt.why = tgt.why.charAt(0).toUpperCase() + tgt.why.slice(1);
+
+    // Orders table
+    var stOf = function (o) { return st.orderSt[o.id] || o.st; };
+    var inTab = function (o, tab) {
+      var s = stOf(o);
+      if (tab === "fulfil") return s === "open" || s === "late";
+      if (tab === "late") return s === "late";
+      if (tab === "returns") return s === "return" || s === "refunded";
+      return true;
+    };
+    var otabs = [["fulfil", "To ship"], ["late", "Late"], ["returns", "Returns"], ["all", "Recent"]].map(function (t) {
+      var cnt = ORDERS.filter(function (o) { return inTab(o, t[0]) && stOf(o) !== "refunded"; }).length;
+      if (t[0] === "all") cnt = ORDERS.length;
+      var on = st.tab === t[0];
+      return { label: t[1], n: cnt, on: on, cls: on ? "segb on" : "segb", cntCls: t[0] === "late" && cnt > 0 && !on ? "cnt warn" : "cnt",
+        pick: function () { self.setState({ tab: t[0], page: 0 }); } };
+    });
+    var query = (st.q || "").toLowerCase();
+    var list = ORDERS.filter(function (o) {
+      if (!inTab(o, st.tab)) return false;
+      if (!query) return true;
+      return (o.id + " " + o.name + " " + o.item + " " + o.channel).toLowerCase().indexOf(query) >= 0;
+    });
+    var setO = function (id, v) { var m = Object.assign({}, self.state.orderSt); if (v) m[id] = v; else delete m[id]; self.setState({ orderSt: m }); };
+    var pageCount = Math.max(1, Math.ceil(list.length / PER_PAGE));
+    var page = Math.min(st.page, pageCount - 1);
+    var rows = list.slice(page * PER_PAGE, page * PER_PAGE + PER_PAGE).map(function (o) {
+      var s = stOf(o), changed = !!st.orderSt[o.id], tn = tint(o.name);
+      var status = { open: "Ready to ship", late: "Late · " + o.late + " days", "return": "Return: " + (o.reason || ""), shipped: "Shipped", refunded: "Refunded" }[s];
+      var stCls = { open: "chip c-g", late: "chip c-p", "return": "chip c-pl", shipped: "chip c-gr", refunded: "chip c-g" }[s];
+      if (changed && s === "shipped") status = "Shipped just now";
+      return {
+        id: o.id, name: o.name, ini: initials(o.name), avBg: tn[0], avFg: tn[1], item: o.item, hasMore: o.more > 0, more: "+" + o.more,
+        channel: o.channel, total: "$" + o.total.toFixed(2), status: status, stCls: stCls, placed: o.placed,
+        canShip: s === "open" || s === "late", canRefund: s === "return", canUndo: changed, isQuiet: !changed && (s === "shipped" || s === "refunded"),
+        ship: function () { setO(o.id, "shipped"); }, refund: function () { setO(o.id, "refunded"); }, undo: function () { setO(o.id, null); }
+      };
+    });
+    var lateLeft = ORDERS.filter(function (o) { return stOf(o) === "late"; }).length;
+    var emptyTitle = query ? "No orders match “" + st.q + "”" : (st.tab === "late" ? "No late orders" : (st.tab === "returns" ? "No open returns" : "Everything is shipped"));
+    var emptyText = query ? "Try an order number, a surname or a product." : "New orders will show here as they come in.";
+
+    // Stock at risk
+    var stock = STOCK.map(function (s) {
+      var days = s.stock / s.rate, outDay = 13 + Math.floor(days);
+      var gap = s.inbDay && s.inbDay > outDay;
+      var covered = s.inbDay && s.inbDay <= outDay;
+      var ordered = !!st.po[s.id];
+      var out = "In " + Math.floor(days) + " days";
+      var cls = covered ? "chip c-g" : (days < 7 || gap ? "chip c-p" : "chip c-pl");
+      return {
+        name: s.name, sku: s.sku, ini: s.ini, bg: s.bg, fg: s.fg, stock: comma(s.stock), rate: s.rate.toFixed(1),
+        out: out, outDate: "Runs out about " + outDay + " December", cls: cls, inbound: s.inb, canOrder: !covered && !ordered, ordered: ordered, covered: !!covered,
+        order: function () { var m = Object.assign({}, self.state.po); m[s.id] = true; self.setState({ po: m }); },
+        undo: function () { var m = Object.assign({}, self.state.po); delete m[s.id]; self.setState({ po: m }); }
+      };
+    });
+    var risky = STOCK.filter(function (s) { var od = 13 + Math.floor(s.stock / s.rate); return !(s.inbDay && s.inbDay <= od) && !st.po[s.id]; }).length;
+
+    // Channels
+    var channels = SHARE_NOW.map(function (c, i) {
+      var r = rev * c[1], pr = pRev * SHARE_PREV[i][1], d = pct(r, pr);
+      return { name: c[0], rev: "$" + kfmt(r), share: (c[1] * 100).toFixed(0) + "%", shareLabel: (c[1] * 100).toFixed(0) + "%", delta: signed(d, 1, "%"), dCls: "delta " + (d > 0.05 ? "dg" : (d < -0.05 ? "dr" : "dn")) };
+    });
+
+    var first = cur[0][0], last = cur[cur.length - 1][0];
+    var stepPage = function (dlt) { self.setState({ page: Math.max(0, Math.min(pageCount - 1, page + dlt)) }); };
+
+    return {
+      liveVisitors: 38,
+      periods: periods, kpis: kpis, rangeLabel: dayShort(first) + " – " + dayShort(last),
+      periodWord: word,
+      yTicks: yTicks, bars: bars, anyLow: anyLow, barsCls: n === 30 ? "bars dense" : "bars", xrowCls: n === 30 ? "xrow dense" : "xrow", day: day, periodWhy: why,
+      targetTop: ((1 - DAILY_TARGET / axis) * 100).toFixed(2) + "%", dailyTargetLabel: "$" + kfmt(DAILY_TARGET),
+      ticks: ticks, tgt: tgt,
+      hours: hours, hr: hr, nowLabel: hh(NOW_H).slice(0, 3) + NOW_M,
+      today: { orders: todayOrd, rev: comma(todayRev), paceLine: "on pace for ~" + paceOrd + " orders · last Sunday " + baseDay },
+      otabs: otabs, rows: rows, empty: rows.length === 0, emptyTitle: emptyTitle, emptyText: emptyText,
+      showing: list.length ? "Showing " + (page * PER_PAGE + 1) + "–" + (page * PER_PAGE + rows.length) + " of " + list.length + (lateLeft ? " · " + lateLeft + " late" : "") : "",
+      onSearch: function (e) { self.setState({ q: (e && e.target && e.target.value) || "", page: 0 }); },
+      pageNo: page + 1, pageCount: pageCount, prevDis: page === 0, nextDis: page >= pageCount - 1,
+      prevPage: function () { stepPage(-1); }, nextPage: function () { stepPage(1); },
+      stock: stock, riskCount: risky ? risky + " need action" : "All covered",
+      channels: channels, returning: "34% of orders", refunds: "$" + kfmt(rev * 0.021) + " · 2.1%"
+    };
+  }
+}
+</script>
+</body>
+</html>

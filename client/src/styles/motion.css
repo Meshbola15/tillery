@@ -1,0 +1,114 @@
+/* App-wide motion. Pairs with src/lib/motion.ts.
+   Rules of thumb: animate transform/opacity (individual `translate`/`scale`
+   properties so existing transforms are never clobbered), ease-out for things
+   entering, quick for things used often, nothing on keyboard-opened UI (the
+   search palette), and only fades under prefers-reduced-motion. */
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --t-press: 160ms;
+  --t-fast: 180ms;
+  --t-med: 260ms;
+}
+
+/* ── Press feedback on everything pressable ─────────────────────────── */
+.app-page.app-page :is(.btn, .pg, .circ, .pillbox, .segb, .nav, .act, .swt, .lnk, .hm-item, .pbtn),
+.app-page.app-page button.chip {
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease, box-shadow .15s ease,
+    scale var(--t-press) var(--ease-out);
+}
+.app-page.app-page :is(.btn, .pg, .circ, .pillbox, .segb, .nav, .act, .swt, .hm-item, .pbtn):active:not(:disabled),
+.app-page.app-page button.chip:active:not(:disabled) {
+  scale: 0.97;
+}
+
+/* ── Sliding pill under the active nav / segmented item ─────────────── */
+.app-page [data-ind] { position: relative; isolation: isolate; }
+.app-page [data-ind] > * { position: relative; z-index: 1; }
+.app-page [data-ind]::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 0;
+  width: var(--iw, 0);
+  height: var(--ih, 0);
+  translate: var(--ix, 0) var(--iy, 0);
+  border-radius: var(--ir, 999px);
+  opacity: var(--io, 0);
+  pointer-events: none;
+}
+.app-page [data-ind='dark']::before { background: var(--c-141414); }
+.app-page [data-ind='light']::before { background: var(--c-ffffff); box-shadow: 0 1px 2px rgba(0, 0, 0, .08); }
+.app-page [data-ind-ready]::before {
+  transition: translate var(--t-med) var(--ease-out), width var(--t-med) var(--ease-out),
+    height var(--t-med) var(--ease-out), opacity var(--t-fast) ease;
+}
+/* The pill paints the active background now. */
+.app-page [data-ind] > .on { background: transparent !important; box-shadow: none !important; }
+
+/* ── Cards reveal as they scroll in ─────────────────────────────────── */
+.app-page [data-rv] {
+  transition: opacity 420ms var(--ease-out) var(--rv-delay, 0ms), translate 560ms var(--ease-out) var(--rv-delay, 0ms);
+}
+.app-page [data-rv]:not([data-rv-in]) { opacity: 0; translate: 0 14px; }
+
+/* ── Overlays: menus, panels, modals, toasts, tooltips ──────────────── */
+.hdr-menu, .np {
+  transform-origin: top right;
+  transition: opacity var(--t-fast) var(--ease-out), scale var(--t-fast) var(--ease-out), translate var(--t-fast) var(--ease-out);
+  @starting-style { opacity: 0; scale: 0.97; translate: 0 -4px; }
+}
+.hdr-menu.left { transform-origin: top left; }
+
+.app-page .ov, .co-modal .ov {
+  transition: opacity 200ms ease;
+  @starting-style { opacity: 0; }
+}
+.app-page .ov .modal, .co-modal .ov .modal {
+  transition: opacity var(--t-med) var(--ease-out), scale var(--t-med) var(--ease-out), translate var(--t-med) var(--ease-out);
+  @starting-style { opacity: 0; scale: 0.97; translate: 0 10px; }
+}
+@media (max-width: 720px) {
+  .app-page .ov .modal, .co-modal .ov .modal {
+    transition: opacity var(--t-med) ease, translate 420ms var(--ease-drawer);
+    @starting-style { opacity: 1; scale: 1; translate: 0 100%; }
+  }
+}
+
+.demo-toast, .app-page .toast {
+  transition: opacity 400ms ease, translate 400ms ease;
+  @starting-style { opacity: 0; translate: 0 16px; }
+}
+
+.app-page .tip {
+  transition: opacity 150ms var(--ease-out), scale 150ms var(--ease-out);
+  @starting-style { opacity: 0; scale: 0.96; }
+}
+
+/* ── Toggles: move the knob with transform, not `left` ──────────────── */
+.app-page.app-page .swt::after { transition: translate 220ms var(--ease-out), width 160ms var(--ease-out); }
+.app-page.app-page .swt.on::after { left: 3px; translate: 18px 0; }
+
+/* ── Hover polish (pointer devices only) ────────────────────────────── */
+@media (hover: hover) and (pointer: fine) {
+  .app-page table.t tbody tr td { transition: background-color .12s ease; }
+  .app-page a { transition: color .15s ease, text-decoration-color .15s ease; }
+}
+
+/* Smooth anchor/programmatic scrolling when Lenis is off (reduced motion keeps it instant). */
+html:not(.lenis) { scroll-behavior: smooth; }
+
+/* ── Reduced motion: no movement, short fades only ──────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  html:not(.lenis) { scroll-behavior: auto; }
+  .app-page [data-rv] { transition: opacity 200ms ease; }
+  .app-page [data-rv]:not([data-rv-in]) { translate: none; }
+  .app-page.app-page :is(.btn, .pg, .circ, .pillbox, .segb, .nav, .act, .swt, .hm-item, .pbtn):active { scale: 1; }
+  .hdr-menu, .np, .app-page .ov .modal, .co-modal .ov .modal, .demo-toast, .app-page .toast, .app-page .tip {
+    transition: opacity 150ms ease;
+    @starting-style { opacity: 0; scale: 1; translate: 0 0; }
+  }
+  .app-page [data-ind-ready]::before { transition: opacity 150ms ease; }
+}
