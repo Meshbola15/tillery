@@ -1,11 +1,18 @@
-import { useState, type CSSProperties, type ReactNode } from 'react'
-import { Link } from 'react-router'
+import { memo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react'
+import { Link, useNavigate } from 'react-router'
+import { Menu } from '../components/Menu'
 import { PageShell } from '../components/PageShell'
+import { ProductPeek } from '../components/ProductPeek'
 import { ProductThumb } from '../components/ProductThumb'
+import { useToast } from '../components/useToast'
+import { Roll } from '../components/Roll'
+import { productByName, productBySku } from '../data/catalog'
 import { customerByNameCity, customerOfOrder, customers } from '../data/people'
 import { CH, P, isFreshOrder, useLiveOrders } from '../data/pages/orders'
 import { customerHref, orderHref, productHrefFor } from '../lib/links'
-import { MON, WD, comma, hhmm, initials, kfmt, money, pct, signed, tint } from '../lib/format'
+import { columnAt, useFlipRows, useProximity } from '../lib/interact'
+import { reducedMotion } from '../lib/motion'
+import { MON, WD, asset, comma, hhmm, initials, kfmt, money, pct, signed, tint } from '../lib/format'
 import {
   BASE,
   D,
@@ -74,7 +81,40 @@ const KPI_ICONS: Record<string, ReactNode> = {
   conv: <path d="M4 5h16l-6 7.5V19l-4-2v-4.5z" />,
 }
 
+/** Photo shown beside the cursor for a product cell. */
+const peekOf = (name: string, sku?: string) => {
+  const p = (sku && productBySku(sku)) || productByName(name)
+  return p && p.image ? asset(p.image) : undefined
+}
+
+/** One hour's dots, as "dt o|dt|…". Memoised so scrubbing doesn't redraw all 480. */
+const Dots = memo(function Dots({ cls }: { cls: string }) {
+  return <span className="dots" aria-hidden="true">{cls.split('|').map((d, i) => <span key={i} className={d}></span>)}</span>
+})
+
+/** Sortable "Placed" value: today's "14:18" is after any earlier "10 Dec". */
+const placedAt = (s: string) => (s.includes(':') ? 13 * 1440 + parseInt(s, 10) * 60 + parseInt(s.split(':')[1], 10) : parseInt(s, 10) * 1440)
+type OrderSort = 'id' | 'total' | 'placed'
+const orderKey: Record<OrderSort, (o: OverviewOrder) => number> = {
+  id: (o) => Number(o.id.slice(1)),
+  total: (o) => o.total,
+  placed: (o) => placedAt(o.placed),
+}
+
+/** Left/right arrows move between the columns of a chart. */
+const arrowKeys = (e: KeyboardEvent<HTMLElement>, pick: (i: number) => void) => {
+  const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0
+  if (!step) return
+  const cols = Array.from(e.currentTarget.querySelectorAll('button'))
+  const i = cols.indexOf(document.activeElement as HTMLButtonElement) + step
+  if (!cols[i]) return
+  e.preventDefault()
+  cols[i].focus()
+  pick(i)
+}
+
 export default function Overview() {
+  const navigate = useNavigate()
   const live = useLiveOrders()
   const NOW_H = Math.floor(live.nowMin / 60)
   const NOW_M = live.nowMin % 60
@@ -109,52 +149,101 @@ export default function Overview() {
   const [po, setPo] = useState<Record<string, boolean>>({})
   // Dots that were added by a live order get a small pop (kept, so they never replay).
   const [popped, setPopped] = useState<string[]>([])
+  // What the cursor is over. A hover previews; a click (selDay, selHour) keeps.
+  const [hoverDay, setHoverDay] = useState<string | null>(null)
+  const [hoverHour, setHoverHour] = useState<number | null>(null)
+  const [hoverTick, setHoverTick] = useState<number | null>(null)
+  const toast = useToast()
+  const [chan, setChan] = useState<string | null>(null)
+  const [oSort, setOSort] = useState<{ key: OrderSort; dir: 1 | -1 } | null>(null)
+  const [stockDir, setStockDir] = useState<1 | -1>(1)
+  const stockRef = useRef<HTMLTableSectionElement>(null)
+  const [leaving, setLeaving] = useState<string[]>([])
+  const barsRef = useRef<HTMLDivElement>(null)
+  const hoursRef = useRef<HTMLDivElement>(null)
+  const gaugeRef = useRef<HTMLDivElement>(null)
+  const rowsRef = useRef<HTMLTableSectionElement>(null)
+  useProximity(barsRef, '.bar', 190, 'x')
+  useProximity(hoursRef, '.dt', 92)
+  useProximity(gaugeRef, '.tk i', 64)
 
-  const cur = D.slice(-n)
-  const prev = D.slice(-2 * n, -n)
+  // One channel's days are estimated from its share of sales in each period, the
+  // same shares the channel table uses. Order value and conversion have no
+  // channel split in the data, so those two stay store-wide.
+  const ci = SHARE_NOW.findIndex((c) => c[0] === chan)
+  const V: DayRow[] = ci < 0 ? D : D.map((x, i) => {
+    const s = (i >= D.length - n ? SHARE_NOW : SHARE_PREV)[ci][1]
+    return [x[0], x[1] * s, Math.round(x[2] * s), x[3]]
+  })
+  const store = D.slice(-n), storePrev = D.slice(-2 * n, -n)
+  const sRev = sum(store, 1), sOrd = sum(store, 2), psRev = sum(storePrev, 1), psOrd = sum(storePrev, 2)
+  const cur = V.slice(-n)
+  const prev = V.slice(-2 * n, -n)
   const rev = sum(cur, 1), ord = sum(cur, 2), ses = sum(cur, 3)
   const pRev = sum(prev, 1), pOrd = sum(prev, 2), pSes = sum(prev, 3)
-  const aov = rev / ord, pAov = pRev / pOrd, conv = (ord / ses) * 100, pConv = (pOrd / pSes) * 100
+  const aov = sRev / sOrd, pAov = psRev / psOrd, conv = (sOrd / ses) * 100, pConv = (psOrd / pSes) * 100
+  const storeWide = chan ? 'All channels · ' : ''
   const word = n === 7 ? '7 days' : n === 14 ? '14 days' : '30 days'
 
-  const waveOf = (fn: (x: DayRow) => number) => {
-    const vals = cur.map(fn)
+  const sel = cur.some((x) => x[0] === selDay) ? selDay : cur[cur.length - 1][0]
+  const peekDay = hoverDay && cur.some((x) => x[0] === hoverDay) ? hoverDay : null
+  const act = peekDay ?? sel
+  const actIdx = cur.findIndex((x) => x[0] === act)
+  const scrubDays = (e: PointerEvent<HTMLElement>) => {
+    if (e.pointerType !== 'touch') setHoverDay(cur[columnAt(e, cur.length)][0])
+  }
+
+  const waveOf = (fn: (x: DayRow) => number, days = cur) => {
+    const vals = days.map(fn)
     const mx = Math.max(...vals), mn = Math.min(...vals)
     return vals.map((v, i) => ({
       h: (18 + ((v - mn) / (mx - mn || 1)) * 82).toFixed(0) + '%',
-      cls: i === vals.length - 1 ? 'last' : '',
+      cls: i === (peekDay ? actIdx : vals.length - 1) ? 'last' : '',
     }))
   }
-  const kpis = [
+  const periodKpis = [
     { kind: 'rev', label: 'Net revenue', pre: '$', value: kfmt(rev), post: '', d: pct(rev, pRev), delta: signed(pct(rev, pRev), 1, '%'), compare: 'vs $' + kfmt(pRev) + ' in the ' + word + ' before', wave: waveOf((x) => x[1]), waveAria: 'Daily revenue over the last ' + word + ', last day highlighted' },
     { kind: 'ord', label: 'Orders', pre: '', value: comma(ord), post: '', d: pct(ord, pOrd), delta: signed(pct(ord, pOrd), 1, '%'), compare: 'vs ' + comma(pOrd) + ' in the ' + word + ' before', wave: waveOf((x) => x[2]), waveAria: 'Daily orders over the last ' + word },
-    { kind: 'aov', label: 'Average order', pre: '$', value: aov.toFixed(2), post: '', d: pct(aov, pAov), delta: signed(pct(aov, pAov), 1, '%'), compare: 'vs $' + pAov.toFixed(2) + ' in the ' + word + ' before', wave: waveOf((x) => x[1] / x[2]), waveAria: 'Daily average order value over the last ' + word },
-    { kind: 'conv', label: 'Conversion', pre: '', value: conv.toFixed(2), post: '%', d: (conv - pConv) * 10, delta: signed(conv - pConv, 2, ' pts'), compare: comma(ses) + ' sessions · was ' + pConv.toFixed(2) + '%', wave: waveOf((x) => x[2] / x[3]), waveAria: 'Daily conversion rate over the last ' + word },
+    { kind: 'aov', label: 'Average order', pre: '$', value: aov.toFixed(2), post: '', d: pct(aov, pAov), delta: signed(pct(aov, pAov), 1, '%'), compare: storeWide + 'vs $' + pAov.toFixed(2) + ' in the ' + word + ' before', wave: waveOf((x) => x[1] / x[2], store), waveAria: 'Daily average order value over the last ' + word },
+    { kind: 'conv', label: 'Conversion', pre: '', value: conv.toFixed(2), post: '%', d: (conv - pConv) * 10, delta: signed(conv - pConv, 2, ' pts'), compare: storeWide + comma(ses) + ' sessions · was ' + pConv.toFixed(2) + '%', wave: waveOf((x) => x[2] / x[3], store), waveAria: 'Daily conversion rate over the last ' + word },
   ]
+  // While a day is under the cursor, every headline shows that day instead.
+  const dayKpi = (kind: string) => {
+    const i = D.findIndex((x) => x[0] === peekDay)
+    const split = kind === 'rev' || kind === 'ord'
+    const a = (split ? V : D)[i], b = (split ? V : D)[i - 7], on = dayShort(a[0]) + ' · '
+    if (kind === 'rev') return { value: comma(a[1]), d: pct(a[1], b[1]), delta: signed(pct(a[1], b[1]), 1, '%'), compare: on + 'vs ' + money(b[1]) + ' a week earlier' }
+    if (kind === 'ord') return { value: comma(a[2]), d: pct(a[2], b[2]), delta: signed(pct(a[2], b[2]), 1, '%'), compare: on + 'vs ' + comma(b[2]) + ' a week earlier' }
+    if (kind === 'aov') {
+      const v = a[1] / a[2], w = b[1] / b[2]
+      return { value: v.toFixed(2), d: pct(v, w), delta: signed(pct(v, w), 1, '%'), compare: on + 'vs $' + w.toFixed(2) + ' a week earlier' }
+    }
+    const v = (a[2] / a[3]) * 100, w = (b[2] / b[3]) * 100
+    return { value: v.toFixed(2), d: (v - w) * 10, delta: signed(v - w, 2, ' pts'), compare: on + comma(a[3]) + ' sessions · was ' + w.toFixed(2) + '%' }
+  }
+  const kpis = periodKpis.map((k) => (peekDay ? { ...k, ...dayKpi(k.kind) } : k))
   const periods: [number, string][] = [[7, '7D'], [14, '14D'], [30, '30D']]
 
   const mx = Math.max(...cur.map((x) => x[1]))
-  const step = mx > 12000 ? 4000 : 2000
+  const step = mx > 12000 ? 4000 : mx > 5000 ? 2000 : mx > 2500 ? 1000 : mx > 1200 ? 500 : 200
   const axis = Math.ceil(mx / step) * step
   const yTicks: { top: string; label: string }[] = []
   for (let v = axis; v >= 0; v -= step)
-    yTicks.push({ top: ((1 - v / axis) * 100).toFixed(2) + '%', label: v === 0 ? '0' : '$' + v / 1000 + 'k' })
-  const sel = cur.some((x) => x[0] === selDay) ? selDay : cur[cur.length - 1][0]
+    yTicks.push({ top: ((1 - v / axis) * 100).toFixed(2) + '%', label: v === 0 ? '0' : v < 1000 ? '$' + v : '$' + v / 1000 + 'k' })
   const every = n === 7 ? 1 : n === 14 ? 2 : 5
-  const selIdx = cur.map((x) => x[0]).indexOf(sel)
-  const anyLow = cur.some((x) => x[0].indexOf('12-') === 0 && x[1] < DAILY_TARGET)
+  const anyLow = !chan && cur.some((x) => x[0].indexOf('12-') === 0 && x[1] < DAILY_TARGET)
   const bars = cur.map((x, i) => {
-    const on = x[0] === sel
+    const on = x[0] === act, pinned = x[0] === sel
     const dec = x[0].indexOf('12-') === 0
     const hP = (x[1] / axis) * 100
     const lbl = n === 7 ? WD[dateOf(x[0]).getDay()] + ' ' + dateOf(x[0]).getDate() : dayShort(x[0])
-    const showX = (cur.length - 1 - i) % every === 0 && (every === 1 || Math.abs(i - selIdx) >= (n === 30 ? 2 : 1))
+    const showX = (cur.length - 1 - i) % every === 0 && (every === 1 || Math.abs(i - actIdx) >= (n === 30 ? 2 : 1))
     return {
       date: x[0],
-      on,
+      pinned,
       h: hP.toFixed(1) + '%',
       hv: hP / 100,
-      cls: 'bar' + (on ? ' sel' : dec && x[1] < DAILY_TARGET ? ' low' : ''),
+      cls: 'bar' + (on ? ' sel' : !chan && dec && x[1] < DAILY_TARGET ? ' low' : '') + (pinned && !on ? ' pin' : ''),
       tipCls: i >= cur.length - 2 && n > 7 ? 'tip r' : i <= 1 && n > 7 ? 'tip l' : 'tip',
       tip: money(x[1]),
       tipTop: (100 - hP).toFixed(1) + '%',
@@ -163,12 +252,12 @@ export default function Overview() {
       aria: dayLong(x[0]) + ', revenue ' + money(x[1]) + (PROMO[x[0]] ? ', ' + PROMO[x[0]] : ''),
     }
   })
-  const di = D.map((x) => x[0]).indexOf(sel)
-  const dd = D[di], wk = D[di - 7]
+  const di = D.map((x) => x[0]).indexOf(act)
+  const dd = V[di], wk = V[di - 7], whole = D[di]
   const wow = pct(dd[1], wk[1])
   const day = {
-    date: dayLong(sel), rev: money(dd[1]), orders: comma(dd[2]),
-    aov: '$' + (dd[1] / dd[2]).toFixed(2), conv: ((dd[2] / dd[3]) * 100).toFixed(2) + '%',
+    date: dayLong(act), rev: money(dd[1]), orders: comma(dd[2]),
+    aov: '$' + (whole[1] / whole[2]).toFixed(2), conv: ((whole[2] / whole[3]) * 100).toFixed(2) + '%',
     wow: signed(wow, 1, '%'), wowColor: wow >= 0 ? 'var(--c-137a45)' : 'var(--c-b8154f)',
   }
   const promoPrev = prev.filter((x) => PROMO[x[0]])
@@ -205,6 +294,7 @@ export default function Overview() {
     const pk = Math.floor(newest[10] / 60) + '-' + (TODAY[Math.floor(newest[10] / 60)] - 1)
     if (!popped.includes(pk)) setPopped([...popped, pk])
   }
+  const actHour = hoverHour ?? selHour
   const hours = TODAY.map((t, hIdx) => {
     const b = BASE[hIdx], past = hIdx < NOW_H, now = hIdx === NOW_H, miss = past && b - t >= 3
     const dots: string[] = []
@@ -222,15 +312,15 @@ export default function Overview() {
         if (popped.includes(hIdx + '-' + k)) cls += ' pop'
         dots.push(cls)
       }
-    const on = hIdx === selHour
+    const on = hIdx === actHour, pinned = hIdx === selHour
     const spoken = past || now ? t + ' orders' + (now ? ' so far' : '') + ', last Sunday ' + b : 'last Sunday ' + b + ' orders, still to come'
     return {
-      idx: hIdx, cls: on ? 'hcol on' : 'hcol', on, dots, isNow: now, isMiss: miss, missLabel: '−' + (b - t),
+      idx: hIdx, cls: on ? 'hcol on' : pinned ? 'hcol pin' : 'hcol', pinned, dots, isNow: now, isMiss: miss, missLabel: '−' + (b - t),
       label: hIdx % 3 === 0 || on || now ? hh(hIdx).slice(0, 2) : '·',
-      tip: hh(hIdx) + ' · ' + spoken, aria: hh(hIdx) + ', ' + spoken,
+      aria: hh(hIdx) + ', ' + spoken,
     }
   })
-  const sh = selHour, shT = TODAY[sh], shB = BASE[sh]
+  const sh = actHour, shT = TODAY[sh], shB = BASE[sh]
   let hr: { span: string; orders: string; rev: string; base: string; diff: string; diffColor: string; top: string; why: string }
   if (sh <= NOW_H) {
     const diff = shT - shB
@@ -271,7 +361,29 @@ export default function Overview() {
   const ticks: { i: number; deg: string; cls: string }[] = []
   for (let ti = 0; ti < TN; ti++) {
     const f = ti / (TN - 1)
-    ticks.push({ i: ti, deg: (-90 + f * 180).toFixed(2) + 'deg', cls: 'tk' + (ti === parI ? ' par' : f <= frac ? ' on' : '') })
+    ticks.push({ i: ti, deg: (-90 + f * 180).toFixed(2) + 'deg', cls: 'tk' + (ti === parI ? ' par' : hoverTick === null ? (f <= frac ? ' on' : '') : ti <= hoverTick ? (f <= frac ? ' on' : ' pv') : f <= frac ? ' mut' : '') })
+  }
+  // Tracing the arc: which day each amount was, or should be, reached.
+  let trace: { amt: string; when: string } | null = null
+  if (hoverTick !== null) {
+    const amt = (hoverTick / (TN - 1)) * GOAL
+    let when: string
+    if (amt <= decRev) {
+      let i = 0, total = dec[0][1]
+      while (total < amt && i < dec.length - 1) total += dec[++i][1]
+      when = 'Passed on ' + dayShort(dec[i][0])
+    } else if (amt <= mtd) when = 'Passed today'
+    else {
+      const dayNo = Math.max(13, 12 + Math.ceil((amt - decRev) / pace))
+      when = dayNo > 31 ? 'Not this month at this pace' : dayNo === 13 ? 'Due today at this pace' : 'Around ' + dayNo + ' Dec at this pace'
+    }
+    trace = { amt: kfmt(amt), when }
+  }
+  const scrubGauge = (e: PointerEvent<HTMLElement>) => {
+    const r = e.currentTarget.getBoundingClientRect()
+    const dx = e.clientX - r.left - 150, dy = Math.max(0, r.bottom - e.clientY)
+    const dist = Math.hypot(dx, dy)
+    setHoverTick(dist < 88 || dist > 180 ? null : Math.round((1 - Math.atan2(dy, dx) / Math.PI) * (TN - 1)))
   }
   const tgt = {
     mtd: kfmt(mtd), goal: '$' + GOAL / 1000 + 'k', pct: Math.round(frac * 100) + '%',
@@ -292,11 +404,13 @@ export default function Overview() {
   }
   const otabs: [Tab, string][] = [['fulfil', 'To ship'], ['late', 'Late'], ['returns', 'Returns'], ['all', 'Recent']]
   const query = q.toLowerCase()
-  const list = ORDERS.filter((o) => {
+  const chOrders = chan ? ORDERS.filter((o) => o.channel === chan) : ORDERS
+  const list = chOrders.filter((o) => {
     if (!inTab(o, tab)) return false
     if (!query) return true
     return (o.id + ' ' + o.name + ' ' + o.item + ' ' + o.channel).toLowerCase().indexOf(query) >= 0
   })
+  if (oSort) list.sort((a, b) => (orderKey[oSort.key](a) - orderKey[oSort.key](b)) * oSort.dir)
   const setO = (id: string, v: OrderSt | null) =>
     setOrderSt((prevM) => {
       const m = { ...prevM }
@@ -304,6 +418,16 @@ export default function Overview() {
       else delete m[id]
       return m
     })
+  /** Ship: confirm on the row, then let it leave and the rest close up. */
+  const ship = (id: string) => {
+    if (leaving.includes(id)) return
+    if (tab === 'all' || reducedMotion()) return setO(id, 'shipped')
+    setLeaving((l) => [...l, id])
+    window.setTimeout(() => {
+      setO(id, 'shipped')
+      setLeaving((l) => l.filter((x) => x !== id))
+    }, 560)
+  }
   const pageCount = Math.max(1, Math.ceil(list.length / PER_PAGE))
   const page = Math.min(pageSt, pageCount - 1)
   const rows = list.slice(page * PER_PAGE, page * PER_PAGE + PER_PAGE).map((o) => {
@@ -313,16 +437,17 @@ export default function Overview() {
     if (changed && s === 'shipped') status = 'Shipped just now'
     return { o, s, changed, tn, status, stCls }
   })
-  const lateLeft = ORDERS.filter((o) => stOf(o) === 'late').length
-  const emptyTitle = query ? 'No orders match “' + q + '”' : tab === 'late' ? 'No late orders' : tab === 'returns' ? 'No open returns' : 'Everything is shipped'
-  const emptyText = query ? 'Try an order number, a surname or a product.' : 'New orders will show here as they come in.'
+  useFlipRows(rowsRef, rows.map((r) => r.o.id).join(), !!q)
+  const lateLeft = chOrders.filter((o) => stOf(o) === 'late').length
+  const emptyTitle = query ? 'No orders match “' + q + '”' : chan && !chOrders.length ? 'No ' + chan + ' orders in this list' : tab === 'late' ? 'No late orders' : tab === 'returns' ? 'No open returns' : 'Everything is shipped'
+  const emptyText = query ? 'Try an order number, a surname or a product.' : chan ? 'Pick another channel, or show all of them.' : 'New orders will show here as they come in.'
   const showing = list.length
     ? 'Showing ' + (page * PER_PAGE + 1) + '–' + (page * PER_PAGE + rows.length) + ' of ' + list.length + (lateLeft ? ' · ' + lateLeft + ' late' : '')
     : ''
   const stepPage = (dlt: number) => setPage(Math.max(0, Math.min(pageCount - 1, page + dlt)))
 
   // Stock at risk
-  const stock = STOCK.map((s) => {
+  const stock = STOCK.slice().sort((a, b) => (a.stock / a.rate - b.stock / b.rate) * stockDir).map((s) => {
     const days = s.stock / s.rate, outDay = 13 + Math.floor(days)
     const gap = s.inbDay && s.inbDay > outDay
     const covered = !!(s.inbDay && s.inbDay <= outDay)
@@ -340,14 +465,39 @@ export default function Overview() {
   }).length
   const riskCount = risky ? risky + ' need action' : 'All covered'
 
+  useFlipRows(stockRef, stock.map((x) => x.s.id).join())
+
   const channels = SHARE_NOW.map((c, i) => {
-    const r = rev * c[1], pr = pRev * SHARE_PREV[i][1], d = pct(r, pr)
+    const r = sRev * c[1], pr = psRev * SHARE_PREV[i][1], d = pct(r, pr)
     const sh2 = (c[1] * 100).toFixed(0) + '%'
     return { name: c[0], rev: '$' + kfmt(r), share: sh2, delta: signed(d, 1, '%'), dCls: dcl(d) }
   })
 
   const rangeLabel = dayShort(cur[0][0]) + ' – ' + dayShort(cur[cur.length - 1][0])
   const nowLabel = hhmm(live.nowMin)
+  const pickChan = (c: string | null) => { setChan(c); setPage(0) }
+  const orderHead = (key: OrderSort, label: string) => {
+    const on = oSort?.key === key
+    return (
+      <button className={on ? 'thb on' : 'thb'} onClick={() => { setOSort({ key, dir: on && oSort.dir < 0 ? 1 : -1 }); setPage(0) }}>
+        {label}<span className={on && oSort.dir > 0 ? 'sc up' : 'sc'}></span>
+      </button>
+    )
+  }
+  const sorted = (key: OrderSort) => (oSort?.key === key ? (oSort.dir > 0 ? 'ascending' : 'descending') : undefined)
+  const moreFor = (o: OverviewOrder) => {
+    const li = listIndexOf(o)
+    return [
+      { label: 'Open order', onSelect: () => navigate(orderHref(o.id)) },
+      ...(li === undefined ? [] : [{ label: 'Open customer', onSelect: () => navigate(customerHref(li)) }]),
+      {
+        label: 'Copy order number',
+        onSelect: () => {
+          navigator.clipboard.writeText(o.id).then(() => toast('Copied ' + o.id), () => toast('The browser blocked copying'))
+        },
+      },
+    ]
+  }
 
   return (
     <PageShell scope="pg-overview" title="Overview">
@@ -358,7 +508,9 @@ export default function Overview() {
             <span aria-hidden="true">/</span>
             <span>Overview</span>
           </div>
-          <h1 style={{ margin: '8px 0 0', fontSize: 52, fontWeight: 400, letterSpacing: '-0.035em', lineHeight: 1.05 }}>Store overview</h1>
+          <h1 style={{ margin: '8px 0 0', fontSize: 52, fontWeight: 400, letterSpacing: '-0.035em', lineHeight: 1.05 }}>
+            <span className="rw"><span>Store</span></span> <span className="rw"><span style={vi(1)}>overview</span></span>
+          </h1>
           <p style={{ margin: '8px 0 0', fontSize: 16, color: 'var(--c-3d3d3d)' }}>Sunday 13 December · holiday peak, 9 days to the last guaranteed delivery (22 Dec)</p>
         </div>
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 10 }}>
@@ -379,7 +531,14 @@ export default function Overview() {
             </span>
             <span className="tnum" style={{ paddingRight: 12 }}>{rangeLabel}</span>
           </div>
-          <button className="pillbox">All channels<span className="caret"></span></button>
+          <Menu
+            className={chan ? 'pillbox picked' : 'pillbox'}
+            label={'Channel: ' + (chan ?? 'All channels')}
+            items={[
+              { label: 'All channels', checked: !chan, onSelect: () => pickChan(null) },
+              ...SHARE_NOW.map((c) => ({ label: c[0], checked: chan === c[0], onSelect: () => pickChan(c[0]) })),
+            ]}
+          >{chan ?? 'All channels'}<span className="caret"></span></Menu>
         </div>
       </section>
 
@@ -397,8 +556,8 @@ export default function Overview() {
             </div>
             <div>
               <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 12 }}>
-                <div className="big"><span className="cur">{k.pre}</span>{k.value}<span className="unit">{k.post}</span></div>
-                <div className={n === 30 ? 'wave dense' : 'wave'} role="img" aria-label={k.waveAria}>
+                <div className="big"><span className="cur">{k.pre}</span><Roll value={k.value} /><span className="unit">{k.post}</span></div>
+                <div className={n === 30 ? 'wave dense' : 'wave'} role="img" aria-label={k.waveAria} onPointerMove={scrubDays} onPointerLeave={() => setHoverDay(null)}>
                   {k.wave.map((w, i) => <span key={i} className={w.cls} style={{ height: w.h, ...vi(i) }}></span>)}
                 </div>
               </div>
@@ -413,12 +572,12 @@ export default function Overview() {
           <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start', justifyContent: 'space-between', gap: 12 }}>
             <div>
               <h2 className="ctitle">Revenue by day</h2>
-              <p className="csub">Net of refunds. Pick a day to see how it was made.</p>
+              <p className="csub">{chan ? `${chan} only, estimated from its share of sales.` : 'Net of refunds. Pick a day to see how it was made.'}</p>
             </div>
             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 16, paddingTop: 4 }}>
               <span className="lg"><span className="sw" style={{ background: 'repeating-linear-gradient(135deg,var(--c-d6d6d6) 0 2px,var(--c-f3f3f3) 2px 5px)' }}></span>Revenue</span>
               {anyLow && <span className="lg"><span className="sw" style={{ background: 'repeating-linear-gradient(135deg,var(--c-f3a2bf) 0 2px,var(--c-fff0f5) 2px 5px)' }}></span>December day under target</span>}
-              <span className="lg tnum"><span style={{ width: 18, borderTop: '1.5px dashed var(--c-9a9a9a)' }}></span>Daily target {'$' + kfmt(DAILY_TARGET)}</span>
+              {!chan && <span className="lg tnum"><span style={{ width: 18, borderTop: '1.5px dashed var(--c-9a9a9a)' }}></span>Daily target {'$' + kfmt(DAILY_TARGET)}</span>}
             </div>
           </div>
           <div style={{ display: 'flex', gap: 12, marginTop: 18 }}>
@@ -433,22 +592,31 @@ export default function Overview() {
               <div style={{ position: 'relative' }}>
                 <div style={{ position: 'absolute', left: 0, right: 0, top: 44, bottom: 0, pointerEvents: 'none' }}>
                   {yTicks.map((y, i) => <div key={i} className="grid" style={{ top: y.top }}></div>)}
-                  <div className="target" style={{ top: ((1 - DAILY_TARGET / axis) * 100).toFixed(2) + '%' }}></div>
+                  {!chan && <div className="target" style={{ top: ((1 - DAILY_TARGET / axis) * 100).toFixed(2) + '%' }}></div>}
                 </div>
-                <div className={n === 30 ? 'bars dense' : 'bars'}>
+                <div
+                  ref={barsRef}
+                  className={n === 30 ? 'bars dense' : 'bars'}
+                  onPointerMove={(e) => {
+                    if (e.pointerType === 'touch') setSelDay(cur[columnAt(e, cur.length)][0])
+                    else scrubDays(e)
+                  }}
+                  onPointerLeave={() => setHoverDay(null)}
+                  onKeyDown={(e) => arrowKeys(e, (i) => setSelDay(cur[i][0]))}
+                >
                   {bars.map((b, i) => (
-                    <button key={b.date} className="barcol" onClick={() => setSelDay(b.date)} aria-label={b.aria} aria-pressed={b.on}>
+                    <button key={b.date} className="barcol" onClick={() => setSelDay(b.date)} aria-label={b.aria} aria-pressed={b.pinned}>
                       <span className={b.cls} style={{ height: b.h, ...vi(i) }}></span>
                     </button>
                   ))}
                   <span
-                    className={bars[selIdx].tipCls}
+                    className={bars[actIdx].tipCls}
                     aria-hidden="true"
                     style={{
-                      left: `calc((100% - ${(n - 1) * (n === 30 ? 3 : 8)}px) / ${n} * ${selIdx + 0.5} + ${selIdx * (n === 30 ? 3 : 8)}px)`,
-                      top: `calc(44px + (100% - 44px) * ${(1 - bars[selIdx].hv).toFixed(4)})`,
+                      left: `calc((100% - ${(n - 1) * (n === 30 ? 3 : 8)}px) / ${n} * ${actIdx + 0.5} + ${actIdx * (n === 30 ? 3 : 8)}px)`,
+                      top: `calc(44px + (100% - 44px) * ${(1 - bars[actIdx].hv).toFixed(4)})`,
                     }}
-                  >{bars[selIdx].tip}</span>
+                  ><Roll value={bars[actIdx].tip} /></span>
                 </div>
               </div>
               <div className={n === 30 ? 'xrow dense' : 'xrow'} aria-hidden="true">
@@ -459,11 +627,11 @@ export default function Overview() {
           <div style={{ marginTop: 22 }}>
             <div className="facts">
               <div className="fact"><span className="flab">Day</span><span className="fval">{day.date}</span></div>
-              <div className="fact"><span className="flab">Revenue</span><span className="fval">{day.rev}</span></div>
-              <div className="fact"><span className="flab">Orders</span><span className="fval">{day.orders}</span></div>
-              <div className="fact"><span className="flab">Avg. order</span><span className="fval">{day.aov}</span></div>
-              <div className="fact"><span className="flab">Conversion</span><span className="fval">{day.conv}</span></div>
-              <div className="fact"><span className="flab">Week on week</span><span className="fval" style={{ color: day.wowColor }}>{day.wow}</span></div>
+              <div className="fact"><span className="flab">Revenue</span><span className="fval"><Roll value={day.rev} /></span></div>
+              <div className="fact"><span className="flab">Orders</span><span className="fval"><Roll value={day.orders} /></span></div>
+              <div className="fact"><span className="flab">{chan ? 'Avg. order, store' : 'Avg. order'}</span><span className="fval"><Roll value={day.aov} /></span></div>
+              <div className="fact"><span className="flab">{chan ? 'Conversion, store' : 'Conversion'}</span><span className="fval"><Roll value={day.conv} /></span></div>
+              <div className="fact"><span className="flab">Week on week</span><span className="fval" style={{ color: day.wowColor }}><Roll value={day.wow} /></span></div>
             </div>
             <p className="why"><b>Why:</b> {why}</p>
           </div>
@@ -473,15 +641,15 @@ export default function Overview() {
           <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 12 }}>
             <div>
               <h2 className="ctitle" style={{ color: 'var(--c-ffffff)' }}>December target</h2>
-              <p className="csub" style={{ color: 'var(--c-a8a8a8)' }}>Revenue so far, with today</p>
+              <p className="csub" style={{ color: 'var(--c-a8a8a8)' }}>{chan ? 'Across all channels' : 'Trace the arc for dates'}</p>
             </div>
             <span className="chip c-gr" style={{ background: 'var(--c-1f3a2a)', color: 'var(--c-8fe0b0)' }}>{tgt.status}</span>
           </div>
-          <div className="gauge" style={{ marginTop: 26 }} role="img" aria-label={tgt.aria}>
+          <div ref={gaugeRef} className="gauge" style={{ marginTop: 26 }} onPointerMove={scrubGauge} onPointerLeave={() => setHoverTick(null)} role="img" aria-label={tgt.aria}>
             {ticks.map((t, i) => <span key={i} className={t.cls} style={{ transform: `rotate(${t.deg})`, ...vi(i) }}><i></i></span>)}
             <div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, textAlign: 'center' }}>
-              <div className="big" style={{ color: 'var(--c-ffffff)', fontSize: 48 }}><span className="cur" style={{ color: 'var(--c-a8a8a8)' }}>$</span>{tgt.mtd}</div>
-              <div style={{ marginTop: 8, fontSize: 14, color: 'var(--c-a8a8a8)' }}>{tgt.pct} of {tgt.goal}</div>
+              <div className="big" style={{ color: 'var(--c-ffffff)', fontSize: 48 }}><span className="cur" style={{ color: 'var(--c-a8a8a8)' }}>$</span><Roll value={trace ? trace.amt : tgt.mtd} /></div>
+              <div style={{ marginTop: 8, fontSize: 14, color: 'var(--c-a8a8a8)' }}>{trace ? trace.when : tgt.pct + ' of ' + tgt.goal}</div>
             </div>
           </div>
           <div style={{ display: 'flex', justifyContent: 'center', gap: 18, marginTop: 18 }}>
@@ -503,15 +671,15 @@ export default function Overview() {
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start', justifyContent: 'space-between', gap: 16 }}>
           <div>
             <h2 className="ctitle">Today, hour by hour</h2>
-            <p className="csub">Each dot is one order. Missed orders are shown only where an hour fell well short of last Sunday.</p>
+            <p className="csub">{chan ? 'All channels. ' : ''}Each dot is one order. Missed orders are shown only where an hour fell well short of last Sunday.</p>
           </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-end', gap: '16px 28px' }}>
             <div>
-              <div className="big" style={{ fontSize: 40 }}>{todayOrd}<span className="unit">orders</span></div>
+              <div className="big" style={{ fontSize: 40 }}><Roll value={todayOrd} /><span className="unit">orders</span></div>
               <div style={{ marginTop: 8, fontSize: 13.5, color: 'var(--c-6b6b6b)', whiteSpace: 'nowrap' }}>so far, by {nowLabel}</div>
             </div>
             <div>
-              <div className="big" style={{ fontSize: 40 }}><span className="cur">$</span>{comma(todayRev)}</div>
+              <div className="big" style={{ fontSize: 40 }}><span className="cur">$</span><Roll value={comma(todayRev)} /></div>
               <div style={{ marginTop: 8, fontSize: 13.5, color: 'var(--c-6b6b6b)', whiteSpace: 'nowrap' }}>{'on pace for ~' + paceOrd + ' orders · last Sunday ' + baseDay}</div>
             </div>
           </div>
@@ -523,16 +691,23 @@ export default function Overview() {
           <span className="lg"><span className="dt p"></span>Missed against last Sunday</span>
         </div>
         <div className="scroll" style={{ marginTop: 14, marginLeft: -8, marginRight: -8 }}>
-          <div className="hm" role="group" aria-label="Orders by hour today">
+          <div
+            ref={hoursRef}
+            className="hm"
+            role="group"
+            aria-label="Orders by hour today"
+            onPointerMove={(e) => { if (e.pointerType !== 'touch') setHoverHour(columnAt(e, 24)) }}
+            onPointerLeave={() => setHoverHour(null)}
+            onKeyDown={(e) => arrowKeys(e, setSelHour)}
+          >
+            <span className="hglide" aria-hidden="true" style={{ '--at': actHour } as CSSProperties}></span>
             {hours.map((h) => (
-              <button key={h.idx} className={h.cls} style={vi(h.idx, '--c')} onClick={() => setSelHour(h.idx)} aria-label={h.aria} title={h.tip} aria-pressed={h.on}>
+              <button key={h.idx} className={h.cls} style={vi(h.idx, '--c')} onClick={() => setSelHour(h.idx)} aria-label={h.aria} aria-pressed={h.pinned}>
                 <span className="htag">
                   {h.isNow && <span className="ht now">Now</span>}
                   {h.isMiss && <span className="ht miss">{h.missLabel}</span>}
                 </span>
-                <span className="dots" aria-hidden="true">
-                  {h.dots.map((d, i) => <span key={i} className={d}></span>)}
-                </span>
+                <Dots cls={h.dots.join('|')} />
                 <span className="hlab">{h.label}</span>
               </button>
             ))}
@@ -541,13 +716,13 @@ export default function Overview() {
         <div style={{ marginTop: 18 }}>
           <div className="facts">
             <div className="fact"><span className="flab">Hour</span><span className="fval">{hr.span}</span></div>
-            <div className="fact"><span className="flab">Orders</span><span className="fval">{hr.orders}</span></div>
-            <div className="fact"><span className="flab">Revenue</span><span className="fval">{hr.rev}</span></div>
-            <div className="fact"><span className="flab">Last Sunday</span><span className="fval">{hr.base}</span></div>
-            <div className="fact"><span className="flab">Difference</span><span className="fval" style={{ color: hr.diffColor }}>{hr.diff}</span></div>
+            <div className="fact"><span className="flab">Orders</span><span className="fval"><Roll value={hr.orders} /></span></div>
+            <div className="fact"><span className="flab">Revenue</span><span className="fval"><Roll value={hr.rev} /></span></div>
+            <div className="fact"><span className="flab">Last Sunday</span><span className="fval"><Roll value={hr.base} /></span></div>
+            <div className="fact"><span className="flab">Difference</span><span className="fval" style={{ color: hr.diffColor }}><Roll value={hr.diff} /></span></div>
             <div className="fact" style={{ gridColumn: 'span 2' }}><span className="flab">Best seller this hour</span><span className="fval">{hr.top}</span></div>
           </div>
-          <p className="why"><b>Why:</b> {hr.why}</p>
+          <p className="why hwhy"><b>Why:</b> {hr.why}</p>
         </div>
       </section>
 
@@ -560,8 +735,8 @@ export default function Overview() {
           <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 10, minWidth: 0, maxWidth: '100%' }}>
             <div className="segl" role="tablist" aria-label="Order filter">
               {otabs.map(([key, label]) => {
-                let cnt = ORDERS.filter((o) => inTab(o, key) && stOf(o) !== 'refunded').length
-                if (key === 'all') cnt = ORDERS.length
+                let cnt = chOrders.filter((o) => inTab(o, key) && stOf(o) !== 'refunded').length
+                if (key === 'all') cnt = chOrders.length
                 const on = tab === key
                 return (
                   <button key={key} className={on ? 'segb on' : 'segb'} onClick={() => { setTab(key); setPage(0) }} role="tab" aria-selected={on}>
@@ -581,19 +756,19 @@ export default function Overview() {
           <table className="t" style={{ minWidth: 980 }}>
             <thead>
               <tr>
-                <th scope="col" style={{ width: '11%' }}>Order<span className="sc"></span></th>
+                <th scope="col" style={{ width: '11%' }} aria-sort={sorted('id')}>{orderHead('id', 'Order')}</th>
                 <th scope="col" style={{ width: '15%' }}>Customer</th>
                 <th scope="col" style={{ width: '21%' }}>Items</th>
                 <th scope="col" style={{ width: '11%' }}>Channel</th>
-                <th scope="col" style={{ width: '9%', textAlign: 'right' }}>Total<span className="sc"></span></th>
+                <th scope="col" style={{ width: '9%', textAlign: 'right' }} aria-sort={sorted('total')}>{orderHead('total', 'Total')}</th>
                 <th scope="col" style={{ width: '16%', paddingLeft: 24 }}>Status</th>
-                <th scope="col" style={{ width: '8%' }}>Placed<span className="sc"></span></th>
+                <th scope="col" style={{ width: '8%' }} aria-sort={sorted('placed')}>{orderHead('placed', 'Placed')}</th>
                 <th scope="col" style={{ width: '9%', textAlign: 'right' }}>Action</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody ref={rowsRef}>
               {rows.map(({ o, s, changed, tn, status, stCls }) => (
-                <tr key={o.id} className={isFreshOrder(Number(o.id.slice(1))) ? 'fresh' : ''}>
+                <tr key={o.id} data-id={o.id} className={leaving.includes(o.id) ? 'leaving' : isFreshOrder(Number(o.id.slice(1))) ? 'fresh' : ''}>
                   <td className="tnum"><Link className="lk" to={orderHref(o.id)}>{o.id}</Link></td>
                   <td>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0 }}>
@@ -601,7 +776,7 @@ export default function Overview() {
                       <span style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>{(() => { const li = listIndexOf(o); return li !== undefined ? <Link className="lk" to={customerHref(li)}>{o.name}</Link> : o.name })()}</span>
                     </div>
                   </td>
-                  <td>
+                  <td data-peek={peekOf(o.item)}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0 }}>
                       <ProductThumb name={o.item} size={30} radius={9} style={{ flex: 'none' }} />
                       <span style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>{o.item}</span>
@@ -613,13 +788,17 @@ export default function Overview() {
                   <td style={{ paddingLeft: 24 }}><span className={stCls}>{status}</span></td>
                   <td className="tnum" style={{ color: 'var(--c-3d3d3d)' }}>{o.placed}</td>
                   <td style={{ textAlign: 'right' }}>
-                    {(s === 'open' || s === 'late') && <button className="btn" onClick={() => setO(o.id, 'shipped')} aria-label={`Mark order ${o.id} as shipped`}>Ship</button>}
+                    {(s === 'open' || s === 'late') && <button className="btn" onClick={() => ship(o.id)} aria-label={`Mark order ${o.id} as shipped`}>
+                      {leaving.includes(o.id) ? (
+                        <svg className="tick" width="28" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+                      ) : 'Ship'}
+                    </button>}
                     {s === 'return' && <button className="btn" onClick={() => setO(o.id, 'refunded')} aria-label={`Approve return for order ${o.id}`}>Approve</button>}
                     {changed && <button className="lnk" onClick={() => setO(o.id, null)} aria-label={`Undo the change to order ${o.id}`}>Undo</button>}
                     {!changed && (s === 'shipped' || s === 'refunded') && (
-                      <button className="act" aria-label={`More actions for order ${o.id}`}>
+                      <Menu className="act" label={`More actions for order ${o.id}`} items={moreFor(o)}>
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8" /><circle cx="12" cy="12" r="1.8" /><circle cx="19" cy="12" r="1.8" /></svg>
-                      </button>
+                      </Menu>
                     )}
                   </td>
                 </tr>
@@ -663,15 +842,17 @@ export default function Overview() {
                   <th scope="col" style={{ width: '31%' }}>Product</th>
                   <th scope="col" style={{ width: '8%', textAlign: 'right' }}>Stock</th>
                   <th scope="col" style={{ width: '9%', textAlign: 'right' }}>Per day</th>
-                  <th scope="col" style={{ width: '19%', paddingLeft: 24 }}>Runs out<span className="sc"></span></th>
+                  <th scope="col" style={{ width: '19%', paddingLeft: 24 }} aria-sort={stockDir > 0 ? 'ascending' : 'descending'}>
+                    <button className="thb on" onClick={() => setStockDir(stockDir > 0 ? -1 : 1)}>Runs out<span className={stockDir > 0 ? 'sc up' : 'sc'}></span></button>
+                  </th>
                   <th scope="col" style={{ width: '18%' }}>Inbound</th>
                   <th scope="col" style={{ width: '15%', textAlign: 'right' }}>Action</th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody ref={stockRef}>
                 {stock.map(({ s, covered, ordered, canOrder, out, cls, outDate }) => (
-                  <tr key={s.id}>
-                    <td>
+                  <tr key={s.id} data-id={s.id}>
+                    <td data-peek={peekOf(s.name, s.sku)}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0 }}>
                         <ProductThumb sku={s.sku} name={s.name} size={38} radius={12} />
                         <span style={{ display: 'flex', flexDirection: 'column', minWidth: 0, lineHeight: 1.3 }}>
@@ -721,8 +902,8 @@ export default function Overview() {
               </thead>
               <tbody>
                 {channels.map((c, ci) => (
-                  <tr key={c.name}>
-                    <td>{c.name}</td>
+                  <tr key={c.name} className={chan === c.name ? 'picked' : ''}>
+                    <td><button className="thb lk" aria-pressed={chan === c.name} title="Filter the page by this channel" onClick={() => pickChan(chan === c.name ? null : c.name)}>{c.name}</button></td>
                     <td className="tnum" style={{ textAlign: 'right' }}>{c.rev}</td>
                     <td style={{ paddingLeft: 20 }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
@@ -738,11 +919,12 @@ export default function Overview() {
           </div>
           <div className="facts" style={{ marginTop: 20 }}>
             <div className="fact"><span className="flab">Returning customers</span><span className="fval">34% of orders</span></div>
-            <div className="fact"><span className="flab">Refunds</span><span className="fval">{'$' + kfmt(rev * 0.021) + ' · 2.1%'}</span></div>
+            <div className="fact"><span className="flab">Refunds</span><span className="fval">{'$' + kfmt(sRev * 0.021) + ' · 2.1%'}</span></div>
           </div>
           <p className="why"><b>Why:</b> Instagram Shop is gaining share from the gift-guide reels posted on 3 December.</p>
         </div>
       </section>
+      <ProductPeek />
     </PageShell>
   )
 }

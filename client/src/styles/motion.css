@@ -100,6 +100,50 @@
 /* Smooth anchor/programmatic scrolling when Lenis is off (reduced motion keeps it instant). */
 html:not(.lenis) { scroll-behavior: smooth; }
 
+/* ── Rolling digits (components/Roll.tsx) ───────────────────────────── */
+.roll { position: relative; white-space: pre; }
+.roll-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+/* The in-flow "0" is invisible: it only gives the cell its width and baseline. */
+.roll-d { position: relative; display: inline-block; clip-path: inset(0); -webkit-text-fill-color: transparent; user-select: none; }
+.roll-s {
+  position: absolute; left: 0; top: 0; -webkit-text-fill-color: currentColor;
+  translate: 0 calc(var(--n) * -10%);
+  transition: translate 620ms var(--ease-out) calc(var(--d, 0) * 22ms);
+  @starting-style { translate: 0 0; }
+}
+.roll-s > span { display: block; }
+/* Wait at zero until the card is revealed, then roll up. */
+[data-rv]:not([data-rv-in]) .roll-s { translate: 0 0; }
+
+/* ── Page title: each word (.rw > span) rises out of its own line ───── */
+:is(.app-page, .pg-login) .rw { display: inline-block; clip-path: inset(-0.1em -0.1em -0.14em); }
+:is(.app-page, .pg-login) .rw > span { display: inline-block; animation: title-rise 900ms var(--ease-out) calc(var(--i, 0) * 80ms + 60ms) backwards; }
+@keyframes title-rise { from { translate: 0 110%; } }
+/* Hold it until the preloader opens (lib/intro.ts). */
+html.pre :is(.app-page .rw > span, .pg-login *) { animation-play-state: paused; }
+
+/* ── The mark turns a quarter on hover, as in the preloader ─────────── */
+:is(.hdr-logo, .lg-mark) svg { transition: rotate 620ms var(--ease-in-out); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { :is(.hdr-logo, .lg-mark):hover svg { rotate: 180deg; } }
+
+/* ── Product photo that trails the cursor (components/ProductPeek.tsx) ─ */
+.peek { position: fixed; left: 0; top: 0; z-index: 40; width: 208px; height: 208px; pointer-events: none; }
+.peek-in {
+  position: absolute; inset: 0; border-radius: 24px; overflow: hidden; background: var(--surface-2);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, .22);
+  opacity: 0; scale: 0.82;
+  transition: opacity 160ms ease, scale 260ms var(--ease-out);
+}
+.peek.open .peek-in { opacity: 1; scale: 1; }
+.peek img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  clip-path: inset(0); transition: clip-path 420ms var(--ease-out), scale 620ms var(--ease-out);
+  @starting-style { clip-path: inset(100% 0 0 0); scale: 1.2; }
+}
+
+/* ── Light/dark wipe from the pointer (lib/themeTransition.ts) ──────── */
+html.vt-wipe::view-transition-old(root), html.vt-wipe::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+
 /* ── Reduced motion: no movement, short fades only ──────────────────── */
 @media (prefers-reduced-motion: reduce) {
   html:not(.lenis) { scroll-behavior: auto; }
@@ -111,4 +155,8 @@ html:not(.lenis) { scroll-behavior: smooth; }
     @starting-style { opacity: 0; scale: 1; translate: 0 0; }
   }
   .app-page [data-ind-ready]::before { transition: opacity 150ms ease; }
+  .roll-s { transition: none; }
+  :is(.app-page, .pg-login) .rw > span { animation: none; }
+  .peek-in { scale: 1; transition: opacity 150ms ease; }
+  .peek img { transition: none; }
 }

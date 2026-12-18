@@ -1,7 +1,9 @@
-import { useState, type CSSProperties } from 'react'
+import { useRef, useState, type CSSProperties } from 'react'
 import { Link } from 'react-router'
 import { PageShell } from '../components/PageShell'
+import { Roll } from '../components/Roll'
 import { comma, kfmt } from '../lib/format'
+import { useFlipRows } from '../lib/interact'
 import { CAMP, CODES } from '../data/pages/marketing'
 import './Marketing.css'
 
@@ -88,12 +90,15 @@ export default function Marketing() {
   const dcost = CODES.reduce((a, k) => a + k[5], 0)
   const codeSummary = live + ' live · $' + kfmt(dcost) + ' given away in December'
 
+  const rowsRef = useRef<HTMLTableSectionElement>(null)
+  useFlipRows(rowsRef, rows.map((x) => x.i).join())
+
   return (
     <PageShell scope="pg-marketing" title="Marketing">
       <section className="ph">
         <div style={{ minWidth: 0 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 15, color: 'var(--c-6b6b6b)' }}><Link to="/" style={{ color: 'var(--c-6b6b6b)' }}>Hollow Pine Home</Link><span aria-hidden="true">/</span><span>Marketing</span></div>
-          <h1 style={{ margin: '8px 0 0', fontSize: 52, fontWeight: 400, letterSpacing: '-0.035em', lineHeight: 1.05 }}>Marketing</h1>
+          <h1 style={{ margin: '8px 0 0', fontSize: 52, fontWeight: 400, letterSpacing: '-0.035em', lineHeight: 1.05 }}><span className="rw"><span>Marketing</span></span></h1>
           <p style={{ margin: '8px 0 0', fontSize: 16, color: 'var(--c-3d3d3d)' }}>December so far, 1 – 13 Dec · attributed revenue uses last click within 7 days</p>
         </div>
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 10 }}><Link className="pillbox" to="/customers">See customer segments</Link></div>
@@ -126,9 +131,9 @@ export default function Marketing() {
         <div className="scroll" style={{ marginTop: 14 }}>
           <table className="t" style={{ minWidth: 980 }}>
             <thead><tr><th scope="col" style={{ width: '27%' }}>Campaign</th><th scope="col" style={{ width: '16%' }}>When</th><th scope="col" style={{ width: '15%', textAlign: 'right' }}>Spend</th><th scope="col" style={{ width: '14%', textAlign: 'right' }}>Revenue</th><th scope="col" style={{ width: '15%', textAlign: 'right' }}>Return</th><th scope="col" style={{ width: '13%', paddingLeft: 28 }}>Status</th></tr></thead>
-            <tbody>
+            <tbody ref={rowsRef}>
               {rows.map((x, ri) => (
-                <tr className={x.trCls} key={x.i} style={{ '--ri': Math.min(ri, 10) } as CSSProperties}>
+                <tr className={x.trCls} key={x.i} data-id={x.i} style={{ '--ri': Math.min(ri, 10) } as CSSProperties}>
                   <td><span style={{ display: 'block', minWidth: 0, lineHeight: 1.25 }}><button className="idb" onClick={() => setSel(x.i)} aria-pressed={x.on} style={{ display: 'block', maxWidth: '100%', overflow: 'hidden', textOverflow: 'ellipsis' }}>{x.name}</button><span className="sub2">{x.channel}</span></span></td>
                   <td className="tnum"><span style={{ display: 'block' }}>{x.dates}</span><span className="sub2">{x.when}</span></td>
                   <td className="tnum" style={{ textAlign: 'right' }}>{x.spend}<span className="sub2 settle">{x.spendSub}</span></td>
@@ -147,13 +152,13 @@ export default function Marketing() {
             {cp.canToggle && <button className="btn" onClick={() => setPaused((p) => ({ ...p, [sel]: s === 'Active' }))}>{cp.toggleLabel}</button>}
           </div>
           <div className="facts" style={{ marginTop: 14 }}>
-            <div className="fact"><span className="flab">Channel</span><span className="fval">{cp.channel}</span></div>
-            <div className="fact"><span className="flab">Dates</span><span className="fval">{cp.dates}</span></div>
-            <div className="fact"><span className="flab">Spend so far</span><span className="fval">{cp.spend}</span></div>
-            <div className="fact"><span className="flab">Revenue</span><span className="fval">{cp.rev}</span></div>
-            <div className="fact"><span className="flab">Orders</span><span className="fval">{cp.orders}</span></div>
-            <div className="fact"><span className="flab">Cost per order</span><span className="fval">{cp.cpa}</span></div>
-            <div className="fact"><span className="flab">Return vs target</span><span className="fval" style={{ color: cp.roasColor }}>{cp.roasLong}</span></div>
+            <div className="fact"><span className="flab">Channel</span><span className="fval"><Roll value={cp.channel} /></span></div>
+            <div className="fact"><span className="flab">Dates</span><span className="fval"><Roll value={cp.dates} /></span></div>
+            <div className="fact"><span className="flab">Spend so far</span><span className="fval"><Roll value={cp.spend} /></span></div>
+            <div className="fact"><span className="flab">Revenue</span><span className="fval"><Roll value={cp.rev} /></span></div>
+            <div className="fact"><span className="flab">Orders</span><span className="fval"><Roll value={cp.orders} /></span></div>
+            <div className="fact"><span className="flab">Cost per order</span><span className="fval"><Roll value={cp.cpa} /></span></div>
+            <div className="fact"><span className="flab">Return vs target</span><span className="fval" style={{ color: cp.roasColor }}><Roll value={cp.roasLong} /></span></div>
           </div>
           <p className="why"><b>Why:</b> {cp.why}</p>
         </div>

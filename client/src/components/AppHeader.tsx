@@ -1,6 +1,8 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router'
 import { useToast } from './useToast'
+import { cover } from '../lib/intro'
+import { signOut } from '../lib/session'
 import { clockLabel, useLiveVisitors, useStoreNow } from '../lib/live'
 import { resolvedMode, useThemePrefs } from '../lib/theme'
 import { setThemePrefsAnimated } from '../lib/themeTransition'
@@ -196,7 +198,7 @@ export function AppHeader() {
                 </svg>
               </button>
               <div className="hm-sep" />
-              <button className="hm-item" role="menuitem" onClick={() => { close(); navigate('/login') }}>
+              <button className="hm-item" role="menuitem" onClick={() => { close(); void cover('See you soon, Jordan', signOut, '.pg-login') }}>
                 Sign out
               </button>
             </div>

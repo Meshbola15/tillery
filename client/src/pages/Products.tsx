@@ -1,11 +1,15 @@
-import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react'
 import { Link, useSearchParams } from 'react-router'
+import { Menu } from '../components/Menu'
 import { PageShell } from '../components/PageShell'
+import { ProductPeek } from '../components/ProductPeek'
 import { ProductThumb } from '../components/ProductThumb'
+import { Roll } from '../components/Roll'
 import { AddProductModal } from '../components/AddProductModal'
 import { productBySku } from '../data/catalog'
 import { CATNOTE, CATS, P0, PER_PAGE, type ProductRow } from '../data/pages/products'
-import { comma, kfmt, MON } from '../lib/format'
+import { asset, comma, kfmt, MON, WD } from '../lib/format'
+import { columnAt, useFlipRows, useProximity } from '../lib/interact'
 import './Products.css'
 import { scrollToEl } from '../lib/motion'
 
@@ -43,6 +47,23 @@ const HEADS: [SortKey, string][] = [['units', 'Units'], ['net', 'Net sales'], ['
 const TABS: [string, string][] = [['all', 'All'], ['low', 'Under 14 days'], ['draft', 'Drafts']]
 const EMPTY30 = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
 
+const peekOf = (p: ProductRow) => {
+  const img = productBySku(p[0])?.image
+  return img ? asset(img) : undefined
+}
+/** Day `i` of the 30-day window, which starts on 13 November. */
+const dayOf = (i: number) => {
+  const d = new Date(2026, 10, 13 + i)
+  return WD[d.getDay()] + ' ' + d.getDate() + ' ' + MON[d.getMonth()]
+}
+/** The photo drifts towards the cursor inside its tile. */
+const drift = (e: PointerEvent<HTMLElement>) => {
+  if (e.pointerType === 'touch') return
+  const r = e.currentTarget.getBoundingClientRect()
+  e.currentTarget.style.setProperty('--mx', ((e.clientX - r.left) / r.width - 0.5).toFixed(3))
+  e.currentTarget.style.setProperty('--my', ((e.clientY - r.top) / r.height - 0.5).toFixed(3))
+}
+
 export default function Products() {
   const [cat, setCat] = useState<string | null>(null)
   const [tab, setTab] = useState('all')
@@ -57,6 +78,14 @@ export default function Products() {
   const [toast, setToast] = useState('')
   const [params, setParams] = useSearchParams()
   const detailRef = useRef<HTMLElement>(null)
+  const [view, setView] = useState<'photos' | 'list'>('photos')
+  // What the cursor is over. A hover previews; a click keeps.
+  const [hoverCat, setHoverCat] = useState<string | null>(null)
+  const [hoverDay, setHoverDay] = useState<number | null>(null)
+  const listRef = useRef<HTMLTableSectionElement>(null)
+  const tilesRef = useRef<HTMLDivElement>(null)
+  const daysRef = useRef<HTMLDivElement>(null)
+  useProximity(daysRef, '.db', 130, 'x')
   const wanted = params.get('sku')
 
   const P = P0.concat(added)
@@ -66,7 +95,7 @@ export default function Products() {
   const totCogs = active.reduce((a, p) => a + p[5] * p[4], 0)
   const stockCost = P.reduce((a, p) => a + p[8] * p[4], 0)
   const low = active.filter(isLow)
-  const kpis = [
+  const storeKpis = [
     { label: 'Net sales', pre: '$', value: kfmt(totNet), post: '', chip: '+41.1%', cCls: 'delta dg', note: 'vs $142.9k in the 30 days before' },
     { label: 'Units sold', pre: '', value: comma(totUnits), post: '', chip: (totUnits / 5009).toFixed(2) + ' / order', cCls: 'delta dn', note: 'Across 5,009 orders' },
     { label: 'Gross margin', pre: '', value: ((1 - totCogs / totNet) * 100).toFixed(1), post: '%', chip: '−2.4 pts', cCls: 'delta dr', note: 'Black Friday discounts pulled it down' },
@@ -81,7 +110,18 @@ export default function Products() {
     return { name: c, net, units, margin: 1 - cogs / net, best, stock: P.filter((p) => p[2] === c).reduce((a, p) => a + p[8] * p[4], 0) }
   })
   const maxNet = Math.max(...catStats.map((c) => c.net))
-  const csel = catStats.filter((c) => c.name === cat)[0]
+  const csel = catStats.filter((c) => c.name === (hoverCat ?? cat))[0]
+  // With a category under the cursor, or picked, the headlines show that category.
+  const storeMargin = 1 - totCogs / totNet
+  const pts = csel ? (csel.margin - storeMargin) * 100 : 0
+  const kpis = csel
+    ? [
+        { label: 'Net sales', pre: '$', value: kfmt(csel.net), post: '', chip: ((csel.net / totNet) * 100).toFixed(0) + '% of store', cCls: 'delta dn', note: csel.name },
+        { label: 'Units sold', pre: '', value: comma(csel.units), post: '', chip: ((csel.units / totUnits) * 100).toFixed(0) + '% of store', cCls: 'delta dn', note: csel.name },
+        { label: 'Gross margin', pre: '', value: (csel.margin * 100).toFixed(1), post: '%', chip: (pts < 0 ? '−' : '+') + Math.abs(pts).toFixed(1) + ' pts', cCls: pts < -0.05 ? 'delta dr' : pts > 0.05 ? 'delta dg' : 'delta dn', note: csel.name + ', against the store' },
+        { label: 'Stock at cost', pre: '$', value: kfmt(csel.stock), post: '', chip: ((csel.stock / stockCost) * 100).toFixed(0) + '% of store', cCls: 'delta dn', note: csel.name + ' · lasts ' + Math.round(csel.stock / ((csel.net * (1 - csel.margin)) / 30)) + ' days' },
+      ]
+    : storeKpis
   const cs = csel
     ? { name: csel.name, units: comma(csel.units), avg: '$' + (csel.net / csel.units).toFixed(2), stock: '$' + kfmt(csel.stock), best: csel.best[1] + ' · $' + kfmt(csel.best[6]), why: CATNOTE[csel.name] }
     : {
@@ -101,6 +141,10 @@ export default function Products() {
   const pageCount = Math.max(1, Math.ceil(list.length / PER_PAGE))
   const page = Math.min(pageRaw, pageCount - 1)
   const pageRows = list.slice(page * PER_PAGE, page * PER_PAGE + PER_PAGE)
+
+  const rowsKey = pageRows.map((p) => p[0]).join()
+  useFlipRows(listRef, rowsKey, !!q)
+  useFlipRows(tilesRef, rowsKey, !!q)
 
   // ?sku= selects a product from outside (a link); clicks set sel and the URL together.
   const [seen, setSeen] = useState<string | null>(null)
@@ -150,7 +194,7 @@ export default function Products() {
       <section className="ph">
         <div style={{ minWidth: 0 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 15, color: 'var(--c-6b6b6b)' }}><Link to="/" style={{ color: 'var(--c-6b6b6b)' }}>Hollow Pine Home</Link><span aria-hidden="true">/</span><span>Products</span></div>
-          <h1 style={{ margin: '8px 0 0', fontSize: 52, fontWeight: 400, letterSpacing: '-0.035em', lineHeight: 1.05 }}>Products</h1>
+          <h1 style={{ margin: '8px 0 0', fontSize: 52, fontWeight: 400, letterSpacing: '-0.035em', lineHeight: 1.05 }}><span className="rw"><span>Products</span></span></h1>
           <p style={{ margin: '8px 0 0', fontSize: 16, color: 'var(--c-3d3d3d)' }}>31 products in 6 categories · sales are for the last 30 days, 13 Nov – 12 Dec</p>
         </div>
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 10 }}>
@@ -166,7 +210,7 @@ export default function Products() {
           <div className="card kcard" key={k.label}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}><span style={{ fontSize: 16, whiteSpace: 'nowrap' }}>{k.label}</span><span className={k.cCls} style={{ marginLeft: 'auto' }}>{k.chip}</span></div>
             <div>
-              <div className="big"><span className="cur">{k.pre}</span>{k.value}<span className="unit">{k.post}</span></div>
+              <div className="big"><span className="cur">{k.pre}</span><Roll value={k.value} /><span className="unit">{k.post}</span></div>
               <div style={{ marginTop: 12, fontSize: 13.5, color: 'var(--c-6b6b6b)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{k.note}</div>
             </div>
           </div>
@@ -177,19 +221,19 @@ export default function Products() {
         <div className="dhead" style={{ alignItems: 'flex-start' }}>
           <div>
             <h2 className="ctitle">Sales by category</h2>
-            <p className="csub">Pick a category to filter the product list below.</p>
+            <p className="csub">Move over a category to see its figures. Pick one to filter the products below.</p>
           </div>
           <button className="btn" onClick={() => { setCat(null); setPage(0) }} disabled={!cat}>Show all categories</button>
         </div>
         <div className="scroll" style={{ marginTop: 18 }}>
           <div style={{ minWidth: 640 }}>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }} role="group" aria-label="Categories">
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }} role="group" aria-label="Categories" onPointerLeave={() => setHoverCat(null)}>
               {catStats.map((c, ci) => {
                 const on = cat === c.name
                 return (
-                  <button key={c.name} onClick={() => { setCat(on ? null : c.name); setPage(0) }} aria-pressed={on} style={{ display: 'grid', gridTemplateColumns: '170px minmax(0, 1fr) 90px 70px 90px', alignItems: 'center', gap: 18, height: 52, padding: '0 14px', border: 0, borderRadius: 16, background: on ? 'var(--accent-wash)' : 'var(--c-fafafa)', cursor: 'pointer', font: 'inherit', color: 'var(--c-141414)', textAlign: 'left' }}>
+                  <button key={c.name} className={hoverCat === c.name ? 'catrow hov' : 'catrow'} onPointerEnter={(e) => { if (e.pointerType !== 'touch') setHoverCat(c.name) }} onClick={() => { setCat(on ? null : c.name); setPage(0) }} aria-pressed={on} style={{ display: 'grid', gridTemplateColumns: '170px minmax(0, 1fr) 90px 70px 90px', alignItems: 'center', gap: 18, height: 52, padding: '0 14px', border: 0, borderRadius: 16, background: on ? 'var(--accent-wash)' : 'var(--c-fafafa)', cursor: 'pointer', font: 'inherit', color: 'var(--c-141414)', textAlign: 'left' }}>
                     <span style={{ fontSize: 15.5, fontWeight: on ? '500' : '400', whiteSpace: 'nowrap' }}>{c.name}</span>
-                    <span style={{ height: 26, display: 'flex', alignItems: 'center' }}><span className="catbar" style={{ '--i': ci, height: 26, width: ((c.net / maxNet) * 100).toFixed(1) + '%', borderRadius: 999, background: on ? 'var(--c-141414)' : 'repeating-linear-gradient(135deg,var(--c-d9d9d9) 0 2px,var(--c-f2f2f2) 2px 6px)' } as CSSProperties} /></span>
+                    <span style={{ height: 26, display: 'flex', alignItems: 'center' }}><span className="catbar" style={{ '--i': ci, height: 26, width: ((c.net / maxNet) * 100).toFixed(1) + '%', borderRadius: 999, background: on || hoverCat === c.name ? 'var(--c-141414)' : 'repeating-linear-gradient(135deg,var(--c-d9d9d9) 0 2px,var(--c-f2f2f2) 2px 6px)' } as CSSProperties} /></span>
                     <span className="tnum" style={{ textAlign: 'right', fontSize: 15 }}>{'$' + kfmt(c.net)}</span>
                     <span className="tnum" style={{ textAlign: 'right', fontSize: 14, color: 'var(--c-3d3d3d)' }}>{((c.net / totNet) * 100).toFixed(0) + '%'}</span>
                     <span className="tnum" style={{ textAlign: 'right', fontSize: 14, color: 'var(--c-3d3d3d)' }}>{(c.margin * 100).toFixed(1) + '%'}</span>
@@ -202,12 +246,12 @@ export default function Products() {
         </div>
         <div className="facts" style={{ marginTop: 18 }}>
           <div className="fact"><span className="flab">Showing</span><span className="fval">{cs.name}</span></div>
-          <div className="fact"><span className="flab">Units sold</span><span className="fval">{cs.units}</span></div>
-          <div className="fact"><span className="flab">Avg. price paid</span><span className="fval">{cs.avg}</span></div>
-          <div className="fact"><span className="flab">Stock at cost</span><span className="fval">{cs.stock}</span></div>
+          <div className="fact"><span className="flab">Units sold</span><span className="fval"><Roll value={cs.units} /></span></div>
+          <div className="fact"><span className="flab">Avg. price paid</span><span className="fval"><Roll value={cs.avg} /></span></div>
+          <div className="fact"><span className="flab">Stock at cost</span><span className="fval"><Roll value={cs.stock} /></span></div>
           <div className="fact" style={{ gridColumn: 'span 2' }}><span className="flab">Best seller</span><span className="fval">{cs.best}</span></div>
         </div>
-        <p className="why"><b>Why:</b> {cs.why}</p>
+        <p className="why cwhy"><b>Why:</b> {cs.why}</p>
       </section>
 
       <section className="card">
@@ -217,6 +261,18 @@ export default function Products() {
             <p className="csub">Cover is how long stock lasts at the last 7 days' sales rate. Only cover under two weeks is flagged.</p>
           </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 10, minWidth: 0, maxWidth: '100%' }}>
+            <div className="segl" role="group" aria-label="View">
+              <button className={view === 'photos' ? 'segb on' : 'segb'} aria-pressed={view === 'photos'} onClick={() => setView('photos')}>Photos</button>
+              <button className={view === 'list' ? 'segb on' : 'segb'} aria-pressed={view === 'list'} onClick={() => setView('list')}>List</button>
+            </div>
+            {view === 'photos' && (
+              <Menu
+                className="btn sortb"
+                label={'Sort by ' + HEADS.find((h) => h[0] === sort)?.[1]}
+                note="Highest first"
+                items={HEADS.map((h) => ({ label: h[1], checked: sort === h[0], onSelect: () => { setSort(h[0]); setDir(-1); setPage(0) } }))}
+              >{HEADS.find((h) => h[0] === sort)?.[1]}<span className={dir > 0 ? 'sc up' : 'sc'}></span></Menu>
+            )}
             <div className="segl" role="tablist" aria-label="Product filter">
               {TABS.map((t) => {
                 const n = P.filter((p) => inTab(p, t[0]) && (!cat || p[2] === cat)).length
@@ -232,7 +288,32 @@ export default function Products() {
             </div>
           </div>
         </div>
-        <div className="scroll" style={{ marginTop: 14 }}>
+        {view === 'photos' && (
+          <div className="tiles" ref={tilesRef}>
+            {pageRows.map((p) => {
+              const on = p[0] === sel
+              const c = coverInfo(p)
+              const hi = Math.max(...p[11]) || 1
+              return (
+                <button key={p[0]} data-id={p[0]} className={on ? 'tile on' : 'tile'} aria-pressed={on} onPointerMove={drift} onClick={() => { pick(p[0]); scrollToEl(detailRef.current, 'center') }}>
+                  <span className="tile-ph">
+                    <ProductThumb sku={p[0]} name={p[1]} style={{ width: '100%', height: '100%', borderRadius: 0, fontSize: 34 }} />
+                    {c[1] && <span className={c[1] + ' tile-chip'}>{c[0]}</span>}
+                    <span className="tile-spark" aria-hidden="true">
+                      {p[11].map((u, i) => <span key={i} style={{ height: ((u / hi) * 100).toFixed(0) + '%', '--i': i } as CSSProperties}></span>)}
+                    </span>
+                  </span>
+                  <span className="tile-t"><span className="tile-n">{p[1]}</span><span className="tnum">{'$' + p[3]}</span></span>
+                  <span className="tile-s tnum">{p[5] ? comma(p[5]) + ' sold · $' + comma(p[6]) : 'No sales yet'}</span>
+                </button>
+              )
+            })}
+          </div>
+        )}
+        {view === 'photos' && pageRows.length === 0 && (
+          <div className="empty"><span style={{ fontSize: 16 }}>No products match</span><span style={{ fontSize: 14.5, color: 'var(--c-6b6b6b)' }}>Try a shorter name or a SKU such as WT-MOSS-01.</span></div>
+        )}
+        {view === 'list' && <div className="scroll" style={{ marginTop: 14 }}>
           <table className="t" style={{ minWidth: 1080 }}>
             <thead>
               <tr>
@@ -250,14 +331,14 @@ export default function Products() {
                 <th scope="col" style={{ width: '13%', paddingLeft: 20 }}>Daily units, 30 days</th>
               </tr>
             </thead>
-            <tbody key={(cat ?? '') + '|' + tab} className="tfade">
+            <tbody ref={listRef}>
               {pageRows.map((p, ri) => {
                 const on = p[0] === sel
                 const m = Math.max(...p[11]) || 1
                 const c = coverInfo(p)
                 return (
-                  <tr key={p[0]} className={on ? 'on' : ''}>
-                    <td>
+                  <tr key={p[0]} data-id={p[0]} className={on ? 'on' : ''}>
+                    <td data-peek={peekOf(p)}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0 }}>
                         <ProductThumb sku={p[0]} name={p[1]} size={38} radius={12} />
                         <span style={{ minWidth: 0, lineHeight: 1.25 }}>
@@ -286,7 +367,7 @@ export default function Products() {
           {pageRows.length === 0 && (
             <div className="empty"><span style={{ fontSize: 16 }}>No products match</span><span style={{ fontSize: 14.5, color: 'var(--c-6b6b6b)' }}>Try a shorter name or a SKU such as WT-MOSS-01.</span></div>
           )}
-        </div>
+        </div>}
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 12, marginTop: 16 }}>
           <span className="tnum" style={{ fontSize: 14.5, color: 'var(--c-6b6b6b)' }}>{list.length ? 'Showing ' + (page * PER_PAGE + 1) + '–' + (page * PER_PAGE + pageRows.length) + ' of ' + list.length : ''}</span>
           <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
@@ -300,7 +381,6 @@ export default function Products() {
       <section className="card" aria-live="polite" ref={detailRef}>
         <div className="dhead">
           <div style={{ display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap' }}>
-            <ProductThumb sku={s[0]} name={s[1]} size={48} radius={14} style={{ fontSize: 14 }} />
             <div><h2 className="ctitle">{s[1]}</h2><p className="csub" style={{ marginTop: 2 }}>{s[0]} · {s[2]}</p></div>
             <span className={ci[1] || 'chip c-g'}>{s[12] === 'Draft' ? 'Draft' : cov === null ? 'No sales yet' : 'Cover ' + ci[0]}</span>
           </div>
@@ -310,22 +390,30 @@ export default function Products() {
           </div>
         </div>
         <div className="pdetail">
-        <ProductThumb sku={s[0]} name={s[1]} size={120} radius={20} style={{ fontSize: 30 }} />
+        <span className="dphoto"><ProductThumb key={s[0]} sku={s[0]} name={s[1]} size={168} radius={0} style={{ fontSize: 34 }} /></span>
         <div className="facts">
-          <div className="fact"><span className="flab">Price</span><span className="fval">{'$' + s[3].toFixed(2)}</span></div>
-          <div className="fact"><span className="flab">Unit cost</span><span className="fval">{'$' + s[4].toFixed(2)}</span></div>
-          <div className="fact"><span className="flab">Margin</span><span className="fval">{((1 - s[4] / s[3]) * 100).toFixed(1) + '%'}</span></div>
-          <div className="fact"><span className="flab">Units, 30 days</span><span className="fval">{comma(s[5])}</span></div>
-          <div className="fact"><span className="flab">Returns</span><span className="fval" style={{ color: s[10] > 3.5 ? 'var(--c-b8154f)' : 'var(--c-141414)' }}>{s[5] ? s[10].toFixed(1) + '%' : '—'}</span></div>
-          <div className="fact"><span className="flab">In stock</span><span className="fval">{comma(s[8]) + ' units'}</span></div>
+          <div className="fact"><span className="flab">Price</span><span className="fval"><Roll value={'$' + s[3].toFixed(2)} /></span></div>
+          <div className="fact"><span className="flab">Unit cost</span><span className="fval"><Roll value={'$' + s[4].toFixed(2)} /></span></div>
+          <div className="fact"><span className="flab">Margin</span><span className="fval"><Roll value={((1 - s[4] / s[3]) * 100).toFixed(1) + '%'} /></span></div>
+          <div className="fact"><span className="flab">Units, 30 days</span><span className="fval"><Roll value={comma(s[5])} /></span></div>
+          <div className="fact"><span className="flab">Net sales, 30 days</span><span className="fval"><Roll value={s[6] ? '$' + comma(s[6]) : '—'} /></span></div>
+          <div className="fact"><span className="flab">Returns</span><span className="fval" style={{ color: s[10] > 3.5 ? 'var(--c-b8154f)' : 'var(--c-141414)' }}><Roll value={s[5] ? s[10].toFixed(1) + '%' : '—'} /></span></div>
+          <div className="fact"><span className="flab">In stock</span><span className="fval"><Roll value={comma(s[8]) + ' units'} /></span></div>
           <div className="fact"><span className="flab">Inbound</span><span className="fval">{s[9] || 'None booked'}</span></div>
         </div>
         </div>
         <div style={{ marginTop: 22 }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13.5, color: 'var(--c-6b6b6b)', marginBottom: 10 }}><span>Units sold per day</span><span className="tnum">Peak {Math.max(...s[11]) + ' units'}</span></div>
-          <div key={s[0]} className="dbars" style={{ display: 'flex', alignItems: 'flex-end', gap: 6, height: 120 }} role="img" aria-label={'Units sold per day over 30 days, peak ' + mx}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13.5, color: 'var(--c-6b6b6b)', marginBottom: 10 }}><span>Units sold per day</span>
+            <span className="tnum" aria-hidden="true">{hoverDay === null ? <>Peak <Roll value={Math.max(...s[11])} /> units</> : <>{dayOf(hoverDay)} · <Roll value={s[11][hoverDay]} /> units</>}</span></div>
+          <div
+            ref={daysRef}
+            className="dbars"
+            onPointerMove={(e) => setHoverDay(columnAt(e, s[11].length))}
+            onPointerLeave={() => setHoverDay(null)}
+            style={{ display: 'flex', alignItems: 'flex-end', gap: 6, height: 120 }}
+            role="img" aria-label={'Units sold per day over 30 days, peak ' + mx}>
             {s[11].map((u, i) => (
-              <span key={i} className="db" title={u + ' units'} style={{ '--i': i, flex: 1, minWidth: 3, height: Math.max(3, (u / mx) * 100).toFixed(0) + '%', borderRadius: 6, background: i === s[11].length - 1 ? 'var(--c-141414)' : i === 14 ? 'var(--c-8e8e8e)' : 'var(--c-d4d4d4)' } as CSSProperties}></span>
+              <span key={i} className={hoverDay === i ? 'db hov' : 'db'} style={{ '--i': i, flex: 1, minWidth: 3, height: Math.max(3, (u / mx) * 100).toFixed(0) + '%', borderRadius: 6, background: i === s[11].length - 1 ? 'var(--c-141414)' : i === 14 ? 'var(--c-8e8e8e)' : 'var(--c-d4d4d4)' } as CSSProperties}></span>
             ))}
           </div>
           <div className="tnum" style={{ display: 'flex', justifyContent: 'space-between', marginTop: 8, fontSize: 12.5, color: 'var(--c-6b6b6b)' }}><span>13 Nov</span><span>27 Nov, Black Friday</span><span>12 Dec</span></div>
@@ -333,6 +421,7 @@ export default function Products() {
         <p className="why"><b>Why:</b> {s[13] || gen}</p>
       </section>
 
+      <ProductPeek />
       {modal && <AddProductModal skus={P.map((p) => p[0])} onDone={onDone} onClose={() => setModal(false)} />}
       {toast && <div className="toast" role="status">{toast}<button onClick={() => setToast('')}>Dismiss</button></div>}
     </PageShell>

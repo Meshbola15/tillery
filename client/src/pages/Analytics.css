@@ -250,3 +250,10 @@
     [data-rv-in] .fn-bar, [data-rv-in] .tb-bar, [data-rv-in] .us-tile, [data-rv-in] .hm-dot, [data-rv-in] .share span { animation: an-fade 200ms ease backwards; animation-delay: 0ms; }
   }
 }
+
+/* Cursor-driven: useProximity() sets --p, 0 to 1 */
+.pg-analytics.app-page {
+  .tb-bar { scale: calc(1 + var(--p, 0) * 0.08) 1; }
+  .us-tile { position: relative; z-index: calc(var(--p, 0) * 10); scale: calc(1 + var(--p, 0) * 0.14); }
+  .hm-dot { scale: calc(1 + var(--p, 0) * 0.4); }
+}

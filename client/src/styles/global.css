@@ -36,6 +36,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 }
 .hdr-menu.left { left: 0; }
 .hdr-menu.right { right: 0; }
+.hdr-menu.pop { position: fixed; min-width: 210px; z-index: 70; }
 .hdr-menu .hm-item {
   display: flex; align-items: center; gap: 10px; width: 100%; height: 44px; padding: 0 14px;
   border: 0; border-radius: 14px; background: transparent; font-size: 15px; color: var(--c-141414);

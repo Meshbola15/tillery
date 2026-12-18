@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { PageShell } from '../components/PageShell'
+import { Roll } from '../components/Roll'
 import { comma, money, money2, initials, tint, hhmm, MON } from '../lib/format'
 import { C, COH, SEG, type Customer } from '../data/pages/customers'
 import { productBySku } from '../data/catalog'
@@ -9,6 +10,7 @@ import type { Order } from '../data/types'
 import { ProductThumb } from '../components/ProductThumb'
 import { orderHref, productHrefFor } from '../lib/links'
 import './Customers.css'
+import { useFlipRows } from '../lib/interact'
 import { scrollToEl } from '../lib/motion'
 
 const PER_PAGE = 10
@@ -159,6 +161,8 @@ export default function Customers() {
       spent: money2(c[3]), aov: money2(c[3] / c[2]), first: c[4], last: dayLabel(c[5], c[6]), seg: sg, segCls: segCls[sg], opt: c[7] ? 'Subscribed' : 'No',
     }
   })
+  const rowsRef = useRef<HTMLTableSectionElement>(null)
+  useFlipRows(rowsRef, rows.map((c) => c.name).join(), !!q)
   const s = C.filter((c) => c[0] === sel)[0] || C[0]
   const sg = segOf(s)
   const tn = tint(s[0])
@@ -198,7 +202,7 @@ export default function Customers() {
       <section className="ph">
         <div style={{ minWidth: 0 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 15, color: 'var(--c-6b6b6b)' }}><Link to="/" style={{ color: 'var(--c-6b6b6b)' }}>Hollow Pine Home</Link><span aria-hidden="true">/</span><span>Customers</span></div>
-          <h1 style={{ margin: '8px 0 0', fontSize: 52, fontWeight: 400, letterSpacing: '-0.035em', lineHeight: 1.05 }}>Customers</h1>
+          <h1 style={{ margin: '8px 0 0', fontSize: 52, fontWeight: 400, letterSpacing: '-0.035em', lineHeight: 1.05 }}><span className="rw"><span>Customers</span></span></h1>
           <p style={{ margin: '8px 0 0', fontSize: 16, color: 'var(--c-3d3d3d)' }}>48,210 customers · 34% of orders in the last 30 days came from returning customers</p>
         </div>
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 10 }}><Link className="pillbox" to="/marketing">Go to campaigns</Link></div>
@@ -247,12 +251,12 @@ export default function Customers() {
           </table>
         </div>
         <div className="facts" style={{ marginTop: 18 }}>
-          <div className="fact"><span className="flab">Cohort</span><span className="fval">{co.name}</span></div>
-          <div className="fact"><span className="flab">New customers</span><span className="fval">{co.size}</span></div>
-          <div className="fact"><span className="flab">First-order value</span><span className="fval">{co.aov}</span></div>
-          <div className="fact"><span className="flab">Came back in month 1</span><span className="fval" style={{ color: co.m1Color }}>{co.m1}</span></div>
-          <div className="fact"><span className="flab">Revenue per customer</span><span className="fval">{co.rpc}</span></div>
-          <div className="fact"><span className="flab">Top first purchase</span><span className="fval">{co.top}</span></div>
+          <div className="fact"><span className="flab">Cohort</span><span className="fval"><Roll value={co.name} /></span></div>
+          <div className="fact"><span className="flab">New customers</span><span className="fval"><Roll value={co.size} /></span></div>
+          <div className="fact"><span className="flab">First-order value</span><span className="fval"><Roll value={co.aov} /></span></div>
+          <div className="fact"><span className="flab">Came back in month 1</span><span className="fval" style={{ color: co.m1Color }}><Roll value={co.m1} /></span></div>
+          <div className="fact"><span className="flab">Revenue per customer</span><span className="fval"><Roll value={co.rpc} /></span></div>
+          <div className="fact"><span className="flab">Top first purchase</span><span className="fval"><Roll value={co.top} /></span></div>
         </div>
         <p className="why"><b>Why:</b> {co.why}</p>
       </section>
@@ -308,9 +312,9 @@ export default function Customers() {
                 <th key={h.id} scope="col" style={{ textAlign: 'right' }}><button className={h.cls} onClick={() => { setSort(h.id); setDir(h.on ? -dir : -1); setPage(0) }} aria-label={`Sort by ${h.label}`}>{h.label}<span className={h.caret}></span></button></th>
               ))}
               <th scope="col" style={{ width: '13%', paddingLeft: 24 }}>First order</th><th scope="col" style={{ width: '12%' }}>Last order</th><th scope="col" style={{ width: '12%' }}>Segment</th><th scope="col" style={{ width: '9%' }}>Emails</th></tr></thead>
-            <tbody>
+            <tbody ref={rowsRef}>
               {rows.map((c) => (
-                <tr className={c.trCls} key={c.name}>
+                <tr className={c.trCls} key={c.name} data-id={c.name}>
                   <td><div style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0 }}><span className="av" style={{ background: c.avBg, color: c.avFg }}>{c.ini}</span><span style={{ minWidth: 0, lineHeight: 1.25 }}><button className="idb" onClick={() => pick(c.name)} aria-pressed={c.on} style={{ display: 'block', maxWidth: '100%', overflow: 'hidden', textOverflow: 'ellipsis' }}>{c.name}</button><span className="sub2">{c.city}</span></span></div></td>
                   <td className="tnum" style={{ textAlign: 'right' }}>{c.orders}</td>
                   <td className="tnum" style={{ textAlign: 'right' }}>{c.spent}</td>
@@ -345,12 +349,12 @@ export default function Customers() {
           <button className={cu.actCls} onClick={() => setSent((m) => ({ ...m, [s[0]]: !m[s[0]] }))}>{cu.actLabel}</button>
         </div>
         <div className="facts" style={{ marginTop: 18 }}>
-          <div className="fact"><span className="flab">Orders</span><span className="fval">{cu.orders}</span></div>
-          <div className="fact"><span className="flab">Total spent</span><span className="fval">{cu.spent}</span></div>
-          <div className="fact"><span className="flab">Avg. order</span><span className="fval">{cu.aov}</span></div>
-          <div className="fact"><span className="flab">First order</span><span className="fval">{cu.first}</span></div>
-          <div className="fact"><span className="flab">Last order</span><span className="fval">{cu.last}</span></div>
-          <div className="fact"><span className="flab">Marketing emails</span><span className="fval">{cu.opt}</span></div>
+          <div className="fact"><span className="flab">Orders</span><span className="fval"><Roll value={cu.orders} /></span></div>
+          <div className="fact"><span className="flab">Total spent</span><span className="fval"><Roll value={cu.spent} /></span></div>
+          <div className="fact"><span className="flab">Avg. order</span><span className="fval"><Roll value={cu.aov} /></span></div>
+          <div className="fact"><span className="flab">First order</span><span className="fval"><Roll value={cu.first} /></span></div>
+          <div className="fact"><span className="flab">Last order</span><span className="fval"><Roll value={cu.last} /></span></div>
+          <div className="fact"><span className="flab">Marketing emails</span><span className="fval"><Roll value={cu.opt} /></span></div>
         </div>
         {cu.recent.length > 0 && (
           <div className="scroll" style={{ marginTop: 8 }}>

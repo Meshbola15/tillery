@@ -165,8 +165,8 @@
   /* KPI wave bars and revenue bars: grow from the baseline, morph on period switch */
   .wave span, .bar { transform-origin: 50% 100%; transition: height var(--t-med) var(--ease-in-out), filter .15s; }
   .wave span { transition: height var(--t-med) var(--ease-in-out), background-color var(--t-fast) ease; }
-  [data-rv-in] .wave span { animation: ov-grow-y 620ms var(--ease-out) both; animation-delay: calc(min(var(--i, 0) * 18ms, 250ms) + 120ms); }
-  [data-rv-in] .bar { animation: ov-grow-y 700ms var(--ease-out) both; animation-delay: calc(min(var(--i, 0) * 16ms, 250ms) + 80ms); }
+  [data-rv-in] .wave span { animation: ov-grow-y 620ms var(--ease-out) backwards; animation-delay: calc(min(var(--i, 0) * 18ms, 250ms) + 120ms); }
+  [data-rv-in] .bar { animation: ov-grow-y 700ms var(--ease-out) backwards; animation-delay: calc(min(var(--i, 0) * 16ms, 250ms) + 80ms); }
 
   /* Selected-day tooltip: one element that slides to its bar */
   .tip {
@@ -175,13 +175,13 @@
   }
 
   /* December gauge: ticks sweep on along the arc, the par tick settles */
-  [data-rv-in] .tk i { transform-origin: 50% 0; animation: ov-tick-in 460ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * 13ms + 150ms); }
-  [data-rv-in] .tk.par i { transform-origin: 50% 0; animation: ov-par-settle 640ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * 13ms + 300ms); }
+  [data-rv-in] .tk i { transform-origin: 50% 100%; animation: ov-tick-in 460ms var(--ease-out) backwards; animation-delay: calc(var(--i, 0) * 13ms + 150ms); }
+  [data-rv-in] .tk.par i { transform-origin: 50% 100%; animation: ov-par-settle 640ms var(--ease-out) backwards; animation-delay: calc(var(--i, 0) * 13ms + 300ms); }
 
   /* Today by hour: dots pop in column by column */
   .hm .dt { transform-origin: 50% 50%; }
-  [data-rv-in] .hm .dt { animation: ov-dot-in 380ms var(--ease-out) both; animation-delay: calc(min(var(--c, 0) * 16ms, 400ms) + 200ms); }
-  [data-rv-in] .hm .dt.pop { animation: ov-dot-pop 520ms var(--ease-out) both; animation-delay: 0s; }
+  [data-rv-in] .hm .dt { animation: ov-dot-in 380ms var(--ease-out) backwards; animation-delay: calc(min(var(--c, 0) * 16ms, 400ms) + 200ms); }
+  [data-rv-in] .hm .dt.pop { animation: ov-dot-pop 520ms var(--ease-out) backwards; animation-delay: 0s; }
   .hm .dt.y { position: relative; }
   [data-rv-in] .hm .dt.y::after {
     content: ''; position: absolute; inset: 0; border-radius: 50%; background: var(--accent-strong); pointer-events: none;
@@ -210,4 +210,65 @@
     .tip { animation: ov-fade 180ms ease both; }
     [data-rv-in] .hm .dt.y::after { animation: none; display: none; }
   }
+}
+
+/* ── Cursor-driven charts ───────────────────────────────────────────────
+   `--p` (0 to 1) is how close the cursor is, set by useProximity(). Entrance
+   animations fill backwards only, so these values apply once they finish. */
+.pg-overview.app-page {
+  /* Revenue bars swell like a dock; a kept day stays outlined while previewing another */
+  .bars { touch-action: pan-y; }
+  /* Width follows the column, so 7 days fill the plot as well as 30 do */
+  .bar { width: calc(84% + var(--p, 0) * 16%); max-width: none; border-radius: 20px; }
+  .bar.pin { box-shadow: inset 0 0 0 1.5px var(--ink); }
+  .barcol:hover .bar { filter: none; }
+  .tip { transition: left 220ms var(--ease-out), top 220ms var(--ease-out), transform 220ms var(--ease-out), opacity var(--t-fast) ease; }
+  .wave { cursor: crosshair; }
+  .target { transform-origin: 0 50%; }
+  [data-rv-in] .target { animation: ov-wipe-x 900ms var(--ease-in-out) 350ms backwards; }
+
+  /* Gauge: ticks reach outwards and the fill follows the cursor */
+  .gauge { cursor: crosshair; }
+  .tk i { transform-origin: 50% 100%; scale: 1 calc(1 + var(--p, 0) * 0.42); transition: background-color 140ms ease; }
+  .tk.pv i { background: color-mix(in srgb, var(--accent) 50%, var(--c-383838)); }
+  .tk.mut i { background: color-mix(in srgb, var(--accent) 28%, var(--c-383838)); }
+
+  /* Hours: dots swell under the cursor, one highlight glides between columns */
+  .hm { position: relative; }
+  .hm > .hcol { position: relative; z-index: 1; background: transparent; }
+  .hm > .hcol.pin { box-shadow: inset 0 0 0 1.5px var(--line); }
+  .hm .dt { scale: calc(1 + var(--p, 0) * 0.42); }
+  .hglide {
+    position: absolute; left: 0; top: 0; bottom: 0; width: calc((100% - 92px) / 24);
+    border-radius: 14px; background: var(--c-f2f2f2); pointer-events: none;
+    translate: calc(var(--at) * (100% + 4px)) 0; transition: translate 260ms var(--ease-out);
+  }
+
+  /* Shipping an order: tick, then the row leaves and the rest close up */
+  table.t tbody tr.leaving td { background: var(--ok-wash); transition: background-color 180ms ease; }
+  table.t tbody tr.leaving { pointer-events: none; animation: ov-leave 560ms var(--ease-in-out) forwards; }
+  .tick path { stroke-dasharray: 1; animation: ov-draw 260ms var(--ease-out) backwards; }
+  @media (max-width: 1200px) { .hwhy { min-height: 2.9em; } }
+}
+@keyframes ov-wipe-x { from { clip-path: inset(-2px 100% -2px 0); } to { clip-path: inset(-2px 0 -2px 0); } }
+@keyframes ov-leave { 0%, 45% { opacity: 1; translate: 0 0; } 100% { opacity: 0; translate: 48px 0; } }
+@keyframes ov-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .pg-overview.app-page {
+    [data-rv-in] .target { animation: none; }
+    .tip, .hglide { transition: none; }
+  }
+}
+
+/* Sortable headers, channel filter */
+.pg-overview.app-page {
+  .thb { border: 0; background: transparent; padding: 0; font: inherit; color: inherit; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; }
+  .thb:hover, .thb.on { color: var(--ink); }
+  .thb.lk { display: inline; }
+  .sc { transition: rotate 200ms var(--ease-out); }
+  .sc.up { rotate: 180deg; }
+  .pillbox.picked { background: var(--accent); color: var(--on-accent); }
+  .pillbox.picked .caret { border-top-color: currentColor; }
+  table.t tbody tr.picked td { background: var(--accent-wash); }
 }

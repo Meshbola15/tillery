@@ -216,6 +216,122 @@
     .lg-h2 { font-size: 28px !important; }
     main { border-radius: 24px !important; }
     .lg-aside { border-radius: 24px !important; }
-    main > div:nth-child(2) { padding: 28px 0 !important; }
+    .lg-mid { padding: 28px 0; }
   }
+}
+
+/* ── Layout ──────────────────────────────────────────────────────────── */
+.pg-login {
+  .lg-page { min-height: 100vh; background: var(--c-f2f2f2); color: var(--c-141414); padding: clamp(14px, 2vw, 24px); display: flex; flex-wrap: wrap; gap: 16px; }
+  .lg-main, .lg-aside { flex: 1 1 520px; min-width: 0; min-height: calc(100vh - 48px); border-radius: 32px; padding: clamp(24px, 4vw, 44px); display: flex; flex-direction: column; }
+  .lg-main { background: var(--c-ffffff); overflow: hidden; }
+  .lg-aside { background: var(--c-141414); color: var(--c-ffffff); justify-content: space-between; gap: 36px; overflow: hidden; }
+  .lg-top { display: flex; align-items: center; gap: 12px; }
+  .lg-mark { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 16px; background: var(--accent); }
+  .lg-mid { flex: 1; display: flex; align-items: center; justify-content: center; padding: 40px 0; }
+  .lg-view { width: min(420px, 100%); display: flex; flex-direction: column; gap: 22px; }
+  .lg-or { display: flex; align-items: center; gap: 14px; color: var(--c-6b6b6b); font-size: 13.5px; }
+  .lg-or span { flex: 1; border-top: 1px solid var(--c-ececec); }
+  .lg-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13.5px; color: var(--c-6b6b6b); }
+  .lg-foot button { border: 0; padding: 0; background: transparent; color: inherit; cursor: pointer; transition: color .15s ease; }
+  .lg-foot button:hover { color: var(--c-141414); }
+  .lg-h2 { margin: 0; font-size: 40px; font-weight: 400; letter-spacing: -0.03em; line-height: 1.1; }
+  .lg-points { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 20px; margin-top: 30px; }
+  .lg-points b { font-size: 15px; font-weight: 400; }
+  .lg-points p { margin: 4px 0 0; font-size: 14px; line-height: 1.45; color: var(--c-a8a8a8); }
+  .lg-show { position: absolute; right: 8px; top: 7px; height: 34px; min-width: 56px; padding: 0 12px; border: 0; border-radius: 999px; background: var(--c-f1f1f1); font-size: 13.5px; color: var(--c-141414); cursor: pointer; }
+  .lg-show:hover { background: var(--c-e6e6e6); }
+  .lg-sent { display: flex; gap: 12px; padding: 16px; border-radius: 16px; background: var(--c-e3f5ea); color: var(--c-137a45); font-size: 14.5px; line-height: 1.45; }
+  .lg-sent svg { flex: none; }
+
+  /* Submit: label slides up, the turning mark slides in under it */
+  .go { position: relative; width: 100%; overflow: hidden; justify-content: center; }
+  .go > span { transition: translate 360ms var(--ease-out), opacity 200ms ease; }
+  .go-b { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 12px; translate: 0 100%; opacity: 0; }
+  .go.busy { cursor: default; }
+  .go.busy .go-t { translate: 0 -110%; opacity: 0; }
+  .go.busy .go-b { translate: 0 0; opacity: 1; }
+  .go-m { display: grid; grid-template-columns: 8px 8px; gap: 2px; }
+  .go-m i { width: 8px; height: 8px; border-radius: 3px; background: var(--accent); }
+  .go-m i:nth-child(2), .go-m i:nth-child(3) { border-radius: 50%; }
+  .go.busy .go-m { animation: pre-turn 1200ms infinite; }
+
+  /* Checkbox: fills, then the tick draws */
+  .cbx input { appearance: none; -webkit-appearance: none; position: relative; flex: none; width: 22px; height: 22px; border: 1.5px solid var(--c-bdbdbd); border-radius: 8px; background: var(--c-ffffff); transition: background-color 160ms ease, border-color 160ms ease, scale var(--t-press) var(--ease-out); }
+  .cbx input::after { content: ''; position: absolute; left: 6.5px; top: 2.5px; width: 5px; height: 10px; border: solid var(--c-ffffff); border-width: 0 2px 2px 0; rotate: 42deg; clip-path: inset(100% 0 0 0); transition: clip-path 220ms var(--ease-out); }
+  .cbx input:checked { background: var(--c-141414); border-color: var(--c-141414); }
+  .cbx input:checked::after { clip-path: inset(-2px); transition-delay: 60ms; }
+  .cbx:hover input { border-color: var(--c-141414); }
+  .cbx:active input { scale: 0.9; }
+
+  .inp { transition: border-color .15s, background-color .15s, box-shadow 220ms var(--ease-out); }
+  .inp:focus { box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 55%, transparent); }
+  .inp.bad:focus { box-shadow: 0 0 0 4px rgba(240, 53, 122, .16); }
+  .btn, .lg-show { transition: background-color .15s ease, border-color .15s ease, scale var(--t-press) var(--ease-out); }
+  :is(.btn, .lg-show):active { scale: 0.97; }
+
+  /* Order dots */
+  .lg-art { position: relative; padding-top: 48px; }
+  .art-grid { display: grid; grid-template-columns: repeat(24, minmax(0, 1fr)); align-items: end; }
+  .ac { display: grid; justify-items: center; }
+  /* Padding rather than gaps, so the cursor never falls between dots */
+  .ad { width: 100%; max-width: 10px; aspect-ratio: 1; margin: clamp(1.5px, 0.25vw, 3.5px) 0; border-radius: 50%; background: var(--c-262626); scale: calc(1 + var(--p, 0) * 0.55); transition: background-color 260ms ease; }
+  .ad.had { background: var(--c-ffffff); }
+  .ad.due { background: var(--c-4a4a4a); }
+  .ad.now { background: var(--accent); }
+  .ad.miss { background: #F0357A; }
+  .lit .ad:is(.had, .due, .now, .miss) { background: var(--accent); transition-delay: calc(var(--c) * 16ms + var(--r) * 12ms); }
+  .art-tip {
+    position: absolute; top: 0; left: calc((var(--at) + 0.5) / 24 * 100%); height: 32px; padding: 0 13px; border-radius: 999px;
+    display: flex; align-items: center; white-space: nowrap; font-size: 13.5px; font-variant-numeric: tabular-nums;
+    background: var(--c-2a2a2a); color: var(--c-e8e8e8); pointer-events: none;
+    /* Slides from left-aligned to right-aligned across the chart, so it never spills out */
+    translate: calc(var(--at) / 23 * -100%) 0; transition: left 260ms var(--ease-out), translate 260ms var(--ease-out);
+  }
+}
+
+/* ── Motion ──────────────────────────────────────────────────────────── */
+@keyframes lg-up { from { opacity: 0; translate: 0 18px; } }
+@keyframes lg-side { from { opacity: 0; translate: var(--from, 36px) 0; } }
+@keyframes lg-col { from { clip-path: inset(100% -10px 0); } to { clip-path: inset(-20px -10px); } }
+@keyframes lg-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes lg-fade { from { opacity: 0; } }
+
+.pg-login {
+  .lg-view > * { animation: lg-side 560ms var(--ease-out) backwards; }
+  .lg-view.back > * { --from: -36px; }
+  .lg-view > :nth-child(2) { animation-delay: 45ms; }
+  .lg-view > :nth-child(3) { animation-delay: 85ms; }
+  .lg-view > :nth-child(4) { animation-delay: 120ms; }
+  .lg-view > :nth-child(5) { animation-delay: 150ms; }
+  .lg-view > :nth-child(n+6) { animation-delay: 180ms; }
+  .err, .rise, .lg-view > .rise { animation: lg-up 320ms var(--ease-out) backwards; }
+  .lg-sent :is(circle, path) { stroke-dasharray: 1; animation: lg-draw 480ms var(--ease-in-out) 120ms backwards; }
+  .lg-sent path { animation-duration: 280ms; animation-delay: 520ms; }
+  .ac { animation: lg-col 760ms var(--ease-out) backwards; animation-delay: calc(var(--c) * 26ms + 160ms); }
+  .art-tip { animation: lg-fade 300ms ease 900ms backwards; }
+  .lg-points > * { animation: lg-up 620ms var(--ease-out) 520ms backwards; }
+  .lg-points > :nth-child(2) { animation-delay: 590ms; }
+  .lg-points > :nth-child(3) { animation-delay: 660ms; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pg-login {
+    .lg-view > *, .err, .rise, .lg-view > .rise, .ac, .art-tip, .lg-points > * { animation: lg-fade 180ms ease backwards; animation-delay: 0s; }
+    .lg-sent :is(circle, path), .go.busy .go-m { animation: none; }
+    .go > span, .art-tip, .cbx input::after { transition: none; }
+    .lit .ad { transition-delay: 0s !important; }
+    :is(.btn, .lg-show):active, .cbx:active input { scale: 1; }
+  }
+}
+
+/* Dark theme: keep the side panel dark instead of letting its tokens invert. */
+:root[data-theme="dark"] .pg-login .lg-aside {
+  --c-141414: #1c1c1f;
+  --c-ffffff: #ededed;
+  --c-262626: #2b2b2e;
+  --c-2a2a2a: #303034;
+  --c-4a4a4a: #55555a;
+  --c-a8a8a8: #a8a8a8;
+  --c-e8e8e8: #e8e8e8;
 }

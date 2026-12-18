@@ -7,6 +7,7 @@
 // prefers-reduced-motion: no movement, only short fades.
 import Lenis from 'lenis'
 import { useLayoutEffect, type RefObject } from 'react'
+import { onReveal } from './intro'
 
 export const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -92,7 +93,9 @@ function placeIndicator(box: HTMLElement) {
 
 const NUM = /-?\d[\d,]*(\.\d+)?/
 
-function countUp(el: HTMLElement) {
+/** Returns a stop that puts the real numbers back, so a re-run never starts from a half-counted one. */
+function countUp(el: HTMLElement): () => void {
+  const stops: (() => void)[] = []
   const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT)
   const nodes: Text[] = []
   while (walker.nextNode()) {
@@ -116,20 +119,26 @@ function countUp(el: HTMLElement) {
     }
     const pre = final.slice(0, m.index), post = final.slice((m.index ?? 0) + raw.length)
     const start = performance.now(), dur = 900
-    let last = final
+    let last = final, raf = 0
     const frame = (now: number) => {
       // React re-rendered this text (live data): stop and leave its value.
       if (node.nodeValue !== last) return
-      const p = Math.min(1, (now - start) / dur)
+      // A frame's timestamp can be slightly older than `start`.
+      const p = Math.max(0, Math.min(1, (now - start) / dur))
       const e = 1 - Math.pow(1 - p, 4)
       last = p < 1 ? pre + fmt(target * e) + post : final
       node.nodeValue = last
-      if (p < 1) requestAnimationFrame(frame)
+      if (p < 1) raf = requestAnimationFrame(frame)
     }
     last = pre + fmt(0) + post
     node.nodeValue = last
-    requestAnimationFrame(frame)
+    raf = requestAnimationFrame(frame)
+    stops.push(() => {
+      cancelAnimationFrame(raf)
+      if (node.nodeValue === last) node.nodeValue = final
+    })
   }
+  return () => stops.forEach((s) => s())
 }
 
 /* ───────────────────────── The hook ───────────────────────── */
@@ -187,13 +196,19 @@ export function useMotion(rootRef: RefObject<HTMLElement | null>) {
         // Non-uniform stagger, capped so the page never feels slow.
         el.style.setProperty('--rv-delay', Math.min(260, Math.round(40 * Math.pow(i++, 0.85))) + 'ms')
       }
-      io.observe(el)
     }
 
-    // Count the headline numbers up.
-    if (!reduce) root.querySelectorAll<HTMLElement>('.big').forEach(countUp)
+    // Start once the preloader opens (straight away on later pages): reveal the
+    // cards and count the headline numbers up.
+    const counts: (() => void)[] = []
+    const cancelReveal = onReveal(() => {
+      cards.forEach((el) => io.observe(el))
+      if (!reduce) root.querySelectorAll<HTMLElement>('.big:not(:has(.roll))').forEach((el) => counts.push(countUp(el)))
+    })
 
     return () => {
+      cancelReveal()
+      counts.forEach((stop) => stop())
       mo.disconnect()
       ro.disconnect()
       io.disconnect()

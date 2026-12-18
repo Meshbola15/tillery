@@ -1,7 +1,9 @@
-import { useState, type CSSProperties } from 'react'
+import { useRef, useState, type CSSProperties } from 'react'
 import { Link } from 'react-router'
 import { PageShell } from '../components/PageShell'
+import { Roll } from '../components/Roll'
 import { comma, kfmt } from '../lib/format'
+import { useProximity } from '../lib/interact'
 import { ProductThumb } from '../components/ProductThumb'
 import { productHrefFor } from '../lib/links'
 import { D, FUN, TB, TD, DAYS, DAYL } from '../data/pages/analytics'
@@ -35,6 +37,12 @@ const ord = (n: number) => {
 }
 
 export default function Analytics() {
+  const barsRef = useRef<HTMLDivElement>(null)
+  const mapRef = useRef<HTMLDivElement>(null)
+  const heatRef = useRef<HTMLDivElement>(null)
+  useProximity(barsRef, '.tb-bar', 170, 'x')
+  useProximity(mapRef, '.us-tile', 120)
+  useProximity(heatRef, '.hm-dot', 96)
   const [dev, setDev] = useState('all')
   const [seg, setSeg] = useState('all')
   const [bucket, setBucket] = useState(1)
@@ -154,7 +162,7 @@ export default function Analytics() {
             <Link to="/" style={{ color: 'var(--c-6b6b6b)' }}>Hollow Pine Home</Link><span aria-hidden="true">/</span>
             <Link to="/orders" style={{ color: 'var(--c-6b6b6b)' }}>Orders</Link><span aria-hidden="true">/</span><span>Analytics</span>
           </div>
-          <h1 style={{ margin: '8px 0 0', fontSize: 52, fontWeight: 400, letterSpacing: '-0.035em', lineHeight: 1.05 }}>Order analytics</h1>
+          <h1 style={{ margin: '8px 0 0', fontSize: 52, fontWeight: 400, letterSpacing: '-0.035em', lineHeight: 1.05 }}><span className="rw"><span>Order</span></span> <span className="rw"><span style={{ '--i': 1 } as CSSProperties}>analytics</span></span></h1>
           <p style={{ margin: '8px 0 0', fontSize: 16, color: 'var(--c-3d3d3d)' }}>Who buys, where from, what they buy and how long they take to decide</p>
         </div>
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 10 }}>
@@ -196,11 +204,11 @@ export default function Analytics() {
           ))}
         </div></div>
         <div className="facts" style={{ marginTop: 18 }}>
-          <div className="fact"><span className="flab">Sessions</span><span className="fval">{fx.sessions}</span></div>
-          <div className="fact"><span className="flab">Added to cart</span><span className="fval">{fx.atc}</span></div>
-          <div className="fact"><span className="flab">Conversion</span><span className="fval">{fx.conv}</span></div>
-          <div className="fact"><span className="flab">Share of orders</span><span className="fval">{fx.share}</span></div>
-          <div className="fact"><span className="flab">Won back by cart emails</span><span className="fval">{fx.rec}</span></div>
+          <div className="fact"><span className="flab">Sessions</span><span className="fval"><Roll value={fx.sessions} /></span></div>
+          <div className="fact"><span className="flab">Added to cart</span><span className="fval"><Roll value={fx.atc} /></span></div>
+          <div className="fact"><span className="flab">Conversion</span><span className="fval"><Roll value={fx.conv} /></span></div>
+          <div className="fact"><span className="flab">Share of orders</span><span className="fval"><Roll value={fx.share} /></span></div>
+          <div className="fact"><span className="flab">Won back by cart emails</span><span className="fval"><Roll value={fx.rec} /></span></div>
         </div>
         <p className="why"><b>Why:</b> {fx.why}</p>
       </section>
@@ -212,7 +220,7 @@ export default function Analytics() {
             {SEGS.map((o) => <button key={o[0]} className={seg === o[0] ? 'segb on' : 'segb'} onClick={() => setSeg(o[0])} aria-pressed={seg === o[0]}>{o[1]}</button>)}
           </div>
         </div>
-        <div style={{ position: 'relative', display: 'flex', alignItems: 'flex-end', gap: 12, height: 250, paddingTop: 46, marginTop: 18 }}>
+        <div ref={barsRef} style={{ position: 'relative', display: 'flex', alignItems: 'flex-end', gap: 12, height: 250, paddingTop: 46, marginTop: 18 }}>
           {tbars.map((x, i) => (
             <button key={x.label} onClick={() => setBucket(i)} aria-pressed={x.on} aria-label={x.aria} style={{ position: 'relative', flex: 1, minWidth: 0, height: '100%', border: 0, padding: 0, background: 'transparent', cursor: 'pointer', display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', alignItems: 'center' }}>
               <span className="tb-bar" style={{ '--i': i, width: '100%', maxWidth: 92, height: x.h, borderRadius: 16, background: x.bg } as CSSProperties}></span>
@@ -227,11 +235,11 @@ export default function Analytics() {
           {TBANDS.map((t) => <span key={t.label} style={{ flex: t.n, borderTop: '1.5px solid var(--c-e3e3e3)', paddingTop: 6, textAlign: 'center', fontSize: 12.5, color: 'var(--c-6b6b6b)' }}>{t.label}</span>)}
         </div>
         <div className="facts" style={{ marginTop: 18 }}>
-          <div className="fact"><span className="flab">Median time</span><span className="fval">{tx.median}</span></div>
-          <div className="fact"><span className="flab">Paid in the same visit</span><span className="fval">{tx.same}</span></div>
-          <div className="fact"><span className="flab">Took over a day</span><span className="fval">{tx.day}</span></div>
-          <div className="fact"><span className="flab">Bought on the first visit</span><span className="fval">{tx.first}</span></div>
-          <div className="fact"><span className="flab">Visits before buying, 4+</span><span className="fval">{tx.many}</span></div>
+          <div className="fact"><span className="flab">Median time</span><span className="fval"><Roll value={tx.median} /></span></div>
+          <div className="fact"><span className="flab">Paid in the same visit</span><span className="fval"><Roll value={tx.same} /></span></div>
+          <div className="fact"><span className="flab">Took over a day</span><span className="fval"><Roll value={tx.day} /></span></div>
+          <div className="fact"><span className="flab">Bought on the first visit</span><span className="fval"><Roll value={tx.first} /></span></div>
+          <div className="fact"><span className="flab">Visits before buying, 4+</span><span className="fval"><Roll value={tx.many} /></span></div>
         </div>
         <p className="why"><b>Why:</b> {tx.why}</p>
       </section>
@@ -248,7 +256,7 @@ export default function Analytics() {
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 28, marginTop: 20, alignItems: 'flex-start' }}>
           <div style={{ flex: '1 1 560px', minWidth: 0 }}>
             <div className="scroll"><div style={{ minWidth: 520 }}>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(11, minmax(0, 1fr))', gridTemplateRows: 'repeat(8, auto)', gap: 6 }} role="group" aria-label="US states">
+              <div ref={mapRef} style={{ display: 'grid', gridTemplateColumns: 'repeat(11, minmax(0, 1fr))', gridTemplateRows: 'repeat(8, auto)', gap: 6 }} role="group" aria-label="US states">
                 {us.map(tile).map((t) => (
                   <button key={t.code} onClick={() => setSt(t.code)} aria-pressed={t.on} aria-label={t.aria} title={t.aria} className="us-tile" style={{ '--d': Math.min(t.col + t.row, 18), gridColumn: t.col, gridRow: t.row, aspectRatio: '1 / 1', ...tileStyle(t) } as CSSProperties}>{t.code}</button>
                 ))}
@@ -275,11 +283,11 @@ export default function Analytics() {
           </div>
         </div>
         <div className="facts" style={{ marginTop: 20 }}>
-          <div className="fact"><span className="flab">State</span><span className="fval">{sx.name}</span></div>
-          <div className="fact"><span className="flab">Orders</span><span className="fval">{sx.orders}</span></div>
-          <div className="fact"><span className="flab">Revenue</span><span className="fval">{sx.rev}</span></div>
-          <div className="fact"><span className="flab">Avg. order</span><span className="fval">{sx.aov}</span></div>
-          <div className="fact"><span className="flab">Delivery time</span><span className="fval" style={{ color: sx.dColor }}>{sx.days}</span></div>
+          <div className="fact"><span className="flab">State</span><span className="fval"><Roll value={sx.name} /></span></div>
+          <div className="fact"><span className="flab">Orders</span><span className="fval"><Roll value={sx.orders} /></span></div>
+          <div className="fact"><span className="flab">Revenue</span><span className="fval"><Roll value={sx.rev} /></span></div>
+          <div className="fact"><span className="flab">Avg. order</span><span className="fval"><Roll value={sx.aov} /></span></div>
+          <div className="fact"><span className="flab">Delivery time</span><span className="fval" style={{ color: sx.dColor }}><Roll value={sx.days} /></span></div>
           <div className="fact"><span className="flab">Best seller</span><span className="fval"><PLink name={sx.top} /></span></div>
         </div>
         <p className="why"><b>Why:</b> {sx.why}</p>
@@ -288,11 +296,11 @@ export default function Analytics() {
       <section className="card">
         <div><h2 className="ctitle">What they buy</h2><p className="csub">Products that appear in the most orders, and the pairs people buy together.</p></div>
         <div className="facts" style={{ marginTop: 18 }}>
-          <div className="fact"><span className="flab">1 item</span><span className="fval">{bk.one} of orders</span></div>
-          <div className="fact"><span className="flab">2 items</span><span className="fval">{bk.two} of orders</span></div>
-          <div className="fact"><span className="flab">3 or more</span><span className="fval">{bk.three} of orders</span></div>
-          <div className="fact"><span className="flab">Items per order</span><span className="fval">{bk.ipo}</span></div>
-          <div className="fact"><span className="flab">Avg. order</span><span className="fval">{bk.aov}</span></div>
+          <div className="fact"><span className="flab">1 item</span><span className="fval"><Roll value={bk.one} /> of orders</span></div>
+          <div className="fact"><span className="flab">2 items</span><span className="fval"><Roll value={bk.two} /> of orders</span></div>
+          <div className="fact"><span className="flab">3 or more</span><span className="fval"><Roll value={bk.three} /> of orders</span></div>
+          <div className="fact"><span className="flab">Items per order</span><span className="fval"><Roll value={bk.ipo} /></span></div>
+          <div className="fact"><span className="flab">Avg. order</span><span className="fval"><Roll value={bk.aov} /></span></div>
         </div>
         <div className="scroll" style={{ marginTop: 10 }}>
           <table className="t" style={{ minWidth: 900 }}>
@@ -328,7 +336,7 @@ export default function Analytics() {
         </div>
         <div className="scroll" style={{ marginTop: 18 }}>
           <div style={{ minWidth: 880 }}>
-            <div style={{ display: 'grid', gridTemplateColumns: '52px repeat(24, minmax(0, 1fr))', gap: 4, alignItems: 'center' }}>
+            <div ref={heatRef} style={{ display: 'grid', gridTemplateColumns: '52px repeat(24, minmax(0, 1fr))', gap: 4, alignItems: 'center' }}>
               <span></span>
               {hours.map((h, i) => <span key={i} className="tnum" style={{ textAlign: 'center', fontSize: 11.5, color: 'var(--c-6b6b6b)' }}>{h}</span>)}
               {heat.map((r, ri) => (
@@ -343,10 +351,10 @@ export default function Analytics() {
           </div>
         </div>
         <div className="facts" style={{ marginTop: 18 }}>
-          <div className="fact"><span className="flab">Busiest hour</span><span className="fval">{wx.peak}</span></div>
-          <div className="fact"><span className="flab">Busiest day</span><span className="fval">{wx.day}</span></div>
-          <div className="fact"><span className="flab">Quietest day</span><span className="fval">{wx.quiet}</span></div>
-          <div className="fact"><span className="flab">Ordered 18:00–23:00</span><span className="fval">{wx.evening}</span></div>
+          <div className="fact"><span className="flab">Busiest hour</span><span className="fval"><Roll value={wx.peak} /></span></div>
+          <div className="fact"><span className="flab">Busiest day</span><span className="fval"><Roll value={wx.day} /></span></div>
+          <div className="fact"><span className="flab">Quietest day</span><span className="fval"><Roll value={wx.quiet} /></span></div>
+          <div className="fact"><span className="flab">Ordered 18:00–23:00</span><span className="fval"><Roll value={wx.evening} /></span></div>
         </div>
         <p className="why"><b>Why:</b> {wx.why}</p>
       </section>

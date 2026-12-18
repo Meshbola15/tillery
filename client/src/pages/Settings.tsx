@@ -139,7 +139,7 @@ export default function Settings() {
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 15, color: 'var(--c-6b6b6b)' }}>
             <Link to="/" style={{ color: 'var(--c-6b6b6b)' }}>Hollow Pine Home</Link><span aria-hidden="true">/</span><span>Settings</span>
           </div>
-          <h1 className="h1">Settings</h1>
+          <h1 className="h1"><span className="rw"><span>Settings</span></span></h1>
           <p style={{ margin: '8px 0 0', fontSize: 16, color: 'var(--c-3d3d3d)' }}>Hollow Pine Home · signed in as Jordan Reyes, Owner</p>
         </div>
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 10 }}>

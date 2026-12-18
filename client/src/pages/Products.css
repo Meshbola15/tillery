@@ -247,15 +247,12 @@
   .catbar { transform-origin: 0 50%; }
   [data-rv-in] .catbar { animation: pr-grow-x 700ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * 60ms + 120ms); }
 
-  /* Filtering swaps the table body with a quick fade (rows are fixed height, so nothing jumps) */
-  .tfade { animation: pr-fade 170ms var(--ease-out) both; }
-
   /* Row sparklines draw in left to right */
   [data-rv-in] .spark { animation: pr-draw 620ms var(--ease-out) both; animation-delay: calc(min(var(--i, 0) * 35ms, 300ms) + 120ms); }
   .spark span, .db { transform-origin: 50% 100%; }
 
-  /* Detail chart bars grow from the baseline; keyed by sku so they re-grow on selection */
-  [data-rv-in] .db { animation: pr-grow-y 650ms var(--ease-out) both; animation-delay: calc(min(var(--i, 0) * 10ms, 250ms) + 60ms); }
+  /* Detail chart bars grow from the baseline; then morph to the next product's shape */
+  [data-rv-in] .db { animation: pr-grow-y 650ms var(--ease-out) backwards; animation-delay: calc(min(var(--i, 0) * 10ms, 250ms) + 60ms); }
 }
 
 @keyframes pr-grow-x { from { scale: 0.02 1; } to { scale: 1 1; } }
@@ -266,6 +263,64 @@
 @media (prefers-reduced-motion: reduce) {
   .pg-products.app-page {
     [data-rv-in] :is(.catbar, .spark, .db) { animation: pr-fade 180ms ease both; animation-delay: 0s; }
-    .tfade { animation: pr-fade 150ms ease both; }
+  }
+}
+
+/* ── Photo view ─────────────────────────────────────────────────────── */
+.pg-products.app-page {
+  .tiles { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 22px 16px; margin-top: 20px; }
+  /* 10 per page, so 5 or 2 columns never leave a gap */
+  @media (max-width: 860px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; } }
+  .tile { display: flex; flex-direction: column; min-width: 0; padding: 0; border: 0; background: none; font: inherit; color: var(--ink); text-align: left; cursor: pointer; }
+  .tile-ph { position: relative; display: block; width: 100%; aspect-ratio: 1; border-radius: 22px; overflow: hidden; background: var(--surface-2); box-shadow: 0 0 0 0 var(--ink); transition: box-shadow 180ms ease; }
+  .tile-ph > :is(.pimg, .sku) { display: flex; transition: scale 620ms var(--ease-out), translate 420ms var(--ease-out); }
+  .tile.on .tile-ph { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--ink); }
+  .tile:focus-visible { outline: none; }
+  .tile:focus-visible .tile-ph { box-shadow: 0 0 0 2px var(--surface), 0 0 0 5px var(--accent-strong); }
+  .tile-chip { position: absolute; left: 10px; top: 10px; }
+  .tile-t { display: flex; justify-content: space-between; gap: 10px; margin-top: 12px; font-size: 15px; }
+  .tile-n { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tile-s { margin-top: 3px; font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tile-spark {
+    position: absolute; left: 10px; right: 10px; bottom: 10px; height: 52px; padding: 10px 12px; border-radius: 14px;
+    display: flex; align-items: flex-end; gap: 2px; background: var(--surface);
+    opacity: 0; translate: 0 12px; transition: opacity 180ms ease, translate 320ms var(--ease-out);
+  }
+  .tile-spark > span { flex: 1; min-width: 1px; border-radius: 1px; background: var(--ink); scale: 1 0.05; transform-origin: 50% 100%; transition: scale 420ms var(--ease-out) calc(var(--i, 0) * 9ms); }
+  .sortb { height: 42px; }
+  .sc { transition: rotate 200ms var(--ease-out); }
+
+  /* Categories answer the cursor */
+  .catrow { transition: background-color 160ms ease; }
+  .cwhy { min-height: 1.45em; }
+  @media (max-width: 1200px) { .cwhy { min-height: 2.9em; } }
+
+  /* Detail: the new photo wipes in, daily bars morph and swell under the cursor */
+  .dphoto { flex: none; align-self: flex-start; width: 168px; height: 168px; border-radius: 24px; overflow: hidden; background: var(--surface-2); }
+  @media (min-width: 861px) {
+    .pdetail > .facts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .pdetail .fact { display: flex; flex-direction: column; justify-content: center; }
+    .pdetail .fact:nth-child(4n + 1) { border-left: 0; }
+    .pdetail .fact:nth-child(n + 5) { border-top: 1px solid var(--line); }
+  }
+  .dphoto > * { animation: pr-photo 720ms var(--ease-out) backwards; }
+  .dbars { touch-action: pan-y; cursor: crosshair; }
+  .db { scale: calc(1 + var(--p, 0) * 0.3) 1; transition: height 520ms var(--ease-in-out) calc(var(--i, 0) * 8ms); }
+  .db.hov { background: var(--accent-strong) !important; }
+
+  @media (hover: hover) and (pointer: fine) {
+    .tile:hover .tile-ph > :is(.pimg, .sku) { scale: 1.1; translate: calc(var(--mx, 0) * -14px) calc(var(--my, 0) * -14px); }
+    .tile:hover .tile-spark { opacity: 1; translate: 0 0; }
+    .tile:hover .tile-spark > span { scale: 1 1; }
+  }
+}
+@keyframes pr-photo { from { clip-path: inset(100% 0 0 0); scale: 1.25; } to { clip-path: inset(0); scale: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .pg-products.app-page {
+    .tile-ph > :is(.pimg, .sku), .tile-spark > span, .db { transition: none; }
+    .tile:hover .tile-ph > :is(.pimg, .sku) { scale: 1; translate: none; }
+    .tile-spark { translate: 0 0; transition: opacity 150ms ease; }
+    .dphoto > * { animation: pr-fade 150ms ease backwards; }
   }
 }

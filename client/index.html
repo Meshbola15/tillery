@@ -18,9 +18,54 @@
         document.documentElement.dataset.theme = m
         document.documentElement.dataset.accent = t.accent || 'lemon'
       } catch (e) {}
+      document.documentElement.classList.add('pre')
     </script>
+    <style>
+      /* Preloader. Inline so it paints before the bundle; src/lib/intro.ts opens it.
+         The mark turns a quarter at a time while its tiles swap square for circle,
+         so every stop is the logo again. */
+      #pre { position: fixed; inset: 0; z-index: 1000; overflow: hidden; background-color: var(--accent, #faec5c); color: var(--on-accent, #141414); animation: pre-bail 300ms 12s forwards; }
+      #pre canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+      .pre-mark { position: absolute; left: 50%; top: 50%; width: 104px; height: 104px; margin: -52px 0 0 -52px; animation: pre-turn 1600ms 700ms infinite; }
+      .pre-mark i { position: absolute; width: 36px; height: 36px; background: currentColor; border-radius: 12px; animation: pre-plant 560ms cubic-bezier(0.34, 1.4, 0.64, 1) backwards, pre-morph 1600ms 700ms infinite; }
+      .pre-mark i:nth-child(1) { left: 12px; top: 12px; }
+      .pre-mark i:nth-child(2) { left: 56px; top: 12px; animation-delay: 60ms, 700ms; }
+      .pre-mark i:nth-child(3) { left: 56px; top: 56px; animation-delay: 120ms, 700ms; }
+      .pre-mark i:nth-child(4) { left: 12px; top: 56px; animation-delay: 140ms, 700ms; }
+      .pre-mark i:nth-child(even) { border-radius: 18px; animation-name: pre-plant, pre-morph-b; }
+      .pre-word { position: absolute; left: 0; right: 0; top: calc(50% + 72px); display: flex; justify-content: center; overflow: hidden; white-space: pre; padding: 2px 0 8px; font: 400 clamp(30px, 9vw, 40px)/1.15 'Inter Tight', Inter, system-ui, sans-serif; letter-spacing: -0.035em; }
+      .pre-word span { animation: pre-rise 620ms cubic-bezier(0.23, 1, 0.32, 1) calc(180ms + var(--i) * 32ms) backwards; transition: translate 260ms cubic-bezier(0.5, 0, 0.75, 0) calc(var(--i) * 12ms); }
+      #pre.out { background-color: transparent; pointer-events: none; animation: none; }
+      #pre.closing { pointer-events: auto; }
+      #pre.out .pre-mark { visibility: hidden; }
+      #pre.out .pre-mark, #pre.out .pre-mark i, #pre.out .pre-word span { animation: none; }
+      #pre.out .pre-word span { translate: 0 130%; }
+      /* Between pages (sign in, sign out) the mark is already assembled. */
+      #pre.cover .pre-mark { animation-delay: 80ms; }
+      #pre.cover .pre-mark i { animation: pre-morph 1600ms 80ms infinite; }
+      #pre.cover .pre-mark i:nth-child(even) { animation-name: pre-morph-b; }
+      #pre.cover .pre-word span { animation-delay: calc(var(--i) * 16ms); }
+      @keyframes pre-plant { from { scale: 0; } }
+      @keyframes pre-rise { from { translate: 0 130%; } }
+      @keyframes pre-turn {
+        0% { rotate: 0deg; scale: 1; animation-timing-function: cubic-bezier(0.5, 0, 0.75, 0.5); }
+        21% { rotate: 45deg; scale: 0.86; animation-timing-function: cubic-bezier(0.25, 0.5, 0.3, 1); }
+        42%, 50% { rotate: 90deg; scale: 1; animation-timing-function: cubic-bezier(0.5, 0, 0.75, 0.5); }
+        71% { rotate: 135deg; scale: 0.86; animation-timing-function: cubic-bezier(0.25, 0.5, 0.3, 1); }
+        92%, 100% { rotate: 180deg; scale: 1; }
+      }
+      @keyframes pre-morph { 0%, 92%, 100% { border-radius: 12px; } 42%, 50% { border-radius: 18px; } }
+      @keyframes pre-morph-b { 0%, 92%, 100% { border-radius: 18px; } 42%, 50% { border-radius: 12px; } }
+      /* If the bundle never arrives, don't trap anyone behind it. */
+      @keyframes pre-bail { to { opacity: 0; visibility: hidden; } }
+      @media (prefers-reduced-motion: reduce) { #pre .pre-mark, #pre .pre-mark i, #pre .pre-word span { animation: none !important; } }
+    </style>
   </head>
   <body>
+    <div id="pre" aria-hidden="true">
+      <div class="pre-mark"><i></i><i></i><i></i><i></i></div>
+      <div class="pre-word"><span style="--i:0">T</span><span style="--i:1">i</span><span style="--i:2">l</span><span style="--i:3">l</span><span style="--i:4">e</span><span style="--i:5">r</span><span style="--i:6">y</span></div>
+    </div>
     <div id="root"></div>
     <script type="module" src="./src/main.tsx"></script>
   </body>

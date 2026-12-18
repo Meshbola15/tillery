@@ -8,6 +8,7 @@ import { customerByNameCity, customerOfOrder } from '../data/people'
 import { customerHref, productHrefFor } from '../lib/links'
 import { hhmm, initials, money2, tint } from '../lib/format'
 import './Orders.css'
+import { useFlipRows } from '../lib/interact'
 import { scrollToEl } from '../lib/motion'
 
 const PER_PAGE = 10
@@ -116,6 +117,8 @@ export default function Orders() {
   const pageCount = Math.max(1, Math.ceil(list.length / PER_PAGE))
   const page = Math.min(pageRaw, pageCount - 1)
   const rows = list.slice(page * PER_PAGE, page * PER_PAGE + PER_PAGE)
+  const rowsRef = useRef<HTMLTableSectionElement>(null)
+  useFlipRows(rowsRef, rows.map((o) => o[0]).join(), !!q)
 
   // detail
   const so = O.filter((o) => o[0] === selId)[0] || O[0]
@@ -206,7 +209,7 @@ export default function Orders() {
             <span aria-hidden="true">/</span>
             <span>Orders</span>
           </div>
-          <h1 style={{ margin: '8px 0 0', fontSize: 52, fontWeight: 400, letterSpacing: '-0.035em', lineHeight: 1.05 }}>Orders</h1>
+          <h1 style={{ margin: '8px 0 0', fontSize: 52, fontWeight: 400, letterSpacing: '-0.035em', lineHeight: 1.05 }}><span className="rw"><span>Orders</span></span></h1>
           <p style={{ margin: '8px 0 0', fontSize: 16, color: 'var(--c-3d3d3d)' }}>Sunday 13 December · next pick wave 15:00, courier collects at 17:00<span className="upd" role="status"> · {live.updated}</span></p>
         </div>
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 10 }}>
@@ -334,7 +337,7 @@ export default function Orders() {
                 <th scope="col" style={{ width: '9%', textAlign: 'right' }}>Action</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody ref={rowsRef}>
               {rows.map((o) => {
                 const s = stOf(o)
                 const stt = statusOf(o)
@@ -342,7 +345,7 @@ export default function Orders() {
                 const li = listIndexOf(o)
                 const on = o[0] === selId
                 return (
-                  <tr key={o[0]} className={(on ? 'on' : '') + (isFreshOrder(o[0]) ? ' fresh' : '')}>
+                  <tr key={o[0]} data-id={o[0]} className={(on ? 'on' : '') + (isFreshOrder(o[0]) ? ' fresh' : '')}>
                     <td><button className="idb tnum" onClick={() => pick(o[0])} aria-label={'Show order #' + o[0]} aria-pressed={on}>{'#' + o[0]}</button></td>
                     <td className="tnum" style={{ color: 'var(--c-3d3d3d)' }}>{placedLabel(o)}</td>
                     <td>

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { Link } from 'react-router'
 import { PageShell } from '../components/PageShell'
+import { Roll } from '../components/Roll'
 import { useToast } from '../components/useToast'
 import { comma, kfmt, signed } from '../lib/format'
 import { M, PROJ, SAVED, WHY } from '../data/pages/reports'
@@ -131,7 +132,7 @@ export default function Reports() {
             <span aria-hidden="true">/</span>
             <span>Reports</span>
           </div>
-          <h1 style={{ margin: '8px 0 0', fontSize: 52, fontWeight: 400, letterSpacing: '-0.035em', lineHeight: 1.05 }}>Reports</h1>
+          <h1 style={{ margin: '8px 0 0', fontSize: 52, fontWeight: 400, letterSpacing: '-0.035em', lineHeight: 1.05 }}><span className="rw"><span>Reports</span></span></h1>
           <p style={{ margin: '8px 0 0', fontSize: 16, color: 'var(--c-3d3d3d)' }}>July – December 2026 · December covers the 1st to the 12th, today is not closed yet</p>
         </div>
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 10 }}>
@@ -212,12 +213,12 @@ export default function Reports() {
           </div>
         </div>
         <div className="facts" style={{ marginTop: 22 }}>
-          <div className="fact"><span className="flab">Month</span><span className="fval">{mo.name}</span></div>
-          <div className="fact"><span className="flab">Net sales</span><span className="fval">{mo.net}</span></div>
-          <div className="fact"><span className="flab">vs last year</span><span className="fval" style={{ color: mo.yoyColor }}>{mo.yoy}</span></div>
-          <div className="fact"><span className="flab">Orders</span><span className="fval">{mo.orders}</span></div>
-          <div className="fact"><span className="flab">Gross margin</span><span className="fval">{mo.gm}</span></div>
-          <div className="fact"><span className="flab">Contribution</span><span className="fval">{mo.contrib}</span></div>
+          <div className="fact"><span className="flab">Month</span><span className="fval"><Roll value={mo.name} /></span></div>
+          <div className="fact"><span className="flab">Net sales</span><span className="fval"><Roll value={mo.net} /></span></div>
+          <div className="fact"><span className="flab">vs last year</span><span className="fval" style={{ color: mo.yoyColor }}><Roll value={mo.yoy} /></span></div>
+          <div className="fact"><span className="flab">Orders</span><span className="fval"><Roll value={mo.orders} /></span></div>
+          <div className="fact"><span className="flab">Gross margin</span><span className="fval"><Roll value={mo.gm} /></span></div>
+          <div className="fact"><span className="flab">Contribution</span><span className="fval"><Roll value={mo.contrib} /></span></div>
         </div>
         <p className="why"><b>Why:</b> {mo.why}</p>
       </section>
