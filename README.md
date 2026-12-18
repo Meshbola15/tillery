@@ -28,6 +28,12 @@ pnpm preview    # serve the built site locally
 
 Upload the contents of `client/dist/` to any static host: Netlify, Vercel, Cloudflare Pages, GitHub Pages, S3, or a plain nginx/Apache folder.
 
+### Render
+
+`render.yaml` describes the site, so there is nothing to fill in: in the Render Dashboard choose **New › Blueprint**, pick this repository and apply. Every push to `main` that touches `client/` redeploys it.
+
+### Any host
+
 The build works without any host configuration:
 
 - **Relative asset paths** (`base: './'` in `vite.config.ts`). The site works at the domain root or in a sub-folder such as `username.github.io/tillery/`.
