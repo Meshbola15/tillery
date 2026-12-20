@@ -173,6 +173,7 @@
   .detail-in .why { animation-delay: 80ms; }
   [data-rv-in] .settle { display: inline-block; animation: mk-settle 520ms var(--ease-out) backwards; animation-delay: calc(240ms + var(--ri, 0) * 35ms); }
   [data-rv-in] .sub2.settle { display: block; }
+  [data-rv-in] .chip.settle { display: inline-flex; }
 }
 @media (prefers-reduced-motion: reduce) {
   .pg-marketing {

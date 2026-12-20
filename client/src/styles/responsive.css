@@ -1,0 +1,223 @@
+/* Small-screen layer shared by every page.
+   Page styles are scoped (.pg-x .card) and load later, so selectors here double
+   a class to win. !important is only used against inline styles.
+
+   Tables pick one of three behaviours with a class next to .t:
+     stk  rows restack into compact blocks when their card is narrow. Cells say
+          where they go with data-m, and data-l adds a small label above:
+            a  top left      z  top right
+            s  second left   e  second right
+            w  top left, wider (next to a short z)
+            h  half          hr half, right aligned
+            f  full width    x  hidden (shown elsewhere on the page)
+            (none) a third
+     pin  keeps its columns and scrolls, with the first column held in place
+     fit  few columns, so it just squeezes to fit */
+
+@property --edge { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@keyframes edge-fade { 0%, 90% { --edge: 32px; } 100% { --edge: 0px; } }
+@keyframes row-fresh { from { background-color: var(--accent-wash-2); } }
+
+.app-page { min-height: 100dvh; }
+html { -webkit-tap-highlight-color: transparent; }
+button, a, [role="button"] { touch-action: manipulation; }
+/* Page titles use .rw for their word masks, which swallowed this space */
+.app-page .ruler .rw { margin-left: 0.25em; }
+
+/* ── Tables ─────────────────────────────────────────────────────────── */
+.app-page .scroll:has(> table.t) { container: tbl / inline-size; }
+
+@container tbl (max-width: 760px) {
+  .app-page.app-page table.stk { display: block; min-width: 0 !important; }
+  .app-page.app-page table.stk :is(tbody, tfoot) { display: block; }
+
+  /* Only the sortable headings stay, as a row of sort buttons */
+  .app-page.app-page table.stk thead { display: none; }
+  .app-page.app-page table.stk thead:has(button) { display: block; }
+  .app-page.app-page table.stk thead tr { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; padding: 4px; border-bottom: 1px solid var(--c-ececec); }
+  .app-page.app-page table.stk thead tr::before { content: 'Sort by'; font-size: 13.5px; color: var(--c-6b6b6b); }
+  .app-page.app-page table.stk th { display: none; width: auto !important; height: 36px; padding: 0 !important; border: 0; }
+  .app-page.app-page table.stk th:has(button) { display: flex; align-items: center; }
+
+  .app-page.app-page table.stk tbody tr {
+    display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); align-items: center;
+    gap: 10px 12px; padding: 14px 4px; border-bottom: 1px solid var(--c-ececec);
+  }
+  .app-page.app-page table.stk tbody tr:last-child { border-bottom: 0; }
+  .app-page.app-page.app-page table.stk tbody tr td {
+    display: block; grid-column: span 2; width: auto; height: auto; min-width: 0;
+    padding: 0 !important; border: 0; background: transparent; animation: none; text-align: left !important;
+    white-space: normal; overflow-wrap: anywhere;
+  }
+  .app-page.app-page table.stk tbody td[data-l] { align-self: start; }
+  .app-page.app-page table.stk tbody .sub2 { white-space: normal; }
+  .app-page.app-page table.stk tbody td[data-l]::before {
+    content: attr(data-l); display: block; margin-bottom: 2px;
+    font-size: 12.5px; font-weight: 400; line-height: 1.3; letter-spacing: normal; color: var(--c-6b6b6b);
+  }
+  .app-page.app-page.app-page table.stk tbody tr td[data-m='a'] { grid-area: 1 / 1 / auto / span 4; }
+  .app-page.app-page.app-page table.stk tbody tr td[data-m='w'] { grid-area: 1 / 1 / auto / span 5; }
+  .app-page.app-page.app-page table.stk tbody tr td[data-m='z'] { grid-area: 1 / 5 / auto / -1; justify-self: end; overflow: visible; text-align: right !important; }
+  .app-page.app-page.app-page table.stk tbody tr td[data-m='s'] { grid-area: 2 / 1 / auto / span 4; }
+  .app-page.app-page.app-page table.stk tbody tr td[data-m='e'] { grid-area: 2 / 5 / auto / -1; text-align: right !important; }
+  .app-page.app-page.app-page table.stk tbody tr td[data-m='h'] { grid-column: span 3; }
+  .app-page.app-page.app-page table.stk tbody tr td[data-m='hr'] { grid-column: 4 / -1; text-align: right !important; }
+  .app-page.app-page.app-page table.stk tbody tr td[data-m='f'] { grid-column: 1 / -1; white-space: normal !important; }
+  .app-page.app-page.app-page table.stk tbody tr td:is([data-m='x'], :empty) { display: none; }
+
+  /* Highlights move from the cells to the whole row */
+  .app-page.app-page table.stk tbody tr:is(.on, .picked) { background: var(--accent-wash); border-radius: 14px; border-bottom-color: transparent; }
+  .app-page.app-page table.stk tbody tr.leaving { background: var(--ok-wash); }
+  .app-page.app-page table.stk tbody tr.fresh { animation: row-fresh 5s ease-out; }
+
+  /* Totals: label on the left, amount on the right */
+  .app-page.app-page table.stk tfoot tr { display: flex; justify-content: space-between; padding: 8px 4px; }
+  .app-page.app-page table.stk tfoot tr:first-child { border-top: 1px solid var(--c-ececec); }
+  .app-page.app-page.app-page table.stk tfoot tr td { display: none; height: auto; padding: 0; border: 0; }
+  .app-page.app-page.app-page table.stk tfoot tr td:is(:first-child, :last-child) { display: block; }
+
+  .app-page.app-page table.pin { min-width: 720px !important; }
+  .app-page.app-page table.pin.pl { min-width: 900px !important; }
+  .app-page.app-page table.pin :is(td, th):first-child {
+    position: sticky; left: 0; z-index: 1; width: 150px !important;
+    background: var(--c-ffffff); box-shadow: 1px 0 0 var(--c-ececec);
+  }
+  .app-page.app-page table.pin.pl :is(td, th):first-child { width: 168px !important; }
+  .app-page.app-page table.pin tbody tr.on td:first-child { background: linear-gradient(var(--accent-wash), var(--accent-wash)), var(--c-ffffff); }
+}
+
+/* Tablets: the same roles on twelve columns, so a row is two or three lines */
+@container tbl (min-width: 560px) and (max-width: 760px) {
+  .app-page.app-page table.stk tbody tr { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .app-page.app-page.app-page table.stk tbody tr td:is([data-m='a'], [data-m='w']) { grid-area: 1 / 1 / auto / span 9; }
+  .app-page.app-page.app-page table.stk tbody tr td[data-m='z'] { grid-area: 1 / 10 / auto / -1; }
+  .app-page.app-page.app-page table.stk tbody tr td[data-m='s'] { grid-area: 2 / 1 / auto / span 9; }
+  .app-page.app-page.app-page table.stk tbody tr td[data-m='e'] { grid-area: 2 / 10 / auto / -1; }
+  .app-page.app-page.app-page table.stk tbody tr td[data-m='hr'] { grid-column: 10 / -1; }
+  .app-page.app-page.app-page table.stk tbody tr td[data-m='f'] { grid-column: span 6; }
+}
+
+@container tbl (max-width: 460px) {
+  .app-page.app-page table.fit { min-width: 0 !important; }
+  .app-page.app-page table.fit:not(.nt) { table-layout: auto; }
+  .app-page.app-page table.fit :is(td, th) { padding: 0 4px !important; }
+  .app-page.app-page table.fit :is(td, th):not(:first-child) { padding-left: 10px !important; }
+  .app-page.app-page table.fit .share { display: none; }
+  .app-page.app-page table.nt col:not(:first-child) { width: 60px !important; }
+}
+
+@container tbl (max-width: 300px) {
+  .app-page.app-page.app-page table.stk tbody tr td:not([data-m]) { grid-column: span 3; }
+  .app-page.app-page table.fit :is(td, th) { font-size: 13.5px; }
+  .app-page.app-page table.fit :is(td, th):not(:first-child) { padding-left: 6px !important; }
+  .app-page.app-page table.fit :is(th, .lk) { white-space: normal; text-align: left; }
+}
+
+/* ── Anything that scrolls sideways fades at the edge until its end ──── */
+@media (max-width: 1100px) {
+  @supports (animation-timeline: scroll()) {
+    .app-page.app-page :is(.scroll, .segl) {
+      mask-image: linear-gradient(to right, #000 calc(100% - var(--edge)), transparent);
+      animation: edge-fade linear both;
+      animation-timeline: scroll(self inline);
+    }
+  }
+  .app-page.app-page .segl { scrollbar-width: none; }
+  .app-page.app-page .segl .segb { flex: none; }
+  .app-page.app-page :is(.scroll, .segl) { overscroll-behavior-x: contain; }
+
+  .app-page.app-page .app-wrap {
+    --wrap-x: max(clamp(14px, 3.5vw, 40px), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+    padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* Fact grids wrap on tablets and phones: draw every divider, whatever the count */
+  .app-page.app-page .facts.facts { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+  .app-page.app-page .facts.facts > .fact { margin: -1px 0 0 -1px; border: solid var(--c-ececec); border-width: 1px 0 0 1px; }
+  .app-page.app-page .facts .fval { font-size: 15px; letter-spacing: -0.015em; white-space: normal; }
+  .app-page.app-page.app-page .tile-n { white-space: normal; }
+}
+
+/* ── Phones ─────────────────────────────────────────────────────────── */
+@media (max-width: 720px) {
+  .app-page .wide-only { display: none; }
+
+  .app-page.app-page .hdr-store { padding: 0 14px 0 5px; }
+  .app-page.app-page .app-hdr .hdr-menu { max-width: calc(100vw - 28px); }
+
+  .app-page.app-page .facts.facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .app-page.app-page .facts.facts > .fact { padding: 12px 10px 12px 14px; }
+  .app-page.app-page .facts.facts > .fact:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .app-page.app-page .facts .flab { white-space: normal; }
+
+  /* Create order fills the screen, as Add product does */
+  .co-modal.co-modal .ov { padding: 0; align-items: stretch; }
+  .co-modal.co-modal .modal { width: 100%; min-height: 100%; border-radius: 0; box-shadow: none; }
+
+  /* Category bars: name and figures on one line, the bar under them */
+  .app-page .cats { min-width: 0 !important; }
+  .app-page :is(.catrow, .catkey) { grid-template-columns: minmax(0, 1fr) 54px 38px 48px !important; gap: 8px !important; }
+  .app-page .catrow { height: auto !important; padding: 12px 14px !important; }
+  .app-page .catrow > :first-child { white-space: normal !important; text-align: left; }
+  .app-page .catrow > :nth-child(2) { grid-area: 2 / 1 / auto / -1; height: 8px !important; }
+  .app-page .catrow .catbar { height: 8px !important; }
+  .app-page .catkey > :nth-child(2) { display: none; }
+
+  .app-page .tb-x { font-size: 11.5px !important; line-height: 1.2; white-space: normal !important; }
+  .app-page .funnel { min-width: 0 !important; }
+  .app-page .fn-row { grid-template-columns: 104px minmax(0, 1fr) 62px !important; gap: 10px !important; }
+  .app-page .fn-row .fn-bar { min-width: 44px; padding: 0 8px !important; }
+  .app-page .fn-drop { padding-left: 114px !important; }
+
+  .app-page.app-page .demo-toast, .app-page.app-page .toast { max-width: calc(100vw - 28px); bottom: calc(20px + env(safe-area-inset-bottom, 0px)); }
+}
+
+@media (max-width: 480px) {
+  /* Room for the whole store name: drop the avatar that repeats it */
+  .app-page.app-page .hdr-store { justify-content: center; padding: 0 12px; }
+  .app-page.app-page .hdr-store .av { display: none; }
+  .app-page.app-page .hdr-store-text { flex: 0 1 auto; }
+
+  /* Key figures two across, so the page's real content is not a long scroll away */
+  .app-page.app-page :is(.kgrid, .kpis) { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; }
+  .app-page.app-page :is(.kgrid, .kpis) > .card { gap: 14px !important; padding: 16px 14px !important; justify-content: space-between; border-radius: 22px; }
+  .app-page.app-page :is(.kgrid, .kpis) > .card > div:first-child { flex-wrap: wrap; gap: 8px !important; }
+  .app-page.app-page :is(.kgrid, .kpis) > .card > div:first-child > span { font-size: 15px !important; white-space: normal !important; }
+  .app-page.app-page :is(.kgrid, .kpis) > .card > div:first-child > span:nth-last-child(2) { flex-basis: 100%; }
+  .app-page.app-page :is(.kgrid, .kpis) > .card > div:first-child > span:last-child { margin-left: 0 !important; font-size: 12.5px !important; white-space: nowrap !important; }
+  .app-page.app-page :is(.kgrid, .kpis) :is(.ico, .wave) { display: none; }
+  .app-page.app-page :is(.kgrid, .kpis) .big { font-size: 32px; }
+  .app-page.app-page :is(.kgrid, .kpis) .big + *, .app-page.app-page :is(.kgrid, .kpis) .card > div:last-child > div:last-child { white-space: normal !important; }
+}
+
+@media (max-width: 363px) {
+  /* The gauge is drawn at a fixed 300px */
+  .app-page .gauge { zoom: 0.78; }
+  .app-page .target-card > div:first-child { flex-wrap: wrap; }
+  .app-page.app-page .dfacts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .app-page.app-page .dfact { padding: 12px 4px 12px 10px; }
+  .app-page .xrow { font-size: 11px; }
+  .app-page .xrow > span { white-space: normal !important; }
+}
+
+@media (max-width: 350px) {
+  .app-page .hdr-left { gap: 8px; }
+  .app-page.app-page .hdr-store-name { font-size: 13.5px; }
+  .app-page.app-page .hdr-store { padding: 0 8px; }
+  .app-page.app-page .facts.facts { grid-template-columns: minmax(0, 1fr); }
+  .app-page.app-page .facts.facts > .fact { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; grid-column: auto !important; }
+  .app-page.app-page .facts .fval { margin: 0; text-align: right; }
+}
+
+/* ── Login ──────────────────────────────────────────────────────────── */
+.pg-login .lg-page { min-height: 100dvh; }
+.pg-login .lg-mark { flex: none; }
+.pg-login :is(.lg-top, .lg-aside > div:first-child) { flex-wrap: wrap; row-gap: 8px; }
+
+/* ── Fingers: bigger targets, and inputs iOS won't zoom into ─────────── */
+@media (pointer: coarse) {
+  .app-page.app-page .btn { min-height: 40px; }
+  .app-page.app-page .segl .segb { height: 40px; }
+  .app-page.app-page :is(.idb, .lnk, .lk, .thb) { padding-block: 10px; margin-block: -10px; }
+  :is(.app-page, .pg-login, .co-modal):is(.app-page, .pg-login, .co-modal) :is(input, select, textarea) { font-size: 16px; }
+}

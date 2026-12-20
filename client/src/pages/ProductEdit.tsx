@@ -359,18 +359,18 @@ function Editor({ seed }: { seed: Seed }) {
           <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
             <div className="dhead"><div><h2 className="ctitle">Colourways</h2><p className="csub">Each colourway has its own SKU and stock.</p></div></div>
             <div className="scroll">
-              <table className="t sm" style={{ minWidth: 560 }}>
+              <table className="t sm stk" style={{ minWidth: 560 }}>
                 <thead><tr><th scope="col" style={{ width: '26%' }}>Colourway</th><th scope="col" style={{ width: '16%', textAlign: 'right' }}>Price</th><th scope="col" style={{ width: '24%', paddingLeft: 24 }}>SKU</th><th scope="col" style={{ width: '14%', textAlign: 'right' }}>In stock</th><th scope="col" style={{ width: '20%', paddingLeft: 24 }}>Status</th></tr></thead>
                 <tbody>
                   {vars.map((v, i) => {
                     const me = v[4] === 'This one'
                     return (
                       <tr key={i} className="stg" style={{ '--i': i } as CSSProperties}>
-                        <td>{(() => { const vp = productBySku(v[2]); return vp && !me ? <Link to={productEditHref(vp.slug)} style={linkStyle}>{v[0]}</Link> : v[0] })()}</td>
-                        <td className="tnum" style={{ textAlign: 'right' }}>{money2(me && priceOk ? price! : v[1])}</td>
-                        <td className="tnum" style={{ paddingLeft: 24, color: 'var(--c-3d3d3d)' }}>{me ? f.sku : v[2]}</td>
-                        <td className="tnum" style={{ textAlign: 'right' }}>{me ? stock : v[3]}</td>
-                        <td style={{ paddingLeft: 24 }}><span className={me ? 'tagy' : v[4] === 'Active' ? 'chip c-gr' : 'chip c-g'}>{v[4]}</span></td>
+                        <td data-m="a">{(() => { const vp = productBySku(v[2]); return vp && !me ? <Link to={productEditHref(vp.slug)} style={linkStyle}>{v[0]}</Link> : v[0] })()}</td>
+                        <td data-l="Price" className="tnum" style={{ textAlign: 'right' }}>{money2(me && priceOk ? price! : v[1])}</td>
+                        <td data-l="SKU" className="tnum" style={{ paddingLeft: 24, color: 'var(--c-3d3d3d)' }}>{me ? f.sku : v[2]}</td>
+                        <td data-l="In stock" className="tnum" style={{ textAlign: 'right' }}>{me ? stock : v[3]}</td>
+                        <td data-m="z" style={{ paddingLeft: 24 }}><span className={me ? 'tagy' : v[4] === 'Active' ? 'chip c-gr' : 'chip c-g'}>{v[4]}</span></td>
                       </tr>
                     )
                   })}
@@ -389,16 +389,16 @@ function Editor({ seed }: { seed: Seed }) {
             {recent.length === 0
               ? <span className="hint">No orders include this product yet.</span>
               : <div className="scroll">
-                <table className="t sm" style={{ minWidth: 520 }}>
+                <table className="t sm stk" style={{ minWidth: 520 }}>
                   <thead><tr><th scope="col" style={{ width: '18%' }}>Order</th><th scope="col" style={{ width: '32%' }}>Customer</th><th scope="col" style={{ width: '20%' }}>Placed</th><th scope="col" style={{ width: '10%', textAlign: 'right' }}>Qty</th><th scope="col" style={{ width: '20%', textAlign: 'right' }}>Order total</th></tr></thead>
                   <tbody>
                     {recent.map((r) => (
                       <tr key={r.id}>
-                        <td className="tnum"><Link to={orderHref(r.id)} style={linkStyle}>{r.id}</Link></td>
-                        <td>{r.cust ? (r.cust.ix !== undefined ? <Link to={customerHref(r.cust.ix)} style={linkStyle}>{r.cust.name}</Link> : r.cust.name) : '—'}</td>
-                        <td className="tnum" style={{ color: 'var(--c-3d3d3d)' }}>{r.when}</td>
-                        <td className="tnum" style={{ textAlign: 'right' }}>{r.qty}</td>
-                        <td className="tnum" style={{ textAlign: 'right' }}>{money2(r.total)}</td>
+                        <td data-m="a" className="tnum"><Link to={orderHref(r.id)} style={linkStyle}>{r.id}</Link></td>
+                        <td data-m="s">{r.cust ? (r.cust.ix !== undefined ? <Link to={customerHref(r.cust.ix)} style={linkStyle}>{r.cust.name}</Link> : r.cust.name) : '—'}</td>
+                        <td data-m="e" className="tnum" style={{ color: 'var(--c-3d3d3d)' }}>{r.when}</td>
+                        <td data-l="Qty" className="tnum" style={{ textAlign: 'right' }}>{r.qty}</td>
+                        <td data-m="z" className="tnum" style={{ textAlign: 'right' }}>{money2(r.total)}</td>
                       </tr>
                     ))}
                   </tbody>

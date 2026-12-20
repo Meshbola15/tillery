@@ -226,7 +226,7 @@ export default function Products() {
           <button className="btn" onClick={() => { setCat(null); setPage(0) }} disabled={!cat}>Show all categories</button>
         </div>
         <div className="scroll" style={{ marginTop: 18 }}>
-          <div style={{ minWidth: 640 }}>
+          <div className="cats" style={{ minWidth: 640 }}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }} role="group" aria-label="Categories" onPointerLeave={() => setHoverCat(null)}>
               {catStats.map((c, ci) => {
                 const on = cat === c.name
@@ -241,7 +241,7 @@ export default function Products() {
                 )
               })}
             </div>
-            <div style={{ display: 'grid', gridTemplateColumns: '170px minmax(0, 1fr) 90px 70px 90px', gap: 18, padding: '6px 14px 0', fontSize: 12.5, color: 'var(--c-6b6b6b)' }} aria-hidden="true"><span></span><span></span><span style={{ textAlign: 'right' }}>Net sales</span><span style={{ textAlign: 'right' }}>Share</span><span style={{ textAlign: 'right' }}>Margin</span></div>
+            <div className="catkey" style={{ display: 'grid', gridTemplateColumns: '170px minmax(0, 1fr) 90px 70px 90px', gap: 18, padding: '6px 14px 0', fontSize: 12.5, color: 'var(--c-6b6b6b)' }} aria-hidden="true"><span></span><span></span><span style={{ textAlign: 'right' }}>Net sales</span><span style={{ textAlign: 'right' }}>Share</span><span style={{ textAlign: 'right' }}>Margin</span></div>
           </div>
         </div>
         <div className="facts" style={{ marginTop: 18 }}>
@@ -314,7 +314,7 @@ export default function Products() {
           <div className="empty"><span style={{ fontSize: 16 }}>No products match</span><span style={{ fontSize: 14.5, color: 'var(--c-6b6b6b)' }}>Try a shorter name or a SKU such as WT-MOSS-01.</span></div>
         )}
         {view === 'list' && <div className="scroll" style={{ marginTop: 14 }}>
-          <table className="t" style={{ minWidth: 1080 }}>
+          <table className="t stk" style={{ minWidth: 1080 }}>
             <thead>
               <tr>
                 <th scope="col" style={{ width: '25%' }}>Product</th>
@@ -338,7 +338,7 @@ export default function Products() {
                 const c = coverInfo(p)
                 return (
                   <tr key={p[0]} data-id={p[0]} className={on ? 'on' : ''}>
-                    <td data-peek={peekOf(p)}>
+                    <td data-m="a" data-peek={peekOf(p)}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0 }}>
                         <ProductThumb sku={p[0]} name={p[1]} size={38} radius={12} />
                         <span style={{ minWidth: 0, lineHeight: 1.25 }}>
@@ -347,14 +347,14 @@ export default function Products() {
                         </span>
                       </div>
                     </td>
-                    <td className="tnum" style={{ textAlign: 'right' }}>{'$' + p[3]}</td>
-                    <td className="tnum" style={{ textAlign: 'right' }}>{comma(p[5])}</td>
-                    <td className="tnum" style={{ textAlign: 'right' }}>{p[6] ? '$' + comma(p[6]) : '—'}</td>
-                    <td className="tnum" style={{ textAlign: 'right' }}>{((1 - p[4] / p[3]) * 100).toFixed(0) + '%'}</td>
-                    <td className="tnum" style={{ textAlign: 'right' }}>{comma(p[8])}</td>
-                    <td className="tnum" style={{ textAlign: 'right' }}>{p[5] ? p[10].toFixed(1) + '%' : '—'}</td>
-                    <td style={{ paddingLeft: 24 }}><span className={c[1] || 'tnum'}>{c[0]}</span></td>
-                    <td style={{ paddingLeft: 20 }}>
+                    <td data-l="Price" className="tnum" style={{ textAlign: 'right' }}>{'$' + p[3]}</td>
+                    <td data-l="Units" className="tnum" style={{ textAlign: 'right' }}>{comma(p[5])}</td>
+                    <td data-l="Net sales" className="tnum" style={{ textAlign: 'right' }}>{p[6] ? '$' + comma(p[6]) : '—'}</td>
+                    <td data-l="Margin" className="tnum" style={{ textAlign: 'right' }}>{((1 - p[4] / p[3]) * 100).toFixed(0) + '%'}</td>
+                    <td data-l="In stock" className="tnum" style={{ textAlign: 'right' }}>{comma(p[8])}</td>
+                    <td data-l="Returns" className="tnum" style={{ textAlign: 'right' }}>{p[5] ? p[10].toFixed(1) + '%' : '—'}</td>
+                    <td data-m="z" style={{ paddingLeft: 24 }}><span className={c[1] || 'tnum'}>{c[0]}</span></td>
+                    <td data-m="f" style={{ paddingLeft: 20 }}>
                       <div className="spark" style={{ '--i': ri } as CSSProperties} role="img" aria-label={comma(p[5]) + ' units over 30 days'}>
                         {p[11].map((u, i) => <span key={i} className={i === p[11].length - 1 ? 'l' : ''} style={{ height: ((u / m) * 100).toFixed(0) + '%' }}></span>)}
                       </div>

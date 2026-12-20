@@ -206,7 +206,7 @@ export default function Reports() {
               {bars.map((b) => (
                 <span key={b.m} style={{ flex: 1, minWidth: 0, textAlign: 'center', fontSize: 13, color: b.xc, fontWeight: b.xw }}>
                   {b.m}
-                  <span className="sub2 tnum" style={{ fontWeight: 400, whiteSpace: 'nowrap' }}>{b.yoy}</span>
+                  <span className="sub2 tnum" style={{ fontWeight: 400, whiteSpace: 'nowrap' }}>{b.yoy.split(' ')[0]}<span className="wide-only"> {b.yoy.split(' ').slice(1).join(' ')}</span></span>
                 </span>
               ))}
             </div>
@@ -232,7 +232,7 @@ export default function Reports() {
           <button className="btn" onClick={exportCsv}>Export as CSV</button>
         </div>
         <div className="scroll" style={{ marginTop: 14 }}>
-          <table className="t sm pl" style={{ minWidth: 1060 }}>
+          <table className="t sm pl pin" style={{ minWidth: 1060 }}>
             <thead>
               <tr>
                 <th scope="col" style={{ width: '19%' }}>Line</th>
@@ -261,7 +261,7 @@ export default function Reports() {
           <p className="csub">Reports that run on a schedule and go to the people listed.</p>
         </div>
         <div className="scroll" style={{ marginTop: 14 }}>
-          <table className="t" style={{ minWidth: 980 }}>
+          <table className="t stk" style={{ minWidth: 980 }}>
             <thead>
               <tr>
                 <th scope="col" style={{ width: '31%' }}>Report</th>
@@ -278,12 +278,12 @@ export default function Reports() {
                 const busy = !!running[i]
                 return (
                   <tr key={r[0]}>
-                    <td><span style={{ display: 'block' }}>{r[0]}</span><span className="sub2">{r[1]}</span></td>
-                    <td style={{ color: 'var(--c-3d3d3d)' }}>{r[2]}</td>
-                    <td style={{ color: 'var(--c-3d3d3d)' }}>{r[3]}</td>
-                    <td className="tnum" style={{ color: 'var(--c-3d3d3d)' }}>{didRun ? 'Today, ' + ran[i] : r[4]}</td>
-                    <td><span className="chip c-g">{r[5]}</span></td>
-                    <td style={{ textAlign: 'right' }}>
+                    <td data-m="f"><span style={{ display: 'block' }}>{r[0]}</span><span className="sub2">{r[1]}</span></td>
+                    <td data-m="h" data-l="Runs" style={{ color: 'var(--c-3d3d3d)' }}>{r[2]}</td>
+                    <td data-m="h" data-l="Sent to" style={{ color: 'var(--c-3d3d3d)' }}>{r[3]}</td>
+                    <td data-m="h" data-l="Last run" className="tnum" style={{ color: 'var(--c-3d3d3d)' }}>{didRun ? 'Today, ' + ran[i] : r[4]}</td>
+                    <td data-m="h" data-l="Format"><span className="chip c-g">{r[5]}</span></td>
+                    <td data-m="f" style={{ textAlign: 'right' }}>
                       {didRun ? (
                         <span key="done" className="chip c-gr xfade">Sent just now · {ran[i]}</span>
                       ) : busy ? (

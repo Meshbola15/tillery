@@ -191,15 +191,15 @@ export default function Analytics() {
             {DEVS.map((o) => <button key={o[0]} className={dev === o[0] ? 'segb on' : 'segb'} onClick={() => setDev(o[0])} aria-pressed={dev === o[0]}>{o[1]}</button>)}
           </div>
         </div>
-        <div className="scroll" style={{ marginTop: 22 }}><div style={{ minWidth: 640, display: 'flex', flexDirection: 'column', gap: 6 }}>
+        <div className="scroll" style={{ marginTop: 22 }}><div className="funnel" style={{ minWidth: 640, display: 'flex', flexDirection: 'column', gap: 6 }}>
           {funnel.map((f, fi) => (
             <div key={f.label} style={{ display: 'contents' }}>
-              <div style={{ display: 'grid', gridTemplateColumns: '190px minmax(0, 1fr) 110px', alignItems: 'center', gap: 18, minHeight: 52 }}>
+              <div className="fn-row" style={{ display: 'grid', gridTemplateColumns: '190px minmax(0, 1fr) 110px', alignItems: 'center', gap: 18, minHeight: 52 }}>
                 <span style={{ lineHeight: 1.3 }}><span style={{ display: 'block', fontSize: 15.5 }}>{f.label}</span><span className="hint">{f.sub}</span></span>
                 <span style={{ height: 40, display: 'flex', alignItems: 'center' }}><span className="tnum fn-bar" style={{ '--i': fi, height: 40, width: f.w, borderRadius: 14, background: f.bg, display: 'flex', alignItems: 'center', padding: '0 14px', color: f.fg, fontSize: 14, whiteSpace: 'nowrap' } as CSSProperties}>{f.pct}</span></span>
                 <span className="tnum" style={{ textAlign: 'right', fontSize: 16 }}>{f.n}</span>
               </div>
-              {f.hasDrop && <div style={{ paddingLeft: 208, margin: '-2px 0 2px' }}><span key={dev + f.drop} className={f.dropCls + ' xfade'}>{f.drop}</span></div>}
+              {f.hasDrop && <div className="fn-drop" style={{ paddingLeft: 208, margin: '-2px 0 2px' }}><span key={dev + f.drop} className={f.dropCls + ' xfade'}>{f.drop}</span></div>}
             </div>
           ))}
         </div></div>
@@ -229,7 +229,7 @@ export default function Analytics() {
           <span className="tip tt" style={sv({ '--p': parseFloat(tbars[b].tipTop), '--k': b, '--n': tbars.length })}>{tbars[b].tip}</span>
         </div>
         <div style={{ display: 'flex', gap: 12, marginTop: 10 }} aria-hidden="true">
-          {tbars.map((x) => <span key={x.label} style={{ flex: 1, minWidth: 0, textAlign: 'center', fontSize: 13, color: x.xc, whiteSpace: 'nowrap' }}>{x.label}</span>)}
+          {tbars.map((x) => <span key={x.label} className="tb-x" style={{ flex: 1, minWidth: 0, textAlign: 'center', fontSize: 13, color: x.xc, whiteSpace: 'nowrap' }}>{x.label}</span>)}
         </div>
         <div style={{ display: 'flex', gap: 12, marginTop: 4 }} aria-hidden="true">
           {TBANDS.map((t) => <span key={t.label} style={{ flex: t.n, borderTop: '1.5px solid var(--c-e3e3e3)', paddingTop: 6, textAlign: 'center', fontSize: 12.5, color: 'var(--c-6b6b6b)' }}>{t.label}</span>)}
@@ -271,7 +271,7 @@ export default function Analytics() {
           </div>
           <div style={{ flex: '1 1 440px', minWidth: 0 }}>
             <div className="scroll">
-              <table className="t sm" style={{ minWidth: 420 }}>
+              <table className="t sm fit" style={{ minWidth: 420 }}>
                 <thead><tr><th scope="col" style={{ width: '40%' }}>Top 10 states</th><th scope="col" style={{ width: '18%', textAlign: 'right' }}>Orders</th><th scope="col" style={{ width: '22%', textAlign: 'right' }}>Revenue</th><th scope="col" style={{ width: '20%', textAlign: 'right' }}>Delivery</th></tr></thead>
                 <tbody>
                   {top.map((r) => (
@@ -303,13 +303,13 @@ export default function Analytics() {
           <div className="fact"><span className="flab">Avg. order</span><span className="fval"><Roll value={bk.aov} /></span></div>
         </div>
         <div className="scroll" style={{ marginTop: 10 }}>
-          <table className="t" style={{ minWidth: 900 }}>
+          <table className="t stk" style={{ minWidth: 900 }}>
             <thead><tr><th scope="col" style={{ width: '30%' }}>Product</th><th scope="col" style={{ width: '12%', textAlign: 'right' }}>Orders with it</th><th scope="col" style={{ width: '24%', paddingLeft: 24 }}>Share of all orders</th><th scope="col" style={{ width: '10%', textAlign: 'right' }}>Avg. qty</th><th scope="col" style={{ width: '12%', textAlign: 'right' }}>New buyers</th><th scope="col" style={{ width: '12%', textAlign: 'right' }}>Net sales</th></tr></thead>
             <tbody>
               {buy.map((x, bi) => (
-                <tr key={x.name}><td><div className="pcell"><ProductThumb name={x.name} size={32} radius={10} /><div style={{ minWidth: 0 }}><span style={{ display: 'block' }}><PLink name={x.name} /></span><span className="sub2">{x.cat}</span></div></div></td><td className="tnum" style={{ textAlign: 'right' }}>{x.orders}</td>
-                  <td style={{ paddingLeft: 24 }}><div style={{ display: 'flex', alignItems: 'center', gap: 10 }}><span className="share"><span style={{ '--i': bi, width: x.w } as CSSProperties}></span></span><span className="tnum" style={{ width: 40, fontSize: 13.5, color: 'var(--c-3d3d3d)' }}>{x.share}</span></div></td>
-                  <td className="tnum" style={{ textAlign: 'right' }}>{x.q}</td><td className="tnum" style={{ textAlign: 'right' }}>{x.newp}</td><td className="tnum" style={{ textAlign: 'right' }}>{x.net}</td></tr>
+                <tr key={x.name}><td data-m="a"><div className="pcell"><ProductThumb name={x.name} size={32} radius={10} /><div style={{ minWidth: 0 }}><span style={{ display: 'block' }}><PLink name={x.name} /></span><span className="sub2">{x.cat}</span></div></div></td><td data-m="h" data-l="Orders with it" className="tnum" style={{ textAlign: 'right' }}>{x.orders}</td>
+                  <td data-m="h" data-l="Share" style={{ paddingLeft: 24 }}><div style={{ display: 'flex', alignItems: 'center', gap: 10 }}><span className="share"><span style={{ '--i': bi, width: x.w } as CSSProperties}></span></span><span className="tnum" style={{ width: 40, fontSize: 13.5, color: 'var(--c-3d3d3d)' }}>{x.share}</span></div></td>
+                  <td data-m="h" data-l="Avg. qty" className="tnum" style={{ textAlign: 'right' }}>{x.q}</td><td data-m="h" data-l="New buyers" className="tnum" style={{ textAlign: 'right' }}>{x.newp}</td><td data-m="z" className="tnum" style={{ textAlign: 'right' }}>{x.net}</td></tr>
               ))}
             </tbody>
           </table>
@@ -317,11 +317,11 @@ export default function Analytics() {
         <h3 style={{ margin: '26px 0 0', fontSize: 17, fontWeight: 500 }}>Bought together</h3>
         <p className="csub">Lift is how much more often the pair appears than chance would predict.</p>
         <div className="scroll" style={{ marginTop: 8 }}>
-          <table className="t sm" style={{ minWidth: 760 }}>
+          <table className="t sm stk" style={{ minWidth: 760 }}>
             <thead><tr><th scope="col" style={{ width: '58%' }}>Pair</th><th scope="col" style={{ width: '14%', textAlign: 'right' }}>Orders</th><th scope="col" style={{ width: '12%', textAlign: 'right' }}>Lift</th><th scope="col" style={{ width: '16%', textAlign: 'right' }}>Cross-sell</th></tr></thead>
             <tbody>
               {pairs.map((p) => (
-                <tr key={p.a + p.b}><td><div className="pcell"><span className="pair"><ProductThumb name={p.a} size={28} radius={9} /><ProductThumb name={p.b} size={28} radius={9} style={{ marginLeft: -10, boxShadow: '0 0 0 2px var(--surface)' }} /></span><span><PLink name={p.a} /> <span className="muted">+</span> <PLink name={p.b} /></span></div></td><td className="tnum" style={{ textAlign: 'right' }}>{p.n}</td><td className="tnum" style={{ textAlign: 'right' }}>{p.lift}</td><td style={{ textAlign: 'right' }}><span className={p.cls}>{p.status}</span></td></tr>
+                <tr key={p.a + p.b}><td data-m="f"><div className="pcell"><span className="pair"><ProductThumb name={p.a} size={28} radius={9} /><ProductThumb name={p.b} size={28} radius={9} style={{ marginLeft: -10, boxShadow: '0 0 0 2px var(--surface)' }} /></span><span><PLink name={p.a} /> <span className="muted">+</span> <PLink name={p.b} /></span></div></td><td data-l="Orders" className="tnum" style={{ textAlign: 'right' }}>{p.n}</td><td data-l="Lift" className="tnum" style={{ textAlign: 'right' }}>{p.lift}</td><td data-l="Cross-sell" style={{ textAlign: 'right' }}><span className={p.cls}>{p.status}</span></td></tr>
               ))}
             </tbody>
           </table>

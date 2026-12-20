@@ -1,5 +1,5 @@
-import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
-import { Link, NavLink, useNavigate } from 'react-router'
+import { lazy, Suspense, useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
+import { Link, NavLink, useLocation, useNavigate } from 'react-router'
 import { useToast } from './useToast'
 import { cover } from '../lib/intro'
 import { signOut } from '../lib/session'
@@ -55,6 +55,11 @@ export function AppHeader() {
   const accountRef = useDismiss(menu === 'account', close)
   const closeNotif = useCallback(() => setNotifOpen(false), [])
 
+  const { pathname } = useLocation()
+  const [moreOpen, setMoreOpen] = useState(false)
+  const moreOn = MORE.some((m) => pathname.startsWith(m.to))
+  const { stuck, hidden } = useHeaderScroll(menu !== '' || notifOpen || moreOpen)
+
   // Unread count comes from the notifications module, loaded after first paint.
   useEffect(() => {
     let live = true
@@ -87,7 +92,8 @@ export function AppHeader() {
   }, [])
 
   return (
-    <header className="app-hdr">
+    <>
+    <header className="app-hdr" data-stuck={stuck || undefined} data-hidden={hidden || undefined}>
       <div className="hdr-left">
         <Link
           to="/"
@@ -108,7 +114,7 @@ export function AppHeader() {
             aria-expanded={menu === 'store'}
             onClick={() => setMenu(menu === 'store' ? '' : 'store')}
 >
-            <span className="av" style={{ width: 40, height: 40, fontSize: 13, background: 'var(--c-e9f0e4)', color: 'var(--c-33572a)' }}>HP</span>
+            <span className="av" style={{ background: 'var(--c-e9f0e4)', color: 'var(--c-33572a)' }}>HP</span>
             <span className="hdr-store-text">
               <span className="hdr-store-name">Hollow Pine Home</span>
               <span className="hdr-store-live">
@@ -206,13 +212,111 @@ export function AppHeader() {
         </div>
       </div>
 
-      {searchOpen && (
-        <Suspense fallback={null}>
-          <SearchPalette onClose={() => setSearchOpen(false)} />
-        </Suspense>
-      )}
-      {keysOpen && <ShortcutsDialog onClose={() => setKeysOpen(false)} />}
     </header>
+
+    <nav className="tabbar" aria-label="Main">
+      {TABS.map((t) => (
+        <NavLink key={t.to} to={t.to} end={t.end} className={({ isActive }) => (isActive ? 'tab on' : 'tab')}>
+          <span className="tab-ic">{t.icon}</span>
+          <span className="tab-l">{t.label}</span>
+        </NavLink>
+      ))}
+      <button
+        className={moreOn || moreOpen ? 'tab on' : 'tab'}
+        aria-haspopup="dialog"
+        aria-expanded={moreOpen}
+        aria-current={moreOn ? 'page' : undefined}
+        onClick={() => { close(); setNotifOpen(false); setMoreOpen((o) => !o) }}
+      >
+        <span className="tab-ic">{MORE_ICON}</span>
+        <span className="tab-l">More</span>
+      </button>
+    </nav>
+    {moreOpen && <MoreSheet pathname={pathname} onClose={() => setMoreOpen(false)} />}
+
+    {searchOpen && (
+      <Suspense fallback={null}>
+        <SearchPalette onClose={() => setSearchOpen(false)} />
+      </Suspense>
+    )}
+    {keysOpen && <ShortcutsDialog onClose={() => setKeysOpen(false)} />}
+    </>
+  )
+}
+
+/**
+ * stuck: the page has scrolled under the header, so it frosts.
+ * hidden: scrolling down on a phone, so it slides away (CSS only acts on it at 900px and under).
+ * `pin` keeps it in place while one of its menus is open.
+ */
+function useHeaderScroll(pin: boolean) {
+  const [state, setState] = useState({ stuck: false, hidden: false })
+  useEffect(() => {
+    let last = window.scrollY
+    let raf = 0
+    const read = () => {
+      raf = 0
+      const y = window.scrollY
+      const dy = y - last
+      if (Math.abs(dy) < 8 && y > 0) return // ignore jitter; small moves add up until they count
+      last = y
+      const stuck = y > 4
+      const hidden = !pin && y > 160 && dy > 0
+      setState((s) => (s.stuck === stuck && s.hidden === hidden ? s : { stuck, hidden }))
+    }
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(read) }
+    read()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      cancelAnimationFrame(raf)
+    }
+  }, [pin])
+  return state
+}
+
+const icon = (d: ReactNode) => (
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{d}</svg>
+)
+
+// Phones get the four busiest pages as tabs; the rest sit under More.
+const TABS = [
+  { to: '/', label: 'Overview', end: true, icon: icon(<><rect x="4" y="4" width="7" height="7" rx="2" /><rect x="13" y="4" width="7" height="7" rx="3.5" /><rect x="4" y="13" width="7" height="7" rx="3.5" /><rect x="13" y="13" width="7" height="7" rx="2" /></>) },
+  { to: '/orders', label: 'Orders', end: false, icon: icon(<><path d="M4 8l8-4 8 4v8l-8 4-8-4z" /><path d="M4 8l8 4 8-4M12 12v8" /></>) },
+  { to: '/products', label: 'Products', end: false, icon: icon(<><path d="M3.5 12.2V5a1.5 1.5 0 011.5-1.5h7.2l8.3 8.3-9 9z" /><circle cx="8.5" cy="8.5" r="1.5" /></>) },
+  { to: '/customers', label: 'Customers', end: false, icon: icon(<><circle cx="9" cy="8" r="3.5" /><path d="M2.5 20a6.5 6.5 0 0113 0" /><path d="M15.5 4.6a3.5 3.5 0 010 6.8M18 14.2a6.5 6.5 0 013.5 5.8" /></>) },
+]
+const MORE = [
+  { to: '/marketing', label: 'Marketing', sub: 'Campaigns and discount codes', icon: icon(<><path d="M4 10v4a1 1 0 001 1h2l6 4V5L7 9H5a1 1 0 00-1 1z" /><path d="M17 9a4 4 0 010 6" /></>) },
+  { to: '/reports', label: 'Reports', sub: 'Profit and loss, saved reports', icon: icon(<path d="M4 20V11M10 20V5M16 20v-6M21 20H3" />) },
+  { to: '/settings', label: 'Settings', sub: 'Store, team, shipping, theme', icon: icon(<><circle cx="12" cy="12" r="3" /><path d="M12 2.8v2.4M12 18.8v2.4M4.2 7.5l2 1.2M17.8 15.3l2 1.2M4.2 16.5l2-1.2M17.8 8.7l2-1.2" /></>) },
+]
+const MORE_ICON = icon(<><circle cx="5.5" cy="12" r="1.4" fill="currentColor" /><circle cx="12" cy="12" r="1.4" fill="currentColor" /><circle cx="18.5" cy="12" r="1.4" fill="currentColor" /></>)
+
+function MoreSheet({ pathname, onClose }: { pathname: string; onClose: () => void }) {
+  const ref = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const back = document.activeElement as HTMLElement | null
+    ref.current?.querySelector<HTMLElement>('a')?.focus({ preventScroll: true })
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      back?.focus({ preventScroll: true })
+    }
+  }, [onClose])
+  return (
+    <div className="more-ov" onClick={(e) => { if (e.target === e.currentTarget) onClose() }}>
+      <div ref={ref} className="more" role="dialog" aria-modal="true" aria-label="More pages">
+        {MORE.map((m) => (
+          <Link key={m.to} to={m.to} className={pathname.startsWith(m.to) ? 'more-i on' : 'more-i'} aria-current={pathname.startsWith(m.to) ? 'page' : undefined} onClick={onClose}>
+            <span className="tab-ic">{m.icon}</span>
+            <span className="more-t"><b>{m.label}</b><span>{m.sub}</span></span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+          </Link>
+        ))}
+      </div>
+    </div>
   )
 }
 

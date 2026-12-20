@@ -271,7 +271,7 @@ export default function Orders() {
         </div>
         <div className="fulbar" style={{ display: 'flex', height: 56, gap: 4, marginTop: 22 }} role="img" aria-label={ful.aria}>
           <div className="tnum fseg" style={{ '--i': 0, flex: `${shippedToday} 1 0`, minWidth: 40, borderRadius: 16, background: 'var(--c-141414)', color: 'var(--c-ffffff)', display: 'flex', alignItems: 'center', padding: '0 16px', fontSize: 15, whiteSpace: 'nowrap' } as CSSProperties}>{ful.shippedLabel}</div>
-          <div className="tnum fseg" style={{ '--i': 1, flex: `${waiting} 1 0`, minWidth: 40, borderRadius: 16, background: 'repeating-linear-gradient(135deg,var(--c-e3e3e3) 0 2px,var(--c-f5f5f5) 2px 6px)', display: 'flex', alignItems: 'center', padding: '0 14px', fontSize: 15, whiteSpace: 'nowrap', overflow: 'hidden' } as CSSProperties}>{ful.waitingLabel}</div>
+          <div className="tnum fseg" style={{ '--i': 1, flex: `${waiting} 1 0`, minWidth: 40, borderRadius: 16, background: 'repeating-linear-gradient(135deg,var(--c-e3e3e3) 0 2px,var(--c-f5f5f5) 2px 6px)', display: 'flex', alignItems: 'center', padding: '0 14px', fontSize: 15, whiteSpace: 'nowrap', overflow: 'hidden' } as CSSProperties}>{waiting}<span className="wide-only">&nbsp;waiting</span></div>
           <div className="tnum fseg" style={{ '--i': 2, flex: `${blocked} 1 0`, minWidth: 40, borderRadius: 16, background: '#F0357A', color: 'var(--c-ffffff)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 15, whiteSpace: 'nowrap' } as CSSProperties}>{blocked}</div>
         </div>
         <div className="ruler" style={{ position: 'relative', height: 64, margin: '18px 6px 0' }} aria-hidden="true">
@@ -324,7 +324,7 @@ export default function Orders() {
           </div>
         </div>
         <div className="scroll" style={{ marginTop: 14 }}>
-          <table className="t" style={{ minWidth: 1040 }}>
+          <table className="t stk" style={{ minWidth: 1040 }}>
             <thead>
               <tr>
                 <th scope="col" style={{ width: '9%' }}>Order</th>
@@ -346,9 +346,9 @@ export default function Orders() {
                 const on = o[0] === selId
                 return (
                   <tr key={o[0]} data-id={o[0]} className={(on ? 'on' : '') + (isFreshOrder(o[0]) ? ' fresh' : '')}>
-                    <td><button className="idb tnum" onClick={() => pick(o[0])} aria-label={'Show order #' + o[0]} aria-pressed={on}>{'#' + o[0]}</button></td>
-                    <td className="tnum" style={{ color: 'var(--c-3d3d3d)' }}>{placedLabel(o)}</td>
-                    <td>
+                    <td data-m="a"><button className="idb tnum" onClick={() => pick(o[0])} aria-label={'Show order #' + o[0]} aria-pressed={on}>{'#' + o[0]}</button></td>
+                    <td data-m="e" className="tnum" style={{ color: 'var(--c-3d3d3d)' }}>{placedLabel(o)}</td>
+                    <td data-m="s">
                       <div style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0 }}>
                         <span className="av" style={{ background: tn[0], color: tn[1] }}>{initials(o[1])}</span>
                         <span style={{ minWidth: 0, lineHeight: 1.25 }}>
@@ -359,17 +359,17 @@ export default function Orders() {
                         </span>
                       </div>
                     </td>
-                    <td>
+                    <td data-m="f">
                       <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0 }}>
                         <ProductThumb sku={P[o[3][0][0]][1]} name={P[o[3][0][0]][0]} size={30} radius={9} style={{ flex: 'none' }} />
                         <span style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>{label(o)}</span>
                         {o[3].length > 1 && <span className="chip c-g" style={{ height: 24, padding: '0 8px', fontSize: 12.5, flex: 'none' }}>{'+' + (o[3].length - 1)}</span>}
                       </div>
                     </td>
-                    <td style={{ color: 'var(--c-3d3d3d)' }}>{CH[o[4]]}</td>
-                    <td className="tnum" style={{ textAlign: 'right' }}>{money2(o[5] - o[6] + o[7])}</td>
-                    <td style={{ paddingLeft: 24 }}><span className={stt[1] + ' chipx'}><span key={stt[0]} className={ov[o[0]] ? 'chipt sw' : 'chipt'}>{stt[0]}</span></span></td>
-                    <td style={{ textAlign: 'right' }}>
+                    <td data-m="x" style={{ color: 'var(--c-3d3d3d)' }}>{CH[o[4]]}</td>
+                    <td data-m="z" className="tnum" style={{ textAlign: 'right' }}>{money2(o[5] - o[6] + o[7])}</td>
+                    <td data-m="h" style={{ paddingLeft: 24 }}><span className={stt[1] + ' chipx'}><span key={stt[0]} className={ov[o[0]] ? 'chipt sw' : 'chipt'}>{stt[0]}</span></span></td>
+                    <td data-m="hr" style={{ textAlign: 'right' }}>
                       {(s === 'open' || s === 'late') && <button className="btn" onClick={() => setO(o[0], 'shipped')} aria-label={'Mark order #' + o[0] + ' as shipped'}>Ship</button>}
                       {s === 'return' && <button className="btn" onClick={() => setO(o[0], 'refunded')} aria-label={'Approve return for order #' + o[0]}>Approve</button>}
                       {s === 'unpaid' && <button className="btn" onClick={() => setO(o[0], 'open')} aria-label={'Mark order #' + o[0] + ' as paid'}>Mark paid</button>}
@@ -434,7 +434,7 @@ export default function Orders() {
           <div className="fact"><span className="flab">{sel.shipLab}</span><span className="fval">{sel.shipVal}</span></div>
         </div>
         <div className="scroll" style={{ marginTop: 8 }}>
-          <table className="t sm" style={{ minWidth: 640 }}>
+          <table className="t sm stk" style={{ minWidth: 640 }}>
             <thead>
               <tr>
                 <th scope="col" style={{ width: '44%' }}>Item</th>
@@ -447,16 +447,16 @@ export default function Orders() {
             <tbody>
               {lines.map((l) => (
                 <tr key={l.sku}>
-                  <td>
+                  <td data-m="a">
                     <div style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0 }}>
                       <ProductThumb sku={l.sku} name={l.name} size={40} radius={12} style={{ flex: 'none' }} />
                       <span style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>{l.href ? <Link className="lk" to={l.href}>{l.name}</Link> : l.name}</span>
                     </div>
                   </td>
-                  <td className="tnum muted">{l.href ? <Link className="lk" to={l.href}>{l.sku}</Link> : l.sku}</td>
-                  <td className="tnum" style={{ textAlign: 'right' }}>{l.q}</td>
-                  <td className="tnum" style={{ textAlign: 'right' }}>{l.price}</td>
-                  <td className="tnum" style={{ textAlign: 'right' }}>{l.total}</td>
+                  <td data-l="SKU" className="tnum muted">{l.href ? <Link className="lk" to={l.href}>{l.sku}</Link> : l.sku}</td>
+                  <td data-l="Qty" className="tnum" style={{ textAlign: 'right' }}>{l.q}</td>
+                  <td data-l="Price" className="tnum" style={{ textAlign: 'right' }}>{l.price}</td>
+                  <td data-m="z" className="tnum" style={{ textAlign: 'right' }}>{l.total}</td>
                 </tr>
               ))}
             </tbody>

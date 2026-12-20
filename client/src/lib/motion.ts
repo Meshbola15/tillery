@@ -42,7 +42,9 @@ export function scrollToEl(el: Element | null | undefined, block: 'start' | 'cen
   if (!el) return
   if (lenis) {
     const r = el.getBoundingClientRect()
-    const offset = block === 'center' ? -(window.innerHeight - Math.min(r.height, window.innerHeight)) / 2 : -24
+    // The header stays pinned from 901px up, so land below it.
+    const hdr = window.matchMedia('(min-width: 901px)').matches ? document.querySelector<HTMLElement>('.app-hdr')?.offsetHeight ?? 0 : 0
+    const offset = block === 'center' ? -(window.innerHeight - Math.min(r.height, window.innerHeight)) / 2 : -24 - hdr
     lenis.scrollTo(el as HTMLElement, { offset, duration: 0.9 })
   } else {
     el.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block })

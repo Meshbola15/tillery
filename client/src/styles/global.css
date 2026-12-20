@@ -20,7 +20,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .app-wrap {
   max-width: 2400px;
   margin: 0 auto;
-  padding: 24px clamp(14px, 3.5vw, 40px) 64px;
+  --wrap-x: clamp(14px, 3.5vw, 40px);
+  padding: 24px var(--wrap-x) 64px;
   display: flex;
   flex-direction: column;
   gap: 18px;
@@ -55,20 +56,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 
 /* Product photo used in place of the initials tile when an image exists */
 .pimg { flex: none; object-fit: cover; background: #F2F0EC; display: block; }
-
-/* Phones: keep the main nav on one swipeable row instead of wrapping.
-   Doubled class beats the page-scoped .pg-x .navwrap rule that loads later. */
-@media (max-width: 720px) {
-  .app-page.app-page .navwrap {
-    order: 3;
-    width: 100%;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-  }
-  .app-page.app-page .navwrap::-webkit-scrollbar { display: none; }
-}
 
 /* ---------- Shared header ---------- */
 .app-page .app-hdr { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
@@ -150,10 +137,6 @@ kbd { font: inherit; font-size: 12px; display: inline-flex; align-items: center;
 .np-dot { flex: none; width: 8px; height: 8px; margin-top: 6px; border-radius: 50%; background: #F0357A; }
 
 /* ---------- Responsive header ---------- */
-@media (max-width: 1100px) {
-  .app-page .app-hdr { row-gap: 12px; }
-  .app-page .navwrap { order: 3; }
-}
 @media (max-width: 720px) {
   .app-page .app-wrap { gap: 14px; padding-top: 14px; }
   .app-page .app-hdr { flex-wrap: wrap; gap: 10px; }
@@ -169,7 +152,6 @@ kbd { font: inherit; font-size: 12px; display: inline-flex; align-items: center;
   .app-page .hdr-actions { gap: 6px; }
   .app-page .hdr-actions .circ { width: 40px; height: 40px; }
   .app-page .hdr-badge { top: 9px; right: 10px; }
-  .app-page .navwrap { margin: 0 -2px; }
   .np-scrim { display: block; position: fixed; inset: 0; z-index: 59; background: rgba(10, 10, 10, .42); }
   .np { position: fixed; top: 8px; left: 8px; right: 8px; width: auto; max-height: 86dvh; z-index: 60; }
   .hdr-menu-wrap:has(.np) { position: static; }
@@ -183,5 +165,5 @@ kbd { font: inherit; font-size: 12px; display: inline-flex; align-items: center;
   .app-page .hdr-actions .hdr-gear { display: none; }
 }
 @media (min-width: 1920px) {
-  .app-wrap { padding-left: 48px; padding-right: 48px; gap: 22px; }
+  .app-wrap { --wrap-x: 48px; gap: 22px; }
 }

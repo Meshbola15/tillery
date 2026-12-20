@@ -232,7 +232,7 @@ export default function Customers() {
           </div>
         </div>
         <div className="scroll" style={{ marginTop: 14 }}>
-          <table className="t" style={{ minWidth: 880 }}>
+          <table className="t pin" style={{ minWidth: 880 }}>
             <thead><tr><th scope="col" style={{ width: '18%' }}>First order</th><th scope="col" style={{ width: '12%', textAlign: 'right' }}>New customers</th>{[1, 2, 3, 4, 5].map((m) => <th key={m} scope="col" style={{ paddingLeft: 32 }}>Month {m}</th>)}</tr></thead>
             <tbody>
               {cohorts.map((c, i) => (
@@ -267,18 +267,18 @@ export default function Customers() {
           <p className="csub">Every customer sits in one segment, worked out each night from how often and how recently they buy.</p>
         </div>
         <div className="scroll" style={{ marginTop: 14 }}>
-          <table className="t" style={{ minWidth: 1060 }}>
+          <table className="t stk" style={{ minWidth: 1060 }}>
             <thead><tr><th scope="col" style={{ width: '22%' }}>Segment</th><th scope="col" style={{ width: '9%', textAlign: 'right' }}>Customers</th><th scope="col" style={{ width: '15%', paddingLeft: 24 }}>Share of revenue</th><th scope="col" style={{ width: '8%', textAlign: 'right' }}>Avg. orders</th><th scope="col" style={{ width: '10%', textAlign: 'right' }}>Since last</th><th scope="col" style={{ width: '23%', paddingLeft: 24 }}>Next step</th><th scope="col" style={{ width: '13%', textAlign: 'right' }}>Audience</th></tr></thead>
             <tbody>
               {segs.map((x, si) => (
                 <tr key={x.name}>
-                  <td style={{ whiteSpace: 'normal', lineHeight: 1.3 }}><span style={{ display: 'block' }}>{x.name}</span><span className="sub2" style={{ whiteSpace: 'normal' }}>{x.rule}</span></td>
-                  <td className="tnum" style={{ textAlign: 'right' }}>{x.n}</td>
-                  <td style={{ paddingLeft: 24 }}><div style={{ display: 'flex', alignItems: 'center', gap: 10 }}><span className="share"><span style={{ '--i': si, width: x.w } as CSSProperties}></span></span><span className="tnum" style={{ width: 34, fontSize: 13.5, color: 'var(--c-3d3d3d)' }}>{x.share}</span></div></td>
-                  <td className="tnum" style={{ textAlign: 'right' }}>{x.avg}</td>
-                  <td style={{ textAlign: 'right' }}><span className={x.ageCls}>{x.age}</span></td>
-                  <td style={{ paddingLeft: 24, color: 'var(--c-3d3d3d)', whiteSpace: 'normal', lineHeight: 1.35, fontSize: 14.5 }}>{x.next}</td>
-                  <td style={{ textAlign: 'right' }}>
+                  <td data-m="a" style={{ whiteSpace: 'normal', lineHeight: 1.3 }}><span style={{ display: 'block' }}>{x.name}</span><span className="sub2" style={{ whiteSpace: 'normal' }}>{x.rule}</span></td>
+                  <td data-m="z" className="tnum" style={{ textAlign: 'right' }}>{x.n}</td>
+                  <td data-l="Share of revenue" style={{ paddingLeft: 24 }}><div style={{ display: 'flex', alignItems: 'center', gap: 10 }}><span className="share"><span style={{ '--i': si, width: x.w } as CSSProperties}></span></span><span className="tnum" style={{ width: 34, fontSize: 13.5, color: 'var(--c-3d3d3d)' }}>{x.share}</span></div></td>
+                  <td data-l="Avg. orders" className="tnum" style={{ textAlign: 'right' }}>{x.avg}</td>
+                  <td data-l="Since last" style={{ textAlign: 'right' }}><span className={x.ageCls}>{x.age}</span></td>
+                  <td data-m="f" data-l="Next step" style={{ paddingLeft: 24, color: 'var(--c-3d3d3d)', whiteSpace: 'normal', lineHeight: 1.35, fontSize: 14.5 }}>{x.next}</td>
+                  <td data-m="f" style={{ textAlign: 'right' }}>
                     {x.synced
                       ? <button className="chip c-gr" onClick={() => setAud((m) => ({ ...m, [x.name]: !m[x.name] }))} style={{ border: 0, cursor: 'pointer', fontFamily: 'inherit' }} title="Click to remove" aria-label={`${x.name} audience synced. Remove`}>Synced to Meta</button>
                       : <button className="btn" onClick={() => setAud((m) => ({ ...m, [x.name]: !m[x.name] }))} aria-label={`Sync ${x.name} as an audience`}>Sync audience</button>}
@@ -306,7 +306,7 @@ export default function Customers() {
           </div>
         </div>
         <div className="scroll" style={{ marginTop: 14 }}>
-          <table className="t" style={{ minWidth: 1000 }}>
+          <table className="t stk" style={{ minWidth: 1000 }}>
             <thead><tr><th scope="col" style={{ width: '24%' }}>Customer</th>
               {heads.map((h) => (
                 <th key={h.id} scope="col" style={{ textAlign: 'right' }}><button className={h.cls} onClick={() => { setSort(h.id); setDir(h.on ? -dir : -1); setPage(0) }} aria-label={`Sort by ${h.label}`}>{h.label}<span className={h.caret}></span></button></th>
@@ -315,14 +315,14 @@ export default function Customers() {
             <tbody ref={rowsRef}>
               {rows.map((c) => (
                 <tr className={c.trCls} key={c.name} data-id={c.name}>
-                  <td><div style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0 }}><span className="av" style={{ background: c.avBg, color: c.avFg }}>{c.ini}</span><span style={{ minWidth: 0, lineHeight: 1.25 }}><button className="idb" onClick={() => pick(c.name)} aria-pressed={c.on} style={{ display: 'block', maxWidth: '100%', overflow: 'hidden', textOverflow: 'ellipsis' }}>{c.name}</button><span className="sub2">{c.city}</span></span></div></td>
-                  <td className="tnum" style={{ textAlign: 'right' }}>{c.orders}</td>
-                  <td className="tnum" style={{ textAlign: 'right' }}>{c.spent}</td>
-                  <td className="tnum" style={{ textAlign: 'right' }}>{c.aov}</td>
-                  <td className="tnum" style={{ paddingLeft: 24, color: 'var(--c-3d3d3d)' }}>{c.first}</td>
-                  <td className="tnum" style={{ color: 'var(--c-3d3d3d)' }}>{c.last}</td>
-                  <td><span className={c.segCls}>{c.seg}</span></td>
-                  <td style={{ color: 'var(--c-3d3d3d)' }}>{c.opt}</td>
+                  <td data-m="a"><div style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0 }}><span className="av" style={{ background: c.avBg, color: c.avFg }}>{c.ini}</span><span style={{ minWidth: 0, lineHeight: 1.25 }}><button className="idb" onClick={() => pick(c.name)} aria-pressed={c.on} style={{ display: 'block', maxWidth: '100%', overflow: 'hidden', textOverflow: 'ellipsis' }}>{c.name}</button><span className="sub2">{c.city}</span></span></div></td>
+                  <td data-l="Orders" className="tnum" style={{ textAlign: 'right' }}>{c.orders}</td>
+                  <td data-m="z" className="tnum" style={{ textAlign: 'right' }}>{c.spent}</td>
+                  <td data-l="Avg. order" className="tnum" style={{ textAlign: 'right' }}>{c.aov}</td>
+                  <td data-l="First order" className="tnum" style={{ paddingLeft: 24, color: 'var(--c-3d3d3d)' }}>{c.first}</td>
+                  <td data-l="Last order" className="tnum" style={{ color: 'var(--c-3d3d3d)' }}>{c.last}</td>
+                  <td data-l="Segment"><span className={c.segCls}>{c.seg}</span></td>
+                  <td data-l="Emails" style={{ color: 'var(--c-3d3d3d)' }}>{c.opt}</td>
                 </tr>
               ))}
             </tbody>
@@ -358,16 +358,16 @@ export default function Customers() {
         </div>
         {cu.recent.length > 0 && (
           <div className="scroll" style={{ marginTop: 8 }}>
-            <table className="t sm" style={{ minWidth: 620 }}>
+            <table className="t sm stk" style={{ minWidth: 620 }}>
               <thead><tr><th scope="col" style={{ width: '16%' }}>Order</th><th scope="col" style={{ width: '20%' }}>Placed</th><th scope="col" style={{ width: '48%' }}>Items</th><th scope="col" style={{ width: '16%', textAlign: 'right' }}>Total</th></tr></thead>
               <tbody>
                 {cu.recent.map((r, ri) => (
-                  <tr key={r.id} className={ri >= RECENT_MAX ? 'xrow' : undefined} style={ri >= RECENT_MAX ? ({ '--x': Math.min(ri - RECENT_MAX, 12) } as CSSProperties) : undefined}><td className="tnum"><Link to={orderHref(r.id)} style={linkStyle}>{r.id}</Link></td><td className="tnum muted">{r.when}</td><td className="citems">{r.lines ? r.lines.map((l, k) => {
+                  <tr key={r.id} className={ri >= RECENT_MAX ? 'xrow' : undefined} style={ri >= RECENT_MAX ? ({ '--x': Math.min(ri - RECENT_MAX, 12) } as CSSProperties) : undefined}><td data-m="a" className="tnum"><Link to={orderHref(r.id)} style={linkStyle}>{r.id}</Link></td><td data-m="s" className="tnum muted">{r.when}</td><td data-m="f" className="citems">{r.lines ? r.lines.map((l, k) => {
                     const href = productHrefFor(l.sku)
                     const nm = productBySku(l.sku)?.name ?? l.sku
                     const inner = <><ProductThumb sku={l.sku} size={26} radius={8} /><span>{nm}{l.qty > 1 ? ' × ' + l.qty : ''}</span></>
                     return href ? <Link key={k} to={href} className="citem" title={nm}>{inner}</Link> : <span key={k} className="citem">{inner}</span>
-                  }) : r.item}</td><td className="tnum" style={{ textAlign: 'right' }}>{r.total}</td></tr>
+                  }) : r.item}</td><td data-m="z" className="tnum" style={{ textAlign: 'right' }}>{r.total}</td></tr>
                 ))}
               </tbody>
             </table>

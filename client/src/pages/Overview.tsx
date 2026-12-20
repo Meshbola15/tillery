@@ -1,4 +1,4 @@
-import { memo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react'
+import { memo, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { Menu } from '../components/Menu'
 import { PageShell } from '../components/PageShell'
@@ -165,6 +165,11 @@ export default function Overview() {
   const rowsRef = useRef<HTMLTableSectionElement>(null)
   useProximity(barsRef, '.bar', 190, 'x')
   useProximity(hoursRef, '.dt', 92)
+  // Where the day doesn't fit, open the hour chart on the current hour, not midnight.
+  useEffect(() => {
+    const box = hoursRef.current?.closest('.scroll')
+    if (box) box.scrollLeft = ((NOW_H + 0.5) / 24) * box.scrollWidth - box.clientWidth / 2
+  }, [NOW_H])
   useProximity(gaugeRef, '.tk i', 64)
 
   // One channel's days are estimated from its share of sales in each period, the
@@ -381,7 +386,9 @@ export default function Overview() {
   }
   const scrubGauge = (e: PointerEvent<HTMLElement>) => {
     const r = e.currentTarget.getBoundingClientRect()
-    const dx = e.clientX - r.left - 150, dy = Math.max(0, r.bottom - e.clientY)
+    // Drawn at 300px wide and zoomed down on the smallest phones
+    const k = 300 / r.width
+    const dx = (e.clientX - r.left) * k - 150, dy = Math.max(0, r.bottom - e.clientY) * k
     const dist = Math.hypot(dx, dy)
     setHoverTick(dist < 88 || dist > 180 ? null : Math.round((1 - Math.atan2(dy, dx) / Math.PI) * (TN - 1)))
   }
@@ -542,7 +549,7 @@ export default function Overview() {
         </div>
       </section>
 
-      <section aria-label="Key figures" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(270px, 1fr))', gap: 16 }}>
+      <section aria-label="Key figures" className="kpis" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(270px, 1fr))', gap: 16 }}>
         {kpis.map((k) => (
           <div key={k.kind} className="card" style={{ display: 'flex', flexDirection: 'column', gap: 20, padding: '22px 24px' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
@@ -753,7 +760,7 @@ export default function Overview() {
           </div>
         </div>
         <div className="scroll" style={{ marginTop: 14 }}>
-          <table className="t" style={{ minWidth: 980 }}>
+          <table className="t stk" style={{ minWidth: 980 }}>
             <thead>
               <tr>
                 <th scope="col" style={{ width: '11%' }} aria-sort={sorted('id')}>{orderHead('id', 'Order')}</th>
@@ -769,25 +776,25 @@ export default function Overview() {
             <tbody ref={rowsRef}>
               {rows.map(({ o, s, changed, tn, status, stCls }) => (
                 <tr key={o.id} data-id={o.id} className={leaving.includes(o.id) ? 'leaving' : isFreshOrder(Number(o.id.slice(1))) ? 'fresh' : ''}>
-                  <td className="tnum"><Link className="lk" to={orderHref(o.id)}>{o.id}</Link></td>
-                  <td>
+                  <td data-m="a" className="tnum"><Link className="lk" to={orderHref(o.id)}>{o.id}</Link></td>
+                  <td data-m="s">
                     <div style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0 }}>
                       <span className="av" style={{ background: tn[0], color: tn[1] }}>{initials(o.name)}</span>
                       <span style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>{(() => { const li = listIndexOf(o); return li !== undefined ? <Link className="lk" to={customerHref(li)}>{o.name}</Link> : o.name })()}</span>
                     </div>
                   </td>
-                  <td data-peek={peekOf(o.item)}>
+                  <td data-m="f" data-peek={peekOf(o.item)}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0 }}>
                       <ProductThumb name={o.item} size={30} radius={9} style={{ flex: 'none' }} />
                       <span style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>{o.item}</span>
                       {o.more > 0 && <span className="chip c-g" style={{ height: 24, padding: '0 8px', fontSize: 12.5 }}>{'+' + o.more}</span>}
                     </div>
                   </td>
-                  <td style={{ color: 'var(--c-3d3d3d)' }}>{o.channel}</td>
-                  <td className="tnum" style={{ textAlign: 'right' }}>{'$' + o.total.toFixed(2)}</td>
-                  <td style={{ paddingLeft: 24 }}><span className={stCls}>{status}</span></td>
-                  <td className="tnum" style={{ color: 'var(--c-3d3d3d)' }}>{o.placed}</td>
-                  <td style={{ textAlign: 'right' }}>
+                  <td data-m="x" style={{ color: 'var(--c-3d3d3d)' }}>{o.channel}</td>
+                  <td data-m="z" className="tnum" style={{ textAlign: 'right' }}>{'$' + o.total.toFixed(2)}</td>
+                  <td data-m="h" style={{ paddingLeft: 24 }}><span className={stCls}>{status}</span></td>
+                  <td data-m="e" className="tnum" style={{ color: 'var(--c-3d3d3d)' }}>{o.placed}</td>
+                  <td data-m="hr" style={{ textAlign: 'right' }}>
                     {(s === 'open' || s === 'late') && <button className="btn" onClick={() => ship(o.id)} aria-label={`Mark order ${o.id} as shipped`}>
                       {leaving.includes(o.id) ? (
                         <svg className="tick" width="28" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5" /></svg>
@@ -836,7 +843,7 @@ export default function Overview() {
             <span className="chip c-pl">{riskCount}</span>
           </div>
           <div className="scroll" style={{ marginTop: 14 }}>
-            <table className="t tight" style={{ minWidth: 700 }}>
+            <table className="t tight stk" style={{ minWidth: 700 }}>
               <thead>
                 <tr>
                   <th scope="col" style={{ width: '31%' }}>Product</th>
@@ -852,7 +859,7 @@ export default function Overview() {
               <tbody ref={stockRef}>
                 {stock.map(({ s, covered, ordered, canOrder, out, cls, outDate }) => (
                   <tr key={s.id} data-id={s.id}>
-                    <td data-peek={peekOf(s.name, s.sku)}>
+                    <td data-m="a" data-peek={peekOf(s.name, s.sku)}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0 }}>
                         <ProductThumb sku={s.sku} name={s.name} size={38} radius={12} />
                         <span style={{ display: 'flex', flexDirection: 'column', minWidth: 0, lineHeight: 1.3 }}>
@@ -861,11 +868,11 @@ export default function Overview() {
                         </span>
                       </div>
                     </td>
-                    <td className="tnum" style={{ textAlign: 'right' }}>{comma(s.stock)}</td>
-                    <td className="tnum" style={{ textAlign: 'right' }}>{s.rate.toFixed(1)}</td>
-                    <td style={{ paddingLeft: 24 }}><span className={cls} title={outDate}>{out}</span></td>
-                    <td className="tnum" style={{ color: 'var(--c-3d3d3d)' }}>{s.inb}</td>
-                    <td style={{ textAlign: 'right' }}>
+                    <td data-m="h" data-l="Stock" className="tnum" style={{ textAlign: 'right' }}>{comma(s.stock)}</td>
+                    <td data-m="h" data-l="Per day" className="tnum" style={{ textAlign: 'right' }}>{s.rate.toFixed(1)}</td>
+                    <td data-m="h" data-l="Runs out" style={{ paddingLeft: 24 }}><span className={cls} title={outDate}>{out}</span></td>
+                    <td data-m="h" data-l="Inbound" className="tnum" style={{ color: 'var(--c-3d3d3d)' }}>{s.inb}</td>
+                    <td data-m="z" style={{ textAlign: 'right' }}>
                       {canOrder && <button className="btn solid" onClick={() => setPo((m) => ({ ...m, [s.id]: true }))} aria-label={`Draft a purchase order for ${s.name}`}>Reorder</button>}
                       {ordered && (
                         <button
@@ -891,7 +898,7 @@ export default function Overview() {
             <p className="csub tnum">{rangeLabel}, against the {word} before</p>
           </div>
           <div className="scroll" style={{ marginTop: 14 }}>
-            <table className="t" style={{ minWidth: 420 }}>
+            <table className="t fit" style={{ minWidth: 420 }}>
               <thead>
                 <tr>
                   <th scope="col" style={{ width: '30%' }}>Channel</th>

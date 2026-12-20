@@ -129,17 +129,17 @@ export default function Marketing() {
           </div>
         </div>
         <div className="scroll" style={{ marginTop: 14 }}>
-          <table className="t" style={{ minWidth: 980 }}>
+          <table className="t stk" style={{ minWidth: 980 }}>
             <thead><tr><th scope="col" style={{ width: '27%' }}>Campaign</th><th scope="col" style={{ width: '16%' }}>When</th><th scope="col" style={{ width: '15%', textAlign: 'right' }}>Spend</th><th scope="col" style={{ width: '14%', textAlign: 'right' }}>Revenue</th><th scope="col" style={{ width: '15%', textAlign: 'right' }}>Return</th><th scope="col" style={{ width: '13%', paddingLeft: 28 }}>Status</th></tr></thead>
             <tbody ref={rowsRef}>
               {rows.map((x, ri) => (
                 <tr className={x.trCls} key={x.i} data-id={x.i} style={{ '--ri': Math.min(ri, 10) } as CSSProperties}>
-                  <td><span style={{ display: 'block', minWidth: 0, lineHeight: 1.25 }}><button className="idb" onClick={() => setSel(x.i)} aria-pressed={x.on} style={{ display: 'block', maxWidth: '100%', overflow: 'hidden', textOverflow: 'ellipsis' }}>{x.name}</button><span className="sub2">{x.channel}</span></span></td>
-                  <td className="tnum"><span style={{ display: 'block' }}>{x.dates}</span><span className="sub2">{x.when}</span></td>
-                  <td className="tnum" style={{ textAlign: 'right' }}>{x.spend}<span className="sub2 settle">{x.spendSub}</span></td>
-                  <td className="tnum" style={{ textAlign: 'right' }}>{x.rev}<span className="sub2">{x.revSub}</span></td>
-                  <td style={{ textAlign: 'right' }}><span className={x.retCls + ' settle'}>{x.ret}</span><span className="sub2 tnum settle">{x.retSub}</span></td>
-                  <td style={{ paddingLeft: 28 }}><span key={x.status} className={x.stCls + ' xfade'}>{x.status}</span></td>
+                  <td data-m="a"><span style={{ display: 'block', minWidth: 0, lineHeight: 1.25 }}><button className="idb" onClick={() => setSel(x.i)} aria-pressed={x.on} style={{ display: 'block', maxWidth: '100%', overflow: 'hidden', textOverflow: 'ellipsis' }}>{x.name}</button><span className="sub2">{x.channel}</span></span></td>
+                  <td data-m="h" data-l="When" className="tnum"><span style={{ display: 'block' }}>{x.dates}</span><span className="sub2">{x.when}</span></td>
+                  <td data-m="h" data-l="Spend" className="tnum" style={{ textAlign: 'right' }}>{x.spend}<span className="sub2 settle">{x.spendSub}</span></td>
+                  <td data-m="h" data-l="Revenue" className="tnum" style={{ textAlign: 'right' }}>{x.rev}<span className="sub2">{x.revSub}</span></td>
+                  <td data-m="h" data-l="Return" style={{ textAlign: 'right' }}><span className={x.retCls + ' settle'}>{x.ret}</span><span className="sub2 tnum settle">{x.retSub}</span></td>
+                  <td data-m="z" style={{ paddingLeft: 28 }}><span key={x.status} className={x.stCls + ' xfade'}>{x.status}</span></td>
                 </tr>
               ))}
             </tbody>
@@ -173,19 +173,19 @@ export default function Marketing() {
           <span className="chip c-g tnum">{codeSummary}</span>
         </div>
         <div className="scroll" style={{ marginTop: 14 }}>
-          <table className="t" style={{ minWidth: 980 }}>
+          <table className="t stk" style={{ minWidth: 980 }}>
             <thead><tr><th scope="col" style={{ width: '16%' }}>Code</th><th scope="col" style={{ width: '22%' }}>Offer</th><th scope="col" style={{ width: '9%', textAlign: 'right' }}>Orders</th><th scope="col" style={{ width: '12%', textAlign: 'right' }}>Revenue</th><th scope="col" style={{ width: '12%', textAlign: 'right' }}>Discount cost</th><th scope="col" style={{ width: '11%', paddingLeft: 24 }}>Ends</th><th scope="col" style={{ width: '9%' }}>Status</th><th scope="col" style={{ width: '9%', textAlign: 'right' }}>Action</th></tr></thead>
             <tbody>
               {codes.map((k) => (
                 <tr key={k.key}>
-                  <td className="tnum" style={{ fontWeight: 500, letterSpacing: '0.02em' }}>{k.code}</td>
-                  <td style={{ color: 'var(--c-3d3d3d)' }}>{k.offer}</td>
-                  <td className="tnum" style={{ textAlign: 'right' }}>{k.uses}</td>
-                  <td className="tnum" style={{ textAlign: 'right' }}>{k.rev}</td>
-                  <td className="tnum" style={{ textAlign: 'right' }}>{k.cost}<span className="sub2">{k.pct} of revenue</span></td>
-                  <td className="tnum" style={{ paddingLeft: 24, color: 'var(--c-3d3d3d)' }}>{k.ends}</td>
-                  <td><span key={k.status} className={k.stCls + ' xfade'}>{k.status}</span></td>
-                  <td style={{ textAlign: 'right' }}>{k.canToggle && <button className="btn" onClick={() => setCodeOn((m) => ({ ...m, [k.key]: !k.on }))} aria-label={`${k.toggleLabel} code ${k.code}`}>{k.toggleLabel}</button>}</td>
+                  <td data-m="a" className="tnum" style={{ fontWeight: 500, letterSpacing: '0.02em' }}>{k.code}</td>
+                  <td data-m="f" style={{ color: 'var(--c-3d3d3d)' }}>{k.offer}</td>
+                  <td data-l="Orders" className="tnum" style={{ textAlign: 'right' }}>{k.uses}</td>
+                  <td data-l="Revenue" className="tnum" style={{ textAlign: 'right' }}>{k.rev}</td>
+                  <td data-l="Cost" className="tnum" style={{ textAlign: 'right' }}>{k.cost}<span className="sub2">{k.pct} of revenue</span></td>
+                  <td data-m="h" data-l="Ends" className="tnum" style={{ paddingLeft: 24, color: 'var(--c-3d3d3d)' }}>{k.ends}</td>
+                  <td data-m="z"><span key={k.status} className={k.stCls + ' xfade'}>{k.status}</span></td>
+                  <td data-m="hr" style={{ textAlign: 'right' }}>{k.canToggle && <button className="btn" onClick={() => setCodeOn((m) => ({ ...m, [k.key]: !k.on }))} aria-label={`${k.toggleLabel} code ${k.code}`}>{k.toggleLabel}</button>}</td>
                 </tr>
               ))}
             </tbody>

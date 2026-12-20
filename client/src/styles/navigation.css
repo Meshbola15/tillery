@@ -1,0 +1,122 @@
+/* Main navigation.
+   Above 900px: one header row, pinned to the top, frosted once the page scrolls under it.
+   900px and under: a slim top bar that slides away while scrolling down and returns on the
+   way back up, plus a tab bar at the bottom (four pages and More).
+   --hdr-h is the space the pinned header takes, for anything else that sticks (Settings' section list). */
+
+.app-page { --hdr-h: 76px; }
+
+.app-page.app-page .app-hdr {
+  position: sticky; top: 0; z-index: 45; isolation: isolate;
+  flex-wrap: nowrap;
+  margin: -10px calc(-1 * var(--wrap-x)); padding: 10px var(--wrap-x);
+  transition: translate 320ms var(--ease-out);
+}
+/* The frosted bar is a pseudo-element, so the header itself never becomes a
+   containing block for the fixed menus inside it */
+.app-page.app-page .app-hdr::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(1.6); backdrop-filter: blur(18px) saturate(1.6);
+  box-shadow: 0 1px 0 var(--line), 0 10px 24px -18px rgba(0, 0, 0, .25);
+  opacity: 0; transition: opacity 220ms ease;
+}
+.app-page.app-page .app-hdr[data-stuck]::before { opacity: 1; }
+
+/* ── Desktop ────────────────────────────────────────────────────────── */
+@media (min-width: 901px) {
+  .app-page.app-page .navwrap { order: 0; flex-wrap: nowrap; }
+}
+/* Small laptops: the store pill keeps only its avatar (the name is in its menu
+   and the breadcrumb), Settings stays in the account menu, links tighten */
+@media (min-width: 901px) and (max-width: 1180px) {
+  .app-page.app-page .hdr-store { padding: 0 8px; gap: 6px; }
+  .app-page.app-page :is(.hdr-store-text, .hdr-store .caret, .hdr-gear) { display: none; }
+  .app-page.app-page .nav { padding: 0 15px; }
+}
+
+/* ── Phones and tablets ─────────────────────────────────────────────── */
+.tabbar, .more-ov { display: none; }
+
+@media (max-width: 900px) {
+  .app-page.app-page .navwrap { display: none; }
+  .app-page.app-page .app-hdr[data-hidden] { translate: 0 -100%; }
+  .app-page:has(.app-hdr[data-hidden]) { --hdr-h: 0px; }
+  .app-page.app-page .app-hdr[data-hidden]::before { opacity: 0; }
+
+  /* Room under the content for the tab bar, and toasts sit above it */
+  .app-page.app-page .app-wrap { padding-bottom: calc(108px + env(safe-area-inset-bottom, 0px)); }
+  .app-page.app-page :is(.demo-toast, .toast) { bottom: calc(92px + max(10px, env(safe-area-inset-bottom, 0px))); }
+
+  .tabbar {
+    --side: max(10px, calc((100vw - 560px) / 2));
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+    position: fixed; z-index: 44; left: var(--side); right: var(--side);
+    bottom: max(10px, env(safe-area-inset-bottom, 0px));
+    padding: 6px 4px; border-radius: 26px;
+    background: color-mix(in srgb, var(--surface) 88%, transparent);
+    -webkit-backdrop-filter: blur(18px) saturate(1.6); backdrop-filter: blur(18px) saturate(1.6);
+    box-shadow: 0 12px 32px -8px rgba(0, 0, 0, .22), 0 0 0 1px var(--line);
+  }
+  .more-ov { display: block; }
+}
+@media (max-width: 720px) {
+  .app-page { --hdr-h: 64px; }
+}
+
+/* ── Tab bar ────────────────────────────────────────────────────────── */
+.tabbar .tab {
+  display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 0;
+  padding: 4px 0 3px; border: 0; background: none; font: inherit; font-size: 11.5px; line-height: 1.2;
+  color: var(--muted); cursor: pointer; text-decoration: none;
+  touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+  transition: color 200ms ease;
+}
+.tabbar .tab:hover { color: var(--ink); }
+.tabbar .tab.on { color: var(--ink); }
+.tab-l { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tab-ic {
+  display: grid; place-items: center; flex: none; width: 54px; height: 32px; border-radius: 999px;
+  transition: background-color 220ms var(--ease-out), color 220ms var(--ease-out), scale var(--t-press) var(--ease-out);
+}
+.tabbar .tab.on .tab-ic { background: var(--ink); color: var(--surface); }
+.tabbar .tab:active .tab-ic { scale: 0.9; }
+/* While More is open it is the only lit tab */
+.tabbar:has(> button[aria-expanded='true']) a.tab.on .tab-ic { background: transparent; color: inherit; }
+.tabbar:has(> button[aria-expanded='true']) a.tab.on { color: var(--muted); }
+.tabbar .tab:focus-visible { outline: 0; }
+.tabbar .tab:focus-visible .tab-ic { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+/* ── More: a small sheet that rises out of the tab bar ──────────────── */
+.more-ov {
+  position: fixed; inset: 0; z-index: 43; background: rgba(10, 10, 10, .32);
+  transition: opacity 200ms ease;
+  @starting-style { opacity: 0; }
+}
+.more {
+  position: fixed; left: max(10px, calc((100vw - 560px) / 2)); right: max(10px, calc((100vw - 560px) / 2));
+  bottom: calc(max(10px, env(safe-area-inset-bottom, 0px)) + 84px);
+  display: flex; flex-direction: column; gap: 2px; padding: 8px;
+  border-radius: 26px; background: var(--surface); color: var(--ink);
+  box-shadow: var(--shadow), 0 0 0 1px var(--line);
+  transform-origin: 90% 100%;
+  transition: opacity var(--t-med) var(--ease-out), translate var(--t-med) var(--ease-out), scale var(--t-med) var(--ease-out);
+  @starting-style { opacity: 0; translate: 0 10px; scale: 0.97; }
+}
+.more .more-i {
+  display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 8px 14px 8px 10px;
+  border-radius: 18px; color: var(--ink); text-decoration: none;
+  touch-action: manipulation; -webkit-touch-callout: none;
+}
+.more .more-i:hover, .more .more-i:active { background: var(--surface-2); color: var(--ink); }
+.more .more-i .tab-ic { width: 44px; height: 44px; border-radius: 14px; background: var(--surface-2); }
+.more .more-i.on .tab-ic { background: var(--ink); color: var(--surface); }
+.more-t { display: flex; flex-direction: column; flex: 1; min-width: 0; line-height: 1.3; }
+.more-t b { font-weight: 500; font-size: 16px; }
+.more-t span { font-size: 13px; color: var(--muted); }
+.more .more-i > svg { color: var(--muted); flex: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .app-page.app-page .app-hdr { transition: none; }
+  .more { transition: opacity 150ms ease; @starting-style { opacity: 0; } }
+}

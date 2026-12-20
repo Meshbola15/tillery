@@ -230,20 +230,20 @@ export default function Settings() {
               </div>
             )}
             <div className="scroll">
-              <table className="t" style={{ minWidth: 700 }}>
+              <table className="t stk" style={{ minWidth: 700 }}>
                 <colgroup><col style={{ width: '34%' }} /><col style={{ width: '18%' }} /><col style={{ width: '17%' }} /><col style={{ width: '15%' }} /><col style={{ width: '16%' }} /></colgroup>
                 <thead><tr><th>Member</th><th>Role</th><th>Last active</th><th>2-step</th><th /></tr></thead>
                 <tbody>
                   {team.map((m) => (
                     <tr key={m[1]}>
-                      <td><span style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0 }}>
+                      <td data-m="w"><span style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0 }}>
                         <span className="av tmav">{initialsOf(m[0])}</span>
                         <span style={{ minWidth: 0 }}><span style={{ display: 'block', overflow: 'hidden', textOverflow: 'ellipsis' }}>{m[0]}</span><span className="sub2">{m[1]}</span></span>
                       </span></td>
-                      <td>{m[2]}</td>
-                      <td className="muted">{m[5] === 'Pending' ? <span className="chip c-g">Pending</span> : m[3]}</td>
-                      <td>{m[5] === 'Pending' ? <span className="muted">—</span> : m[4] ? <span className="chip c-gr">On</span> : <span className="chip c-pl">Off</span>}</td>
-                      <td style={{ textAlign: 'right' }}>{m[2] === 'Owner' ? <span className="hint">You</span> : <button className="lnk" onClick={() => removeMember(m[1])}>Remove</button>}</td>
+                      <td data-l="Role">{m[2]}</td>
+                      <td data-l="Last active" className="muted">{m[5] === 'Pending' ? <span className="chip c-g">Pending</span> : m[3]}</td>
+                      <td data-l="2-step">{m[5] === 'Pending' ? <span className="muted">—</span> : m[4] ? <span className="chip c-gr">On</span> : <span className="chip c-pl">Off</span>}</td>
+                      <td data-m="z" style={{ textAlign: 'right' }}>{m[2] === 'Owner' ? <span className="hint">You</span> : <button className="lnk" onClick={() => removeMember(m[1])}>Remove</button>}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -255,7 +255,7 @@ export default function Settings() {
           <div className="card set-sec" id="sec-notifications">
             {secHead('Notifications', 'Choose what reaches you and where.')}
             <div className="scroll">
-              <table className="t nt" style={{ minWidth: 460 }}>
+              <table className="t nt fit" style={{ minWidth: 460 }}>
                 <colgroup><col /><col style={{ width: 96 }} /><col style={{ width: 96 }} /></colgroup>
                 <thead><tr><th>Event</th><th>Email</th><th>Push</th></tr></thead>
                 <tbody>
@@ -302,10 +302,10 @@ export default function Settings() {
             <div style={{ opacity: f.chargeTax ? 1 : 0.5 }}>
               <span className="lab">Tax registrations</span>
               <div className="scroll">
-                <table className="t sm" style={{ minWidth: 620 }}>
+                <table className="t sm stk" style={{ minWidth: 620 }}>
                   <thead><tr><th>State</th><th>Registration no.</th><th>Filing</th><th>Since</th><th>Status</th></tr></thead>
                   <tbody>{REGS.map((r) => (
-                    <tr key={r[0]}><td>{r[0]}</td><td className="tnum">{r[1]}</td><td>{r[2]}</td><td className="muted">{r[3]}</td><td><span className={r[4] === 'Active' ? 'chip c-gr' : 'chip c-g'}>{r[4]}</span></td></tr>
+                    <tr key={r[0]}><td data-m="a">{r[0]}</td><td data-m="h" data-l="Registration no." className="tnum">{r[1]}</td><td data-m="h" data-l="Filing">{r[2]}</td><td data-m="h" data-l="Since" className="muted">{r[3]}</td><td data-m="z"><span className={r[4] === 'Active' ? 'chip c-gr' : 'chip c-g'}>{r[4]}</span></td></tr>
                   ))}</tbody>
                 </table>
               </div>
